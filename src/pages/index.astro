@@ -7,13 +7,40 @@ import { url, getSortedPosts, getLatestRelease, formatDate } from '../utils/url'
 const posts = await getSortedPosts();
 const latestReleases = posts.slice(0, 3);
 const latestRelease = await getLatestRelease();
+
+const siteOrigin = Astro.site ?? new URL('https://clafer.org');
+const homeUrl = new URL(url('/'), siteOrigin).toString();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Clafer',
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Linux, macOS, Windows',
+  softwareVersion: latestRelease?.data.version ?? '0.6.1',
+  url: homeUrl,
+  description:
+    'Clafer is an open-source lightweight modeling language unifying class models, feature models, and temporal specifications with Choco4, Alloy, and Z3 reasoning.',
+  codeRepository: 'https://github.com/gsdlab/clafer',
+  creator: [
+    {
+      '@type': 'Organization',
+      name: 'WISE Lab, University of Waterloo',
+      url: 'https://uwaterloo.ca/wise-lab',
+    },
+    {
+      '@type': 'Organization',
+      name: 'MODELS Group, IT University of Copenhagen',
+      url: 'https://www.itu.dk',
+    },
+  ],
+};
 ---
 
-<BaseLayout title="Clafer" activeNav="home">
+<BaseLayout title="Clafer" activeNav="home" jsonLd={jsonLd}>
   <!-- Hero -->
   <section class="border-b border-slate-200 px-4 sm:px-6 py-12 sm:py-16">
-    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      <div class="lg:col-span-6 space-y-5">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+      <div class="lg:col-span-6 space-y-5 lg:pt-4">
         {latestRelease && (
           <a
             href={url(latestRelease.data.legacyPath)}
@@ -36,13 +63,13 @@ const latestRelease = await getLatestRelease();
         </h1>
 
         <p class="text-base text-slate-600 leading-relaxed max-w-xl">
-          Clafer unifies class models, feature models, and temporal specifications in one concise notation—with automated reasoning via
-          <strong class="font-semibold text-slate-800">Choco4</strong>,
-          <strong class="font-semibold text-slate-800">Alloy</strong>, and
+          Clafer unifies class models, feature models, and temporal specifications in one concise notation—with automated reasoning via{' '}
+          <strong class="font-semibold text-slate-800">Choco4</strong>,{' '}
+          <strong class="font-semibold text-slate-800">Alloy</strong>, and{' '}
           <strong class="font-semibold text-slate-800">Z3</strong>.
         </p>
 
-        <div class="flex flex-wrap items-center gap-3 pt-1">
+        <div class="flex flex-wrap items-center gap-2.5 pt-1">
           <a
             href="https://wiselab.uwaterloo.ca/claferide/"
             target="_blank"
@@ -62,9 +89,18 @@ const latestRelease = await getLatestRelease();
             href="https://github.com/gsdlab/clafer/blob/master/doc/CheatSheet.md"
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 px-4 py-2.5 rounded-lg text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition"
+            class="inline-flex items-center gap-1 px-3.5 py-2.5 rounded-lg text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition"
           >
             <span>Cheat Sheet</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a
+            href="https://github.com/gsdlab/clafer-skills"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 px-3.5 py-2.5 rounded-lg text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition"
+          >
+            <span>AI Agent Skills</span>
             <span aria-hidden="true">↗</span>
           </a>
         </div>

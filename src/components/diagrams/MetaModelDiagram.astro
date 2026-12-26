@@ -1,0 +1,83 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = 'w-full h-auto max-w-[420px]' } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 430 284"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label="UML class meta-model showing abstract class comp with integer version = 1 + 2, abstract subclasses ECU and display, directed association server from display to ECU, and constraint version >= server.version"
+  class={className}
+>
+  <style>
+    .uml-box { fill: #ffffff; stroke: #0f172a; stroke-width: 1.5; }
+    .uml-note { fill: #f8fafc; stroke: #0f172a; stroke-width: 1.3; }
+    .uml-line { stroke: #0f172a; stroke-width: 1.4; }
+    .uml-dash { stroke: #0f172a; stroke-width: 1.3; stroke-dasharray: 5 3.5; }
+    .uml-tri { fill: #ffffff; stroke: #0f172a; stroke-width: 1.4; }
+    .uml-abstract {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      font-style: italic;
+      fill: #0f172a;
+      text-anchor: middle;
+    }
+    .uml-attr {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      fill: #0f172a;
+    }
+    .uml-italic {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13px;
+      font-style: italic;
+      fill: #0f172a;
+      text-anchor: middle;
+    }
+  </style>
+
+  <!-- Top UML Note: version = 1 + 2 -->
+  <path d="M135 10 H285 L297 22 V48 H135 Z" class="uml-note" />
+  <path d="M285 10 V22 H297" class="uml-line" fill="none" />
+  <text x="212" y="34" class="uml-italic">version = 1 + 2</text>
+  <line x1="215" y1="48" x2="215" y2="74" class="uml-dash" />
+
+  <!-- Abstract Class: comp (3 compartments) -->
+  <rect x="115" y="74" width="200" height="76" class="uml-box" />
+  <line x1="115" y1="102" x2="315" y2="102" class="uml-line" />
+  <line x1="115" y1="130" x2="315" y2="130" class="uml-line" />
+  <text x="215" y="93" class="uml-abstract">comp</text>
+  <text x="125" y="121" class="uml-attr">version : integer</text>
+
+  <!-- Generalization: ECU & display inherit from comp -->
+  <line x1="215" y1="164" x2="215" y2="177" class="uml-line" />
+  <line x1="95" y1="177" x2="325" y2="177" class="uml-line" />
+  <line x1="95" y1="177" x2="95" y2="195" class="uml-line" />
+  <line x1="325" y1="177" x2="325" y2="195" class="uml-line" />
+  <polygon points="215,150 206,164 224,164" class="uml-tri" />
+
+  <!-- Abstract Class: ECU -->
+  <rect x="35" y="195" width="120" height="30" class="uml-box" />
+  <text x="95" y="215" class="uml-abstract">ECU</text>
+
+  <!-- Abstract Class: display -->
+  <rect x="265" y="195" width="120" height="30" class="uml-box" />
+  <text x="325" y="215" class="uml-abstract">display</text>
+
+  <!-- Directed association: server (display -> ECU) -->
+  <line x1="265" y1="210" x2="157" y2="210" class="uml-line" />
+  <polyline points="166,204 157,210 166,216" class="uml-line" fill="none" />
+  <rect x="184" y="199" width="54" height="22" fill="#ffffff" />
+  <text x="211" y="214" class="uml-italic">server</text>
+
+  <!-- Bottom UML Note: this.version >= server.version -->
+  <line x1="325" y1="225" x2="325" y2="246" class="uml-dash" />
+  <path d="M180 246 H406 L418 258 V276 H180 Z" class="uml-note" />
+  <path d="M406 246 V258 H418" class="uml-line" fill="none" />
+  <text x="296" y="266" class="uml-italic">this.version &gt;= server.version</text>
+</svg>

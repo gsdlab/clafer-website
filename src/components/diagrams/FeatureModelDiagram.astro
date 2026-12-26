@@ -1,0 +1,86 @@
+---
+interface Props {
+  class?: string;
+}
+const { class: className = 'w-full h-auto max-w-[440px]' } = Astro.props;
+---
+
+<svg
+  viewBox="0 0 450 226"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  role="img"
+  aria-label="CVL feature model diagram of telematicsSystem with mandatory channel (xor single, dual), optional extraDisplay, and mandatory size (xor small, large)"
+  class={className}
+>
+  <style>
+    .cvl-box { fill: #ffffff; stroke: #0f172a; stroke-width: 1.5; }
+    .cvl-tri { fill: #ffffff; stroke: #0f172a; stroke-width: 1.4; }
+    .cvl-edge { stroke: #0f172a; stroke-width: 1.4; }
+    .cvl-opt { stroke: #0f172a; stroke-width: 1.4; stroke-dasharray: 4.5 3.5; }
+    .cvl-text {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      fill: #0f172a;
+      text-anchor: middle;
+      text-decoration: underline;
+    }
+    .cvl-mult {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      fill: #0f172a;
+      text-anchor: middle;
+    }
+  </style>
+
+  <!-- Edges from telematicsSystem -->
+  <!-- Mandatory: solid -->
+  <line x1="185" y1="48" x2="95" y2="84" class="cvl-edge" />
+  <!-- Optional (?): dashed -->
+  <line x1="225" y1="48" x2="225" y2="84" class="cvl-opt" />
+  <!-- Mandatory: solid -->
+  <line x1="265" y1="48" x2="355" y2="84" class="cvl-edge" />
+
+  <!-- Left xor (1..1) group under channel -->
+  <line x1="95" y1="120" x2="95" y2="132" class="cvl-edge" />
+  <line x1="76" y1="160" x2="52" y2="180" class="cvl-edge" />
+  <line x1="114" y1="160" x2="138" y2="180" class="cvl-edge" />
+  <polygon points="95,131 61,160 129,160" class="cvl-tri" />
+  <text x="95" y="155" class="cvl-mult">1..1</text>
+
+  <!-- Right xor (1..1) group under size -->
+  <line x1="355" y1="120" x2="355" y2="132" class="cvl-edge" />
+  <line x1="336" y1="160" x2="312" y2="180" class="cvl-edge" />
+  <line x1="374" y1="160" x2="398" y2="180" class="cvl-edge" />
+  <polygon points="355,131 321,160 389,160" class="cvl-tri" />
+  <text x="355" y="155" class="cvl-mult">1..1</text>
+
+  <!-- Root VSpec -->
+  <rect x="145" y="10" width="160" height="38" rx="13" class="cvl-box" />
+  <text x="225" y="34" class="cvl-text">telematicsSystem</text>
+
+  <!-- Level 2 VSpecs -->
+  <rect x="43" y="84" width="104" height="36" rx="12" class="cvl-box" />
+  <text x="95" y="107" class="cvl-text">channel</text>
+
+  <rect x="163" y="84" width="124" height="36" rx="12" class="cvl-box" />
+  <text x="225" y="107" class="cvl-text">extraDisplay</text>
+
+  <rect x="303" y="84" width="104" height="36" rx="12" class="cvl-box" />
+  <text x="355" y="107" class="cvl-text">size</text>
+
+  <!-- Level 3 VSpecs -->
+  <rect x="14" y="180" width="76" height="34" rx="11" class="cvl-box" />
+  <text x="52" y="202" class="cvl-text">single</text>
+
+  <rect x="100" y="180" width="76" height="34" rx="11" class="cvl-box" />
+  <text x="138" y="202" class="cvl-text">dual</text>
+
+  <rect x="274" y="180" width="76" height="34" rx="11" class="cvl-box" />
+  <text x="312" y="202" class="cvl-text">small</text>
+
+  <rect x="360" y="180" width="76" height="34" rx="11" class="cvl-box" />
+  <text x="398" y="202" class="cvl-text">large</text>
+</svg>

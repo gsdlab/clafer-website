@@ -8,16 +8,19 @@ interface Props {
   title: string;
   description?: string;
   activeNav?: 'home' | 'learn' | 'install' | 'releases' | 'people';
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
   title,
   description = 'Clafer is an open-source lightweight modeling language unifying class, feature, and behavioral modeling with Choco4, Alloy, and Z3 reasoning.',
   activeNav,
+  jsonLd,
 } = Astro.props;
 
 const fullTitle = title === 'Clafer' ? 'Clafer — Lightweight Modeling Language' : `${title} — Clafer`;
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://clafer.org').toString();
+const siteOrigin = Astro.site ?? new URL('https://clafer.org');
+const canonicalUrl = new URL(Astro.url.pathname, siteOrigin).toString();
 ---
 
 <!doctype html>
@@ -27,22 +30,35 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site ?? 'https://clafer.o
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="icon" href={url('/favicon.ico')} />
+    <link rel="sitemap" type="application/xml" href={url('/sitemap.xml')} />
     <link
       rel="alternate"
       type="application/rss+xml"
       title="Clafer Releases & News"
       href={url('/rss.xml')}
     />
+    <link
+      rel="alternate"
+      type="text/plain"
+      title="Clafer LLMs.txt"
+      href={url('/llms.txt')}
+    />
 
     <!-- Open Graph / Social -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Clafer" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:image" content={new URL(url('/images/clafer-logo.png'), Astro.site ?? 'https://clafer.org').toString()} />
+    <meta property="og:image" content={new URL(url('/images/clafer-logo.png'), siteOrigin).toString()} />
     <meta name="twitter:card" content="summary" />
+
+    {jsonLd && (
+      <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    )}
   </head>
   <body class="min-h-screen flex flex-col bg-white text-slate-900">
     <Header activeNav={activeNav} />

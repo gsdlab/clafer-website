@@ -1,0 +1,54 @@
+import type { APIContext } from 'astro';
+import { BINARY_DISTRIBUTIONS_URL, ONLINE_APPS, ONLINE_WIKIS_AND_CASES } from '../data/site';
+import { getLatestRelease, getSortedPosts, url } from '../utils/url';
+
+export async function GET(context: APIContext) {
+  const origin = context.site ?? new URL('https://clafer.org');
+  const abs = (p: string) => new URL(url(p), origin).toString();
+  const posts = await getSortedPosts();
+  const latest = await getLatestRelease();
+  const ver = latest?.data.version ?? '0.6.1';
+
+  const lines = [
+    '# Clafer',
+    '',
+    '> Clafer (class, feature, reference) is an open-source lightweight modeling language unifying class models, feature models, and temporal specifications, with automated solving via Choco4, Alloy, and Z3.',
+    '',
+    `Current release: v${ver}. For a complete single-file technical reference for agents, see [llms-full.txt](${abs('/llms-full.txt')}).`,
+    '',
+    '## For AI Agents',
+    '',
+    '- [Clafer Agent Skills](https://github.com/gsdlab/clafer-skills): Ready-to-use modeling, checking, and debugging skills for AI coding agents.',
+    '- [Clafer Cheat Sheet](https://github.com/gsdlab/clafer/blob/master/doc/CheatSheet.md): Complete language syntax, type system, temporal operators, and backend compatibility matrix.',
+    '- [Z3 Backend Guide](https://github.com/gsdlab/chocosolver/blob/master/z3/README.md): Solving exact reals, doubles, unbounded integers, strings, and temporal optimization with Z3.',
+    '- [Full Agent Digest (llms-full.txt)](' + abs('/llms-full.txt') + '): Self-contained syntax examples, CLI workflow, and solver selection guide.',
+    '',
+    '## Online Tools',
+    '',
+    ...ONLINE_APPS.map((t) => `- [${t.name}](${t.href}): ${t.description}`),
+    ...ONLINE_WIKIS_AND_CASES.map((t) => `- [${t.name}](${t.href}): ${t.description}`),
+    '',
+    '## Site Pages',
+    '',
+    `- [Home](${abs('/')}): Overview, interactive examples, online tools, and latest releases.`,
+    `- [About Clafer](${abs('/about/')}): Core concepts and capabilities of lightweight modeling.`,
+    `- [Examples](${abs('/examples/')}): Feature models, meta-models, class/object diagrams, temporal state machines, and Z3 optimization.`,
+    `- [Documentation](${abs('/documentation/')}): Language references, solver guides, tutorials, and formal semantics.`,
+    `- [Install & Tools](${abs('/install/')}): Standalone Java bundle (${BINARY_DISTRIBUTIONS_URL}), VS Code & Sublime extensions, agent skills, and repositories.`,
+    `- [Publications](${abs('/publications/')}): Academic papers, theses, and Lean 4 formalization artifacts.`,
+    `- [People](${abs('/people/')}): Researchers and contributors at WISE Lab (University of Waterloo) and MODELS Group (IT University of Copenhagen).`,
+    `- [Releases Archive](${abs('/releases/')}): All release announcements since 2012 (RSS: ${abs('/rss.xml')}).`,
+    '',
+    '## Recent Releases',
+    '',
+    ...posts.slice(0, 8).map(
+      (p) =>
+        `- [${p.data.title}](${abs(p.data.legacyPath)}) (${p.data.date.toISOString().slice(0, 10)}): ${p.data.summary}`
+    ),
+    '',
+  ];
+
+  return new Response(lines.join('\n'), {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+}

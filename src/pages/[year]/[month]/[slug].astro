@@ -27,9 +27,30 @@ interface Props {
 
 const { post, newerPost, olderPost } = Astro.props;
 const { Content } = await render(post);
+
+const siteOrigin = Astro.site ?? new URL('https://clafer.org');
+const postUrl = new URL(url(post.data.legacyPath), siteOrigin).toString();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: post.data.title,
+  description: post.data.summary,
+  datePublished: post.data.date.toISOString().slice(0, 10),
+  url: postUrl,
+  author: {
+    '@type': 'Person',
+    name: post.data.author,
+    ...(post.data.authorUrl ? { url: post.data.authorUrl } : {}),
+  },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Clafer Project (WISE Lab & MODELS Group)',
+    url: new URL(url('/'), siteOrigin).toString(),
+  },
+};
 ---
 
-<BaseLayout title={post.data.title} description={post.data.summary} activeNav="releases">
+<BaseLayout title={post.data.title} description={post.data.summary} activeNav="releases" jsonLd={jsonLd}>
   <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
     <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-4">
       <a href={url('/releases/')} class="hover:text-[#147293] font-medium">← Releases</a>

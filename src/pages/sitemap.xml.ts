@@ -1,0 +1,42 @@
+import type { APIContext } from 'astro';
+import { getSortedPosts, url } from '../utils/url';
+
+export async function GET(context: APIContext) {
+  const origin = context.site ?? new URL('https://clafer.org');
+  const posts = await getSortedPosts();
+  const latestDate = posts[0]?.data.date.toISOString().slice(0, 10) ?? '2026-12-22';
+
+  const corePages = [
+    { path: '/', priority: '1.0', lastmod: latestDate },
+    { path: '/about/', priority: '0.8', lastmod: latestDate },
+    { path: '/examples/', priority: '0.9', lastmod: latestDate },
+    { path: '/documentation/', priority: '0.9', lastmod: latestDate },
+    { path: '/install/', priority: '0.9', lastmod: latestDate },
+    { path: '/publications/', priority: '0.8', lastmod: latestDate },
+    { path: '/people/', priority: '0.6', lastmod: latestDate },
+    { path: '/releases/', priority: '0.8', lastmod: latestDate },
+  ];
+
+  const entries = [
+    ...corePages.map(
+      (p) =>
+        `  <url>\n    <loc>${new URL(url(p.path), origin).toString()}</loc>\n    <lastmod>${p.lastmod}</lastmod>\n    <priority>${p.priority}</priority>\n  </url>`
+    ),
+    ...posts.map(
+      (post) =>
+        `  <url>\n    <loc>${new URL(url(post.data.legacyPath), origin).toString()}</loc>\n    <lastmod>${post.data.date.toISOString().slice(0, 10)}</lastmod>\n    <priority>0.6</priority>\n  </url>`
+    ),
+  ];
+
+  const xml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...entries,
+    '</urlset>',
+    '',
+  ].join('\n');
+
+  return new Response(xml, {
+    headers: { 'Content-Type': 'application/xml; charset=utf-8' },
+  });
+}
