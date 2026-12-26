@@ -1,0 +1,228 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Publications"
+  description="Academic publications, theses, project reports, formal verification artifacts, and foundational work behind Clafer."
+  activeNav="learn"
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+    <div class="text-xs font-semibold uppercase tracking-wider text-[#147293] mb-2">Research</div>
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 mb-3">Publications</h1>
+    <p class="text-base text-slate-600 leading-relaxed max-w-2xl mb-6">
+      Peer-reviewed papers, graduate theses, mechanized verification artifacts, project reports, and earlier research that Clafer builds upon.
+    </p>
+
+    <!-- Jump links -->
+    <nav class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-slate-600 pb-6 border-b border-slate-200 mb-10" aria-label="Publication sections">
+      <a href="#language" class="hover:text-[#147293]">Clafer Language</a>
+      <a href="#formalization" class="hover:text-[#147293]">Formal Verification</a>
+      <a href="#ple" class="hover:text-[#147293]">Product-Line Engineering</a>
+      <a href="#edm" class="hover:text-[#147293]">Example-Driven Modeling</a>
+      <a href="#moo" class="hover:text-[#147293]">Multi-Objective Optimization</a>
+      <a href="#reports" class="hover:text-[#147293]">Project Reports</a>
+      <a href="#foundations" class="hover:text-[#147293]">Foundational Work</a>
+    </nav>
+
+    <div class="prose prose-slate max-w-none prose-ol:space-y-3 prose-li:leading-relaxed prose-h2:text-xl prose-h2:mt-10 prose-h2:mb-4">
+      <h2 id="language" class="!mt-0">Clafer Language</h2>
+      <ol>
+        <li>
+          P. Juodisius, A. Sarkar, R. R. Mukkamala, M. Antkiewicz, K. Czarnecki, and A. Wąsowski,
+          &ldquo;<a href="https://programming-journal.org/2019/3/2/" target="_blank" rel="noopener noreferrer">Clafer: Lightweight Modeling of Structure, Behaviour, and Variability</a>&rdquo;,
+          <em>The Art, Science, and Engineering of Programming</em>, 2019 (published online 2018).
+        </li>
+        <li>
+          K. Bąk, Z. Diskin, M. Antkiewicz, K. Czarnecki, and A. Wąsowski,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/publications/view/601" target="_blank" rel="noopener noreferrer">Clafer: Unifying Class and Feature Modeling</a>&rdquo;,
+          <em>Software and Systems Modeling</em>, 2014.
+        </li>
+        <li>
+          K. Bąk,
+          <em><a href="https://gsd.uwaterloo.ca/publications/view/547" target="_blank" rel="noopener noreferrer">Modeling and Analysis of Software Product Line Variability in Clafer</a></em>,
+          Ph.D. Thesis, University of Waterloo, Nov. 2013.
+        </li>
+        <li>
+          K. Bąk, Z. Diskin, M. Antkiewicz, K. Czarnecki, and A. Wąsowski,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/publications/view/534" target="_blank" rel="noopener noreferrer">Partial Instances via Subclassing</a>&rdquo;,
+          <em>6th International Conference on Software Language Engineering (SLE)</em>, 2013.
+        </li>
+        <li>
+          K. Bąk, K. Czarnecki, and A. Wąsowski,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/publications/view/291" target="_blank" rel="noopener noreferrer">Feature and Meta-Models in Clafer: Mixed, Specialized, and Coupled</a>&rdquo;,
+          <em>3rd International Conference on Software Language Engineering (SLE)</em>, 2010.
+        </li>
+        <li>
+          K. Bąk, K. Czarnecki, and A. Wąsowski,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/publications/view/226" target="_blank" rel="noopener noreferrer">Feature and Class Models in Clafer: Mixed, Specialized, and Coupled</a>&rdquo;,
+          Technical Report, David R. Cheriton School of Computer Science, University of Waterloo, June 2010.
+        </li>
+      </ol>
+
+      <h2 id="formalization">Formal Semantics &amp; Mechanized Verification</h2>
+      <ol>
+        <li>
+          K. Bąk,
+          &ldquo;<a href="https://github.com/kbak/clafer-semantics" target="_blank" rel="noopener noreferrer">Machine-Checked Structural and Behavioral Semantics of Clafer in Lean 4 and Bend 2</a>&rdquo;,
+          Open-source formalization and proved language properties, 2026.
+        </li>
+        <li>
+          K. Bąk,
+          &ldquo;<a href="https://github.com/kbak/clafer-compiler-lean" target="_blank" rel="noopener noreferrer">Structural Clafer-to-Alloy Compiler in Lean 4 with Preservation Proofs</a>&rdquo;,
+          Open-source verified compiler artifact, 2026.
+        </li>
+      </ol>
+
+      <h2 id="ple">Product-Line Engineering &amp; Architecture Exploration</h2>
+      <ol>
+        <li>
+          J. A. Ross, A. Murashkin, J. H. Liang, M. Antkiewicz, and K. Czarnecki,
+          &ldquo;<a href="https://doi.org/10.1007/s10270-017-0592-y" target="_blank" rel="noopener noreferrer">Synthesis and exploration of multi-level, multi-perspective architectures of automotive embedded systems</a>&rdquo;,
+          <em>Software and Systems Modeling</em>, vol. 18, pp. 739–767, 2019.
+        </li>
+        <li>
+          A. Murashkin,
+          &ldquo;<a href="https://uwspace.uwaterloo.ca/handle/10012/8780" target="_blank" rel="noopener noreferrer">Automotive Electronic/Electric Architecture Modeling, Design Exploration and Optimization using Clafer</a>&rdquo;,
+          MMath Thesis, University of Waterloo, 2014.
+        </li>
+        <li>
+          M. Antkiewicz, K. Bąk, A. Murashkin, R. Olaechea, J. Liang, and K. Czarnecki,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/publications/view/519" target="_blank" rel="noopener noreferrer">Clafer Tools for Product Line Engineering</a>&rdquo;,
+          <em>Software Product Line Conference (SPLC)</em>, 2013.
+        </li>
+      </ol>
+
+      <h2 id="edm">Example-Driven Modeling</h2>
+      <ol>
+        <li>
+          D. Zayan, M. Antkiewicz, and K. Czarnecki,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/publications/view/541" target="_blank" rel="noopener noreferrer">Effects of Using Examples on Structural Model Comprehension</a>&rdquo;,
+          <em>International Conference on Software Engineering (ICSE)</em>, 2014.
+        </li>
+        <li>
+          K. Bąk, D. Zayan, K. Czarnecki, M. Antkiewicz, Z. Diskin, A. Wąsowski, and D. Rayside,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/publications/view/503" target="_blank" rel="noopener noreferrer">Example-Driven Modeling: Model = Abstractions + Examples</a>&rdquo;,
+          <em>ICSE New Ideas and Emerging Results (NIER)</em>, 2013.
+        </li>
+        <li>
+          M. Antkiewicz, K. Bąk, D. Zayan, K. Czarnecki, A. Wąsowski, and Z. Diskin,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/publications/view/537" target="_blank" rel="noopener noreferrer">Example-Driven Modeling Using Clafer</a>&rdquo;,
+          <em>First International Workshop on Model-Driven Engineering By Example (MDEBE @ MODELS)</em>, 2013.
+        </li>
+        <li>
+          K. Bąk, D. Zayan, K. Czarnecki, M. Antkiewicz, Z. Diskin, A. Wąsowski, and D. Rayside,
+          <em><a href="https://gsd.uwaterloo.ca/publications/view/491" target="_blank" rel="noopener noreferrer">Example-Driven Modeling (Poster)</a></em>,
+          CASCON, 2012.
+        </li>
+      </ol>
+
+      <h2 id="moo">Multi-Objective Optimization &amp; Performance Prediction</h2>
+      <ol>
+        <li>
+          A. Murashkin, M. Antkiewicz, D. Rayside, and K. Czarnecki,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/publications/view/528" target="_blank" rel="noopener noreferrer">Visualization and Exploration of Optimal Variants in Product Line Engineering</a>&rdquo;,
+          <em>Software Product Line Conference (SPLC)</em>, 2013.
+        </li>
+        <li>
+          J. Guo, K. Czarnecki, S. Apel, N. Siegmund, and A. Wąsowski,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/publications/view/532" target="_blank" rel="noopener noreferrer">Variability-Aware Performance Prediction: A Statistical Learning Approach</a>&rdquo;,
+          <em>28th IEEE/ACM International Conference on Automated Software Engineering (ASE)</em>, 2013.
+        </li>
+        <li>
+          J. Guo, K. Czarnecki, S. Apel, N. Siegmund, and A. Wąsowski,
+          <em><a href="https://gsd.uwaterloo.ca/publications/view/527" target="_blank" rel="noopener noreferrer">Why CART Works for Variability-Aware Performance Prediction? An Empirical Study on Performance Distributions</a></em>,
+          Technical Report, Generative Software Development Laboratory, University of Waterloo, Apr. 2013.
+        </li>
+        <li>
+          R. Olaechea, S. Stewart, K. Czarnecki, and D. Rayside,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/publications/view/474" target="_blank" rel="noopener noreferrer">Modeling and Multi-Objective Optimization of Quality Attributes in Variability-Rich Software</a>&rdquo;,
+          <em>Workshop on Non-Functional System Properties in Domain Specific Modeling Languages (NFPinDSML)</em>, 2012.
+        </li>
+      </ol>
+
+      <h2 id="reports">Project Reports</h2>
+      <ol>
+        <li>
+          A. Murashkin,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/sites/default/files/amurashk_HumanAspects_RELEASE2.pdf" target="_blank" rel="noopener noreferrer">Web-based GUI for Pareto front design and analysis</a>&rdquo;,
+          University of Waterloo, Dec. 2012.
+        </li>
+        <li>
+          J. Liang,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/sites/default/files/2012-liang-choco.pdf" target="_blank" rel="noopener noreferrer">Solving Clafer Models with Choco</a>&rdquo;,
+          University of Waterloo, Dec. 2012.
+        </li>
+        <li>
+          D. Zayan,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/sites/default/files/Model%20Evolution;%20Clafer%20versus%20Textual%20UML.pdf" target="_blank" rel="noopener noreferrer">Model Evolution: Comparative Study between Clafer and Textual UML</a>&rdquo;,
+          <em>CS 846 Model-Based Software Engineering</em>, University of Waterloo, Apr. 2012.
+        </li>
+        <li>
+          J. Liang,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/sites/default/files/2012-liang-correcting-clafer-models-with-automated-analysis.pdf" target="_blank" rel="noopener noreferrer">Correcting Clafer Models with Automated Analysis</a>&rdquo;,
+          <em>CS 846 Model-Based Software Engineering</em>, University of Waterloo, Apr. 2012.
+        </li>
+        <li>
+          K. Bąk,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/sites/default/files/cs744report.pdf" target="_blank" rel="noopener noreferrer">Optimized Translation of Clafer Models to Alloy</a>&rdquo;,
+          <em>CS 744 Advanced Compiler Design</em>, University of Waterloo, July 2011.
+        </li>
+        <li>
+          K. Bąk,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/sites/default/files/cs846report.pdf" target="_blank" rel="noopener noreferrer">Clafer: a Unified Language for Class and Feature Modeling</a>&rdquo;,
+          <em>CS 846 Model-Based Software Engineering</em>, University of Waterloo, Apr. 2010.
+        </li>
+      </ol>
+
+      <h2 id="foundations">Clafer Builds On This Previous Work</h2>
+      <ol>
+        <li>
+          M. Antkiewicz, K. Czarnecki, and M. D. Stephan,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/publications/view/62" target="_blank" rel="noopener noreferrer">Engineering of Framework-Specific Modeling Languages</a>&rdquo;,
+          <em>IEEE Transactions on Software Engineering</em>, vol. 35, no. 6, pp. 795–824, Nov. 2009.
+        </li>
+        <li>
+          M. D. Stephan and M. Antkiewicz,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/publications/view/170" target="_blank" rel="noopener noreferrer">Ecore.fmp: A tool for editing and instantiating class models as feature models</a>&rdquo;,
+          Electrical and Computer Engineering, University of Waterloo, May 2008.
+        </li>
+        <li>
+          K. Czarnecki, S. Helsen, and U. Eisenecker,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/publications/view/65" target="_blank" rel="noopener noreferrer">Staged configuration through specialization and multilevel configuration of feature models</a>&rdquo;,
+          <em>Software Process: Improvement and Practice</em>, vol. 10, no. 2, pp. 143–169, Apr. 2005.
+        </li>
+        <li>
+          K. Czarnecki, S. Helsen, and U. Eisenecker,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/publications/view/66" target="_blank" rel="noopener noreferrer">Formalizing cardinality-based feature models and their specialization</a>&rdquo;,
+          <em>Software Process: Improvement and Practice</em>, vol. 10, no. 1, pp. 7–29, Jan. 2005.
+        </li>
+        <li>
+          K. Czarnecki and C. H. P. Kim,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/publications/view/116" target="_blank" rel="noopener noreferrer">Cardinality-based feature modeling and constraints: a progress report</a>&rdquo;,
+          <em>International Workshop on Software Factories at OOPSLA</em>, 2005.
+        </li>
+        <li>
+          K. Czarnecki and M. Antkiewicz,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/publications/view/78" target="_blank" rel="noopener noreferrer">Mapping Features to Models: A Template Approach Based on Superimposed Variants</a>&rdquo;,
+          <em>GPCE</em>, vol. 3676, 2005.
+        </li>
+        <li>
+          C. H. P. Kim and K. Czarnecki,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/publications/view/77" target="_blank" rel="noopener noreferrer">Synchronizing Cardinality-Based Feature Models and Their Specializations</a>&rdquo;,
+          <em>ECMDA-FA</em>, vol. 3748, 2005.
+        </li>
+        <li>
+          K. Czarnecki, S. Helsen, and U. Eisenecker,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/publications/view/79" target="_blank" rel="noopener noreferrer">Staged Configuration Using Feature Models</a>&rdquo;,
+          <em>SPLC</em>, vol. 3154, 2004.
+        </li>
+        <li>
+          M. Antkiewicz and K. Czarnecki,
+          &ldquo;<a href="https://gsd.uwaterloo.ca/publications/view/117" target="_blank" rel="noopener noreferrer">FeaturePlugin: Feature Modeling Plug-In for Eclipse</a>&rdquo;,
+          <em>OOPSLA Workshop on Eclipse Technology eXchange</em>, 2004.
+        </li>
+      </ol>
+    </div>
+  </div>
+</BaseLayout>

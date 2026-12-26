@@ -1,0 +1,22 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { url } from '../utils/url';
+---
+
+<BaseLayout title="Page Not Found">
+  <div class="max-w-xl mx-auto px-4 sm:px-6 py-24 text-center">
+    <div class="font-mono text-sm font-semibold text-[#147293] mb-2">404</div>
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 mb-3">Page not found</h1>
+    <p class="text-sm text-slate-600 mb-8">
+      The page you are looking for may have moved or no longer exists.
+    </p>
+    <div class="flex flex-wrap items-center justify-center gap-3">
+      <a href={url('/')} class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#1D90B8] hover:bg-[#147293] transition">
+        Go home
+      </a>
+      <a href={url('/releases/')} class="px-4 py-2 rounded-lg text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50 transition">
+        Browse releases
+      </a>
+    </div>
+  </div>
+</BaseLayout>

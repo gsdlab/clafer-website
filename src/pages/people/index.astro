@@ -1,0 +1,193 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+interface Person {
+  name: string;
+  href?: string;
+  role: string;
+}
+
+const waterlooPeople: Person[] = [
+  {
+    name: 'Krzysztof Czarnecki',
+    href: 'https://uwaterloo.ca/waterloo-intelligent-systems-engineering-lab/profiles/krzysztof-czarnecki',
+    role: 'Research. Project co-leader. Clafer language design.',
+  },
+  {
+    name: 'Kacper Bąk',
+    href: 'https://kacper.me/',
+    role: 'Research. Clafer language design, compiler, and Lean formal verification.',
+  },
+  {
+    name: 'Michał Antkiewicz',
+    href: 'https://uwaterloo.ca/waterloo-intelligent-systems-engineering-lab/profiles/michal-antkiewicz',
+    role: 'Research. Management, requirements, design, architecture, implementation, testing, releases, and technology transfer.',
+  },
+  {
+    name: 'Jimmy Liang',
+    href: 'https://gsd.uwaterloo.ca/jliang.html',
+    role: 'Research. Main developer of Clafer IG and Choco backend. Scope computation, type system, and multi-fragment support.',
+  },
+  {
+    name: 'Alexandr Murashkin',
+    href: 'https://gsd.uwaterloo.ca/amurashk.html',
+    role: 'Research. Main developer of Clafer MOO Visualizer, Clafer IDE, and the Common UI Platform. Maintainer of Clafer Configurator.',
+  },
+  {
+    name: 'Zinovy Diskin',
+    href: 'https://gsd.uwaterloo.ca/zdiskin.html',
+    role: 'Research. Formal semantics.',
+  },
+  {
+    name: 'Eldar Khalilov',
+    href: 'https://gsd.uwaterloo.ca/ekhalilov.html',
+    role: 'Clafer implementation in JetBrains MPS, DSLs on top of Clafer, and maintenance of the Clafer web tools.',
+  },
+  {
+    name: 'Rafael Olaechea',
+    href: 'https://gsd.uwaterloo.ca/rolaechea.html',
+    role: 'Research. Main developer of Clafer MOO: exact and evolutionary multi-objective optimization algorithms.',
+  },
+  {
+    name: 'Ed Zulkoski',
+    href: 'https://gsd.uwaterloo.ca/ezulkosk.html',
+    role: 'Research. SMT solver integration and multi-objective optimization.',
+  },
+  {
+    name: 'Chris Walker',
+    role: 'Co-op. Main developer of Clafer Wiki, HTML, and GraphViz generators.',
+  },
+  {
+    name: 'Neil Vincent Redman',
+    role: 'Co-op. Main developer of Clafer Configurator and extensions to Clafer MOO Visualizer.',
+  },
+  {
+    name: 'Luke Michael Brown',
+    role: 'Co-op. Extensions to the Clafer compiler and instance generator.',
+  },
+];
+
+const ituPeople: Person[] = [
+  {
+    name: 'Andrzej Wąsowski',
+    href: 'https://itu.dk/people/wasowski/',
+    role: 'Research. Project co-leader. Clafer language design.',
+  },
+  {
+    name: 'Paulius Juodisius',
+    href: 'https://www.linkedin.com/in/pjuodisius',
+    role: 'Research. Main developer of Behavioral Clafer.',
+  },
+  {
+    name: 'Raghava Rao Mukkamala',
+    href: 'https://www.cbs.dk/en/research/departments-and-centres/department-of-digitalization/staff/rrmdigi',
+    role: 'Research. Formal semantics and testing of Behavioral Clafer.',
+  },
+];
+
+const thirdParty: Person[] = [
+  {
+    name: 'Markus Voelter',
+    href: 'https://voelter.de/',
+    role: 'Clafer implementation in JetBrains MPS and DSLs built on top of Clafer.',
+  },
+];
+---
+
+<BaseLayout
+  title="People"
+  description="Researchers, engineers, and contributors behind Clafer at WISE Lab (University of Waterloo) and the MODELS Group (IT University of Copenhagen)."
+  activeNav="people"
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+    <div class="text-xs font-semibold uppercase tracking-wider text-[#147293] mb-2">Team</div>
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 mb-3">People</h1>
+    <p class="text-base text-slate-600 leading-relaxed max-w-2xl mb-10">
+      Clafer was created and is developed through an ongoing collaboration between the University of Waterloo and the IT University of Copenhagen.
+    </p>
+
+    <div class="space-y-12">
+      <!-- Waterloo -->
+      <section>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 pb-2 border-b border-slate-200 mb-1">
+          <a href="https://uwaterloo.ca/wise-lab" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">WISE Lab</a>{' '}
+          (formerly{' '}
+          <a href="https://gsd.uwaterloo.ca/" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">GSD Lab</a>)
+          — University of Waterloo
+        </h2>
+        <dl class="divide-y divide-slate-200 text-sm">
+          {waterlooPeople.map((p) => (
+            <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
+              <dt class="font-semibold text-slate-950">
+                {p.href ? (
+                  <a href={p.href} target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+                    {p.name}
+                  </a>
+                ) : (
+                  p.name
+                )}
+              </dt>
+              <dd class="sm:col-span-2 text-slate-600">{p.role}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <!-- ITU Copenhagen -->
+      <section>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 pb-2 border-b border-slate-200 mb-1">
+          MODELS Group —{' '}
+          <a href="https://www.itu.dk/" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">IT University of Copenhagen</a>
+        </h2>
+        <dl class="divide-y divide-slate-200 text-sm">
+          {ituPeople.map((p) => (
+            <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
+              <dt class="font-semibold text-slate-950">
+                {p.href ? (
+                  <a href={p.href} target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+                    {p.name}
+                  </a>
+                ) : (
+                  p.name
+                )}
+              </dt>
+              <dd class="sm:col-span-2 text-slate-600">{p.role}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <!-- Third-Party Contributors -->
+      <section>
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 pb-2 border-b border-slate-200 mb-1">
+          Third-Party Contributors
+        </h2>
+        <dl class="divide-y divide-slate-200 text-sm">
+          {thirdParty.map((p) => (
+            <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
+              <dt class="font-semibold text-slate-950">
+                <a href={p.href} target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+                  {p.name}
+                </a>
+              </dt>
+              <dd class="sm:col-span-2 text-slate-600">{p.role}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      <!-- Acknowledgements -->
+      <section class="pt-2 border-t border-slate-200 text-sm text-slate-600">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-2">Acknowledgements</h2>
+        <p class="leading-relaxed">
+          We would like to thank{' '}
+          <a href="https://gsd.uwaterloo.ca/j25ross.html" target="_blank" rel="noopener noreferrer" class="text-slate-900 hover:text-[#147293] underline decoration-slate-300 underline-offset-2">Jordan Ross</a>,{' '}
+          <a href="https://gsd.uwaterloo.ca/lpassos.html" target="_blank" rel="noopener noreferrer" class="text-slate-900 hover:text-[#147293] underline decoration-slate-300 underline-offset-2">Leonardo Passos</a>,{' '}
+          <a href="https://gsd.uwaterloo.ca/mnovakovic.html" target="_blank" rel="noopener noreferrer" class="text-slate-900 hover:text-[#147293] underline decoration-slate-300 underline-offset-2">Marko Novakovic</a>, and{' '}
+          <a href="https://gsd.uwaterloo.ca/dzayan.html" target="_blank" rel="noopener noreferrer" class="text-slate-900 hover:text-[#147293] underline decoration-slate-300 underline-offset-2">Dina Zayan</a>{' '}
+          for their contributions to Clafer language design and development.
+        </p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

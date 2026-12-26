@@ -1,0 +1,95 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getSortedPosts, url, formatDate } from '../../../utils/url';
+
+export async function getStaticPaths() {
+  const posts = await getSortedPosts();
+  return posts.map((post, idx) => ({
+    params: {
+      year: post.data.year,
+      month: post.data.month,
+      slug: post.data.postSlug,
+    },
+    props: {
+      post,
+      newerPost: idx > 0 ? posts[idx - 1] : null,
+      olderPost: idx < posts.length - 1 ? posts[idx + 1] : null,
+    },
+  }));
+}
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  newerPost: CollectionEntry<'posts'> | null;
+  olderPost: CollectionEntry<'posts'> | null;
+}
+
+const { post, newerPost, olderPost } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={post.data.title} description={post.data.summary} activeNav="releases">
+  <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+    <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-4">
+      <a href={url('/releases/')} class="hover:text-[#147293] font-medium">← Releases</a>
+      {post.data.version && (
+        <>
+          <span aria-hidden="true">/</span>
+          <span class="px-2 py-0.5 rounded font-mono font-semibold bg-[#eef7fb] text-[#147293]">
+            v{post.data.version}
+          </span>
+        </>
+      )}
+    </div>
+
+    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 leading-tight">
+      {post.data.title}
+    </h1>
+
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500 mt-3 pb-6 border-b border-slate-200">
+      <span>
+        By{' '}
+        {post.data.authorUrl ? (
+          <a href={post.data.authorUrl} target="_blank" rel="noopener noreferrer" class="text-slate-800 hover:text-[#147293] font-medium">
+            {post.data.author}
+          </a>
+        ) : (
+          <strong class="font-medium text-slate-800">{post.data.author}</strong>
+        )}
+      </span>
+      <span aria-hidden="true">·</span>
+      <time datetime={post.data.date.toISOString().slice(0, 10)}>
+        {formatDate(post.data.date)}
+      </time>
+    </div>
+
+    <div class="prose prose-slate max-w-none mt-8">
+      <Content />
+    </div>
+
+    <!-- Previous / Next Navigation -->
+    <nav class="mt-12 pt-6 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm" aria-label="Adjacent posts">
+      <div>
+        {olderPost && (
+          <a href={url(olderPost.data.legacyPath)} class="group block">
+            <div class="text-xs text-slate-500 mb-0.5">← Older</div>
+            <div class="font-semibold text-slate-900 group-hover:text-[#147293] transition leading-snug">
+              {olderPost.data.title}
+            </div>
+          </a>
+        )}
+      </div>
+      <div class="sm:text-right">
+        {newerPost && (
+          <a href={url(newerPost.data.legacyPath)} class="group block">
+            <div class="text-xs text-slate-500 mb-0.5">Newer →</div>
+            <div class="font-semibold text-slate-900 group-hover:text-[#147293] transition leading-snug">
+              {newerPost.data.title}
+            </div>
+          </a>
+        )}
+      </div>
+    </nav>
+  </article>
+</BaseLayout>

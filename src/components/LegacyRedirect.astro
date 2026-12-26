@@ -1,0 +1,26 @@
+---
+import { url } from '../utils/url';
+
+interface Props {
+  to: string;
+  title?: string;
+}
+
+const { to, title = 'Redirecting…' } = Astro.props;
+const target = url(to);
+const canonical = new URL(target, Astro.site ?? 'https://clafer.org').toString();
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>{title}</title>
+    <link rel="canonical" href={canonical} />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <meta name="robots" content="noindex" />
+  </head>
+  <body>
+    <p>Redirecting to <a href={target}>{target}</a>…</p>
+  </body>
+</html>

@@ -1,0 +1,230 @@
+---
+import { Code } from 'astro:components';
+import claferGrammar from '../../grammars/clafer.tmLanguage.json';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url } from '../../utils/url';
+
+const claferLang = { ...claferGrammar, name: 'clafer' };
+
+const fmCode = `telematicsSystem
+  xor channel
+    single
+    dual
+  extraDisplay ?
+  xor size
+    small
+    large`;
+
+const metaCode = `abstract comp
+  version -> integer = 1 + 2
+
+abstract ECU : comp
+
+abstract display : comp
+  server -> ECU
+  [ this.version >= server.version ]`;
+
+const classCode = `abstract plaECU : ECU
+  \`display 1..2
+    [ server = parent ]
+
+ECU1 : plaECU
+ECU2 : plaECU ?
+master -> ECU1`;
+
+const constraintsCode = `[ dual
+  extraDisplay
+  telematicsSystem.size.large ]`;
+
+const temporalCode = `TrafficLight
+  xor state
+    initial Red
+    Green
+    Yellow
+  [ always (Red => next Green) ]
+  [ always (Green => next Yellow) ]
+  [ always (Yellow => next Red) ]`;
+
+const optCode = `Design
+  side -> real
+  cost -> integer
+  [ side * side = 2 ]
+  [ side > 0 ]
+  [ cost >= 10 && cost <= 40 ]
+
+<< min Design.cost >>`;
+---
+
+<BaseLayout
+  title="Examples"
+  description="Short Clafer examples covering feature models, meta-models, class diagrams, temporal specifications, and Z3 optimization."
+  activeNav="learn"
+>
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
+    <div class="text-xs font-semibold uppercase tracking-wider text-[#147293] mb-2">Learn</div>
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 mb-3">Examples</h1>
+    <p class="text-base text-slate-600 leading-relaxed max-w-2xl mb-10">
+      A quick tour of what Clafer models look like—from product-line feature models and UML-style meta-models to temporal logic and multi-objective optimization.
+      For larger interactive models, visit the
+      <a href="https://wiselab.uwaterloo.ca/modelwiki/" target="_blank" rel="noopener noreferrer" class="text-[#147293] font-medium hover:underline">Clafer Model Wiki ↗</a>
+      or open <a href="https://wiselab.uwaterloo.ca/claferide/" target="_blank" rel="noopener noreferrer" class="text-[#147293] font-medium hover:underline">Clafer IDE ↗</a>.
+    </p>
+
+    <div class="space-y-12 divide-y divide-slate-200">
+      <!-- Feature Model -->
+      <section class="pt-0">
+        <h2 class="text-xl font-bold text-slate-950">Feature Model</h2>
+        <p class="text-sm text-slate-600 mt-1 mb-5">
+          <a href="https://en.wikipedia.org/wiki/Feature_model" target="_blank" rel="noopener noreferrer" class="text-[#147293] hover:underline">Feature models</a>
+          express families of products in software product lines, capturing commonalities and variability concisely.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Clafer model</div>
+            <div class="rounded-lg border border-slate-200 bg-slate-50 p-1 text-xs overflow-x-auto hero-code">
+              <Code code={fmCode} lang={claferLang} theme="github-light" />
+            </div>
+          </div>
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Visualization (CVL notation)</div>
+            <div class="rounded-lg border border-slate-200 bg-white p-4 flex items-center justify-center">
+              <img src={url('/images/examples/fm.png')} alt="Telematics feature model diagram in CVL notation" class="max-w-full h-auto" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Meta-Model -->
+      <section class="pt-10">
+        <h2 class="text-xl font-bold text-slate-950">Meta-Model</h2>
+        <p class="text-sm text-slate-600 mt-1 mb-5">
+          <a href="https://en.wikipedia.org/wiki/Metamodeling" target="_blank" rel="noopener noreferrer" class="text-[#147293] hover:underline">Meta-models</a>
+          define reusable abstractions, typed references, and invariants over models.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Clafer model</div>
+            <div class="rounded-lg border border-slate-200 bg-slate-50 p-1 text-xs overflow-x-auto hero-code">
+              <Code code={metaCode} lang={claferLang} theme="github-light" />
+            </div>
+          </div>
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Visualization (UML notation)</div>
+            <div class="rounded-lg border border-slate-200 bg-white p-4 flex items-center justify-center">
+              <img src={url('/images/examples/metamodel.png')} alt="Component, ECU, and Display meta-model in UML notation" class="max-w-full h-auto" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Class & Object Diagrams + Constraints -->
+      <section class="pt-10">
+        <h2 class="text-xl font-bold text-slate-950">Class Diagrams, Instances &amp; Constraints</h2>
+        <p class="text-sm text-slate-600 mt-1 mb-5">
+          Specialize abstract concepts into concrete components, bind references, and restrict valid configurations with first-order constraints.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          <div class="space-y-4">
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Clafer model</div>
+              <div class="rounded-lg border border-slate-200 bg-slate-50 p-1 text-xs overflow-x-auto hero-code">
+                <Code code={classCode} lang={claferLang} theme="github-light" />
+              </div>
+            </div>
+            <div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Constraints</div>
+              <div class="rounded-lg border border-slate-200 bg-slate-50 p-1 text-xs overflow-x-auto hero-code">
+                <Code code={constraintsCode} lang={claferLang} theme="github-light" />
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Visualization (UML notation)</div>
+            <div class="rounded-lg border border-slate-200 bg-white p-4 flex items-center justify-center">
+              <img src={url('/images/examples/class.png')} alt="Class and object diagram for plaECU and displays" class="max-w-full h-auto" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Temporal & Optimization -->
+      <section class="pt-10">
+        <h2 class="text-xl font-bold text-slate-950">Temporal Specifications &amp; Z3 Optimization</h2>
+        <p class="text-sm text-slate-600 mt-1 mb-5">
+          Clafer supports linear temporal logic (LTL) traces with Alloy and Z3, as well as exact real arithmetic and multi-objective Pareto optimization.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Temporal state machine</span>
+              <a
+                href="https://wiselab.uwaterloo.ca/claferide/?claferFileURL=https://wiselab.uwaterloo.ca/claferide/Examples/CoffeeMachine.cfr"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-xs font-medium text-[#147293] hover:underline"
+              >
+                Coffee Machine demo in Clafer IDE ↗
+              </a>
+            </div>
+            <div class="rounded-lg border border-slate-200 bg-slate-50 p-1 text-xs overflow-x-auto hero-code">
+              <Code code={temporalCode} lang={claferLang} theme="github-light" />
+            </div>
+          </div>
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Exact reals &amp; optimization (Z3)</div>
+            <div class="rounded-lg border border-slate-200 bg-slate-50 p-1 text-xs overflow-x-auto hero-code">
+              <Code code={optCode} lang={claferLang} theme="github-light" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Larger Collections -->
+      <section class="pt-10">
+        <h2 class="text-xl font-bold text-slate-950 mb-4">Larger Collections &amp; Case Studies</h2>
+        <div class="divide-y divide-slate-200 border-y border-slate-200 text-sm">
+          <div class="py-3.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+            <div>
+              <a href="https://wiselab.uwaterloo.ca/modelwiki/" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-950 hover:text-[#147293]">
+                Clafer Model Wiki ↗
+              </a>
+              <span class="text-slate-600"> — Executable library of domain, variability, optimization, and behavioral models.</span>
+            </div>
+          </div>
+          <div class="py-3.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+            <div>
+              <a href="https://github.com/gsdlab/ClaferCaseStudies" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-950 hover:text-[#147293]">
+                Clafer Case Studies ↗
+              </a>
+              <span class="text-slate-600"> — Published automotive E/E architecture models (Power Window, Door Locks, AADL) and SAT/SMT by Example encodings verified across Choco, Z3, and Alloy.</span>
+            </div>
+          </div>
+          <div class="py-3.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+            <div>
+              <a href="https://wiselab.uwaterloo.ca/railwaywiki/" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-950 hover:text-[#147293]">
+                Railway Wiki ↗
+              </a>
+              <span class="text-slate-600"> &amp; </span>
+              <a href="https://wiselab.uwaterloo.ca/trafficlightswiki/" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-950 hover:text-[#147293]">
+                Traffic Lights Wiki ↗
+              </a>
+              <span class="text-slate-600"> — Guided, executable domain modeling tutorials.</span>
+            </div>
+          </div>
+          <div class="py-3.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+            <div>
+              <a href="https://github.com/gsdlab/clafer/tree/master/test/positive" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-950 hover:text-[#147293]">
+                Clafer Test Suite ↗
+              </a>
+              <span class="text-slate-600"> &amp; </span>
+              <a href="https://github.com/gsdlab/claferIG/tree/master/test/positive" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-950 hover:text-[#147293]">
+                Clafer IG Test Suite ↗
+              </a>
+              <span class="text-slate-600"> — Language coverage and solver regression models.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

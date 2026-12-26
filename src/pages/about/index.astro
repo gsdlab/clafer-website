@@ -1,0 +1,88 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { url } from '../../utils/url';
+---
+
+<BaseLayout
+  title="About"
+  description="Clafer (class, feature, reference) is a lightweight modeling language unifying structural, variability, and behavioral modeling."
+  activeNav="learn"
+>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+    <div class="text-xs font-semibold uppercase tracking-wider text-[#147293] mb-2">Overview</div>
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 mb-6">About Clafer</h1>
+
+    <div class="prose prose-slate max-w-none">
+      <p class="lead text-slate-700">
+        <strong>Clafer</strong> (<strong>cla</strong>ss, <strong>fe</strong>ature, <strong>r</strong>eference) is a general-purpose lightweight modeling language.
+        Lightweight modeling improves understanding of a problem domain in the early stages of software and systems development, helping teams catch design flaws and clarify requirements before committing to implementation.
+      </p>
+
+      <p>
+        Clafer's goal is to make formal, automated modeling accessible to a wider range of users and domains—from software product lines and embedded architectures to enterprise systems and protocol specifications.
+      </p>
+
+      <h2>What can you do with Clafer?</h2>
+
+      <ul>
+        <li>
+          <strong>Domain, structural, and variability modeling.</strong>
+          A single Clafer model can express feature models, class diagrams, meta-models, and reference architectures augmented with rich constraints.
+        </li>
+        <li>
+          <strong>Behavioral and temporal modeling.</strong>
+          Specify dynamic systems, state transitions, initial values, and linear temporal logic (LTL) properties—including past-time operators—in the same notation.
+        </li>
+        <li>
+          <strong>Automated verification and validation.</strong>
+          The Clafer solution generator (<code>clafersg</code>) and instance generators use
+          <a href="https://choco-solver.org/" target="_blank" rel="noopener noreferrer">Choco4</a>,
+          <a href="https://alloytools.org/" target="_blank" rel="noopener noreferrer">Alloy</a>, and
+          <a href="https://github.com/Z3Prover/z3" target="_blank" rel="noopener noreferrer">Z3</a>
+          to check consistency, verify assertions, validate examples, and derive concrete instances or execution traces.
+        </li>
+        <li>
+          <strong>Model completion and configuration.</strong>
+          Specify partial choices and let the reasoner automatically complete remaining features, references, and numeric or string attribute values into valid configurations.
+        </li>
+        <li>
+          <strong>Multi-objective optimization.</strong>
+          Compute proven Pareto-optimal designs across competing quality attributes (integer, decimal, and exact real objectives) and explore trade-offs interactively with
+          <a href="https://wiselab.uwaterloo.ca/clafervisualizer/" target="_blank" rel="noopener noreferrer">Clafer MOO Visualizer</a>.
+        </li>
+        <li>
+          <strong>Debugging inconsistent models.</strong>
+          When a model has contradicting constraints, the solvers compute minimal unsatisfiable cores to pinpoint conflicting requirements.
+        </li>
+      </ul>
+
+      <h2>What is lightweight about Clafer?</h2>
+
+      <ul>
+        <li>
+          <strong>Minimalistic syntax and semantics.</strong>
+          A small, orthogonal core—backed by machine-checked semantics in Lean 4—keeps simple models concise while scaling to complex domain concepts.
+        </li>
+        <li>
+          <strong>No heavy setup required to start.</strong>
+          Models can be sketched on a whiteboard, written in any text editor, or tested immediately in <a href="https://wiselab.uwaterloo.ca/claferide/" target="_blank" rel="noopener noreferrer">Clafer IDE</a>. When deeper analysis is needed, the solvers are push-button.
+        </li>
+        <li>
+          <strong>Method-agnostic.</strong>
+          Clafer fits naturally alongside
+          <a href="https://en.wikipedia.org/wiki/Domain-driven_design" target="_blank" rel="noopener noreferrer">domain-driven design</a>,
+          <a href="https://en.wikipedia.org/wiki/Agile_modeling" target="_blank" rel="noopener noreferrer">agile modeling</a>,
+          example-driven modeling, and
+          <a href="https://en.wikipedia.org/wiki/Specification_by_example" target="_blank" rel="noopener noreferrer">specification by example</a>.
+        </li>
+      </ul>
+
+      <hr />
+
+      <p>
+        Ready to see Clafer in action? Browse the <a href={url('/examples/')}>Examples</a>, read the
+        <a href={url('/documentation/')}>Documentation</a>, or <a href={url('/install/')}>install the toolchain</a>.
+      </p>
+    </div>
+  </div>
+</BaseLayout>

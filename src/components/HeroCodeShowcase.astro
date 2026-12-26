@@ -1,0 +1,182 @@
+---
+import { Code } from 'astro:components';
+import claferGrammar from '../grammars/clafer.tmLanguage.json';
+
+const claferLang = {
+  ...claferGrammar,
+  name: 'clafer',
+};
+
+const examples = [
+  {
+    id: 'feature',
+    label: 'Feature Model',
+    file: 'Telematics.cfr',
+    backend: 'Choco4',
+    ideHref: 'https://wiselab.uwaterloo.ca/claferide/',
+    code: `// Product-line variability in 8 lines
+telematicsSystem
+  xor channel
+    single
+    dual
+  extraDisplay ?
+  xor size
+    small
+    large
+  [ dual => extraDisplay ]`,
+    output: `Choco> Instance #1 of 6
+telematicsSystem
+  channel = dual
+  extraDisplay
+  size = large`,
+  },
+  {
+    id: 'structure',
+    label: 'Class & Meta',
+    file: 'Architecture.cfr',
+    backend: 'Choco4 / Alloy',
+    ideHref: 'https://wiselab.uwaterloo.ca/claferide/',
+    code: `abstract comp
+  version -> integer = 2
+
+abstract ECU : comp
+abstract display : comp
+  server -> ECU
+  [ this.version >= server.version ]
+
+ECU1 : ECU
+mainDisplay : display`,
+    output: `Choco> Consistent · 1 instance
+ECU1 (version = 2)
+mainDisplay (version = 2)
+  server -> ECU1`,
+  },
+  {
+    id: 'temporal',
+    label: 'Temporal',
+    file: 'TrafficLight.cfr',
+    backend: 'Alloy / Z3',
+    ideHref: 'https://wiselab.uwaterloo.ca/claferide/?claferFileURL=https://wiselab.uwaterloo.ca/claferide/Examples/CoffeeMachine.cfr',
+    code: `TrafficLight
+  xor state
+    initial Red
+    Green
+    Yellow
+  [ always (Red => next Green) ]
+  [ always (Green => next Yellow) ]
+  [ always (Yellow => next Red) ]`,
+    output: `Alloy> Trace (loop at S0)
+S0: state = Red
+S1: state = Green
+S2: state = Yellow  --> S0`,
+  },
+  {
+    id: 'z3',
+    label: 'Z3 & Reals',
+    file: 'SquareOpt.cfr',
+    backend: 'Z3 SMT',
+    ideHref: 'https://wiselab.uwaterloo.ca/claferide/',
+    code: `// Exact reals & Pareto optimization
+Design
+  side -> real
+  cost -> integer
+  [ side * side = 2 ]
+  [ side > 0 ]
+  [ cost >= 10 && cost <= 40 ]
+
+<< min Design.cost >>`,
+    output: `Z3> Proven Pareto-optimal
+Design
+  side = 1.41421356... (exact root(2))
+  cost = 10`,
+  },
+];
+---
+
+<div class="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden" data-code-showcase>
+  <!-- Tabs -->
+  <div class="flex items-center justify-between gap-2 px-3 py-2 border-b border-slate-200 bg-slate-50 overflow-x-auto">
+    <div class="flex items-center gap-1" role="tablist" aria-label="Clafer language examples">
+      {examples.map((ex, i) => (
+        <button
+          type="button"
+          role="tab"
+          aria-selected={i === 0 ? 'true' : 'false'}
+          data-tab-btn={ex.id}
+          class:list={[
+            'px-2.5 py-1 rounded-md text-xs font-medium border whitespace-nowrap transition cursor-pointer',
+            i === 0
+              ? 'bg-white text-[#147293] border-slate-300 shadow-xs'
+              : 'text-slate-600 border-transparent hover:text-slate-900',
+          ]}
+        >
+          {ex.label}
+        </button>
+      ))}
+    </div>
+    <span class="text-xs font-mono text-slate-400 hidden sm:inline shrink-0" data-file-label>
+      {examples[0].file}
+    </span>
+  </div>
+
+  <!-- Panels -->
+  {examples.map((ex, i) => (
+    <div
+      role="tabpanel"
+      data-tab-panel={ex.id}
+      data-file-name={ex.file}
+      class:list={[i !== 0 && 'hidden']}
+    >
+      <div class="hero-code bg-white">
+        <Code code={ex.code} lang={claferLang} theme="github-light" />
+      </div>
+
+      <div class="border-t border-slate-800 bg-slate-900 px-4 py-3 text-slate-200">
+        <div class="flex items-center justify-between gap-2 mb-1.5 text-xs">
+          <span class="font-mono text-slate-400">
+            Solver output · <span class="text-sky-300">{ex.backend}</span>
+          </span>
+          <a
+            href={ex.ideHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-medium text-sky-300 hover:text-sky-200 transition"
+          >
+            Open in Clafer IDE ↗
+          </a>
+        </div>
+        <pre class="text-xs font-mono leading-relaxed text-emerald-300 overflow-x-auto m-0">{ex.output}</pre>
+      </div>
+    </div>
+  ))}
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-code-showcase]');
+    if (!root) return;
+    const btns = root.querySelectorAll('[data-tab-btn]');
+    const panels = root.querySelectorAll('[data-tab-panel]');
+    const fileLabel = root.querySelector('[data-file-label]');
+
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-tab-btn');
+        btns.forEach((b) => {
+          const active = b === btn;
+          b.setAttribute('aria-selected', String(active));
+          b.className = active
+            ? 'px-2.5 py-1 rounded-md text-xs font-medium border whitespace-nowrap transition cursor-pointer bg-white text-[#147293] border-slate-300 shadow-xs'
+            : 'px-2.5 py-1 rounded-md text-xs font-medium border whitespace-nowrap transition cursor-pointer text-slate-600 border-transparent hover:text-slate-900';
+        });
+        panels.forEach((p) => {
+          const match = p.getAttribute('data-tab-panel') === id;
+          p.classList.toggle('hidden', !match);
+          if (match && fileLabel) {
+            fileLabel.textContent = p.getAttribute('data-file-name') || '';
+          }
+        });
+      });
+    });
+  })();
+</script>

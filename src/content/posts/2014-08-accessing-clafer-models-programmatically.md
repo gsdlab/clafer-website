@@ -1,0 +1,22 @@
+---
+title: "Accessing Clafer Models Programmatically"
+date: 2015-07-28
+author: "Michał Antkiewicz"
+authorUrl: "http://gsd.uwaterloo.ca/mantkiew"
+summary: "Since we ourselves translate Clafer into many output formats and use many different programming languages in the various tools (Haskell, Java, JavaScript), we developed ways of accessing the…"
+year: "2014"
+month: "08"
+postSlug: "accessing-clafer-models-programmatically"
+legacyPath: "/2014/08/accessing-clafer-models-programmatically.html"
+---
+Since we ourselves translate Clafer into many output formats and use many different programming languages in the various tools (Haskell, Java, JavaScript), we developed ways of accessing the compiler's intermediate representation (IR), which represents fully-resolved information about Clafer models. This way, the compiler does all the hard work and the downstream tools can access the model conveniently.<br />
+<a name='more'></a><br />
+Of course, the best way to access the IR is to call the compiler directly from Haskell via the API. The IR is a tree data structure defined in <a href="https://github.com/gsdlab/clafer/blob/master/src/Language/Clafer/Intermediate/Intclafer.hs">Intclafer.hs</a>. The abstract syntax is defined (automatically generated from the <a href="https://github.com/gsdlab/clafer/blob/master/src/clafer.cf">grammar</a>) in <a href="https://github.com/gsdlab/clafer/blob/master/src/Language/Clafer/Front/Absclafer.hs">Absclafer.hs</a>. After parsing, which creates the abstract syntax tree (AST), the compiler desugars the AST into the IR. The IR is then used as the basis of subsequent analyses (e.g., name, inheritance, and type resolution, and scope analysis), and it is rewritten to contain the results of these analyses. Finally, a number of generators can be invoked to produce the various outputs, such as, Alloy code, HTML rendering, or Graph rendering in GraphViz DOT language. <br />
+<br />
+The various generators are located in the <a href="https://github.com/gsdlab/clafer/tree/master/src/Language/Clafer/Generator">Generator</a> folder. Some generators are simple (like <a href="https://github.com/gsdlab/clafer/blob/master/src/Language/Clafer/Generator/Html.hs">Html.hs</a>), some produce output such that the traceability information is preserved (<a href="https://github.com/gsdlab/clafer/blob/master/src/Language/Clafer/Generator/Alloy.hs">Alloy.hs</a>). Some generators are driven by the abstract syntax, like the HTML one which needs to preserve the original model layout, some are driven by the IR, like the Alloy one, which is more concerned about the semantics than the syntax.<br />
+<br />
+The second best way to access the IR is to use the JSON output. Running the compiler with <code>--mode=json model.cfr</code> produces a file <code>model.json</code>. The JSON representation is an automatic serialization of the IR datatypes from  <a href="https://github.com/gsdlab/clafer/blob/master/src/Language/Clafer/Intermediate/Intclafer.hs">Intclafer.hs</a> and it contains full information about the model known to the compiler at the end of the compilation. This representation is used by the web tools 0.4.0.<br />
+<br />
+The third best way to access the IR is to use the JavaScript output. Running the compiler with <code>--mode=choco model.cfr</code> produces a file <code>model.js</code>. The JavaScript representation is very compact and very convenient to work with. The project <a href="https://github.com/gsdlab/chocosolver/tree/master/src/main/java/org/clafer">chocosolver</a>, then defines Java classes for both the <a href="https://github.com/gsdlab/chocosolver/tree/master/src/main/java/org/clafer/ast">AST</a> and the <a href="https://github.com/gsdlab/chocosolver/tree/master/src/main/java/org/clafer/ast">IR</a> and evaluates the JavaScript to instantiate these classes (see the method <a href="https://github.com/gsdlab/chocosolver/blob/master/src/main/java/org/clafer/javascript/JavascriptShell.java#L157-L172">JavascriptShell.load</a>).<br />
+<br />
+Finally, a parser can be generated directly using <a href="http://bnfc.digitalgrammars.com/">BNFC</a>. We are using a customized <a href="https://github.com/juodaspaulius/bnfc">BNFC</a> to generate the Haskell implementation from <a href="https://github.com/gsdlab/clafer/blob/master/src/clafer.cf">Clafer grammar</a>, but it can also be used to generate implementation for C, C++, C#, Java, and OCaml. This way is not recommended as it requires reimplementing all processing done by the compiler.
