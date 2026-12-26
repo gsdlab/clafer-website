@@ -5,14 +5,14 @@ Static site for the [Clafer](https://clafer.org) lightweight modeling language, 
 ## Local Development
 
 ```bash
-npm install
+npm ci            # install exact locked dependencies (scripts disabled via .npmrc)
 npm run dev       # http://localhost:4321
 npm run check     # Astro type and template diagnostics
 npm run build     # production build into dist/
 npm run preview   # preview built site
 ```
 
-Pull requests and deployments run the Astro check before building the site.
+Pull requests and deployments verify dependency locks (`node scripts/check-dependencies.mjs`), npm registry signatures (`npm audit signatures`), and Astro type/template checks before building the site.
 
 To test subpath deployment (as hosted on GitHub Pages without a custom domain):
 
