@@ -1,0 +1,71 @@
+---
+interface Props {
+  label: string;
+  buttonLabel?: string;
+}
+const { label, buttonLabel = 'Copy code' } = Astro.props;
+---
+
+<div class="min-w-0" data-copy-block>
+  <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-2">
+    <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">{label}</div>
+    <button
+      type="button"
+      hidden
+      data-copy-button
+      aria-label={`${buttonLabel}: ${label}`}
+      class="hidden min-h-8 min-w-20 px-2 py-1 rounded border border-slate-300 bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-950 cursor-pointer"
+    >{buttonLabel}</button>
+  </div>
+  <div data-copy-content><slot /></div>
+  <p data-copy-status role="status" class="sr-only"></p>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-copy-block]').forEach((block) => {
+    const button = block.querySelector<HTMLButtonElement>('[data-copy-button]');
+    const pre = block.querySelector<HTMLPreElement>('[data-copy-content] pre');
+    const status = block.querySelector<HTMLElement>('[data-copy-status]');
+    if (!button || !pre || !status) return;
+
+    const code = pre.querySelector('code') ?? pre;
+    const label = button.textContent ?? 'Copy code';
+    const accessibleLabel = button.getAttribute('aria-label') ?? label;
+    let copying = false;
+    let reset: ReturnType<typeof setTimeout>;
+    button.hidden = false;
+    button.classList.remove('hidden');
+
+    button.addEventListener('click', async () => {
+      if (copying) return;
+      copying = true;
+      clearTimeout(reset);
+      status.textContent = '';
+      button.setAttribute('aria-busy', 'true');
+      try {
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        button.textContent = 'Copied';
+        button.setAttribute('aria-label', `${accessibleLabel} — copied`);
+        status.className = 'sr-only';
+        status.textContent = 'Copied to clipboard.';
+      } catch {
+        button.textContent = label;
+        button.setAttribute('aria-label', accessibleLabel);
+        const selection = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        status.className = 'mt-2 text-sm text-slate-700';
+        status.textContent = 'Couldn’t copy automatically. Select the code and use your device’s Copy action.';
+      } finally {
+        copying = false;
+        button.removeAttribute('aria-busy');
+        reset = setTimeout(() => {
+          button.textContent = label;
+          button.setAttribute('aria-label', accessibleLabel);
+        }, 2500);
+      }
+    });
+  });
+</script>

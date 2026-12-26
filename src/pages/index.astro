@@ -192,7 +192,7 @@ const jsonLd = {
                       </span>
                     )}
                     <h3 class="text-base font-bold text-slate-950 group-hover:text-[#147293] transition leading-snug">
-                      {post.data.title}
+                      {post.data.shortTitle ?? post.data.title}
                     </h3>
                   </div>
                   <time datetime={post.data.date.toISOString().slice(0, 10)} class="text-xs text-slate-500 shrink-0">

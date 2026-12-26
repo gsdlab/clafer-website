@@ -1,14 +1,13 @@
 ---
 import { Code } from 'astro:components';
 import { claferLang } from '../../grammars/clafer';
+import CopyableCode from '../../components/CopyableCode.astro';
+import DiagramPreview from '../../components/DiagramPreview.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FeatureModelDiagram from '../../components/diagrams/FeatureModelDiagram.astro';
 import { FIRST_MODEL_GUIDE } from '../../data/firstModel';
 import { BINARY_DISTRIBUTIONS_URL } from '../../data/site';
-import { getLatestRelease, url } from '../../utils/url';
-
-const latestRelease = await getLatestRelease();
-const ver = latestRelease?.data.version ?? FIRST_MODEL_GUIDE.version;
+import { url } from '../../utils/url';
 ---
 
 <BaseLayout
@@ -24,7 +23,7 @@ const ver = latestRelease?.data.version ?? FIRST_MODEL_GUIDE.version;
     </p>
 
     <!-- Intended question -->
-    <div class="border-l-2 border-[#126B8A] pl-4 py-1 mb-10 text-sm text-slate-700">
+    <div class="border-l-2 border-[#126B8A] pl-4 py-1 mb-10 text-base text-slate-700">
       <strong class="text-slate-950">Question we're answering:</strong> {FIRST_MODEL_GUIDE.question}
     </div>
 
@@ -32,7 +31,7 @@ const ver = latestRelease?.data.version ?? FIRST_MODEL_GUIDE.version;
       <!-- Step 1: The model -->
       <section id="model" class="scroll-mt-24">
         <h2 class="text-xl font-bold text-slate-950 mb-2">1. Write a small feature model</h2>
-        <p class="text-sm text-slate-600 mb-5 leading-relaxed">
+        <p class="text-base text-slate-600 mb-5 leading-relaxed">
           Save or{' '}
           <a href={url(FIRST_MODEL_GUIDE.downloadPath)} download={FIRST_MODEL_GUIDE.fileName} class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">download</a>{' '}
           the following 8-line model as <code>{FIRST_MODEL_GUIDE.fileName}</code> (or paste it into{' '}
@@ -42,16 +41,17 @@ const ver = latestRelease?.data.version ?? FIRST_MODEL_GUIDE.version;
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
           <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">{FIRST_MODEL_GUIDE.fileName}</div>
-            <div class="rounded-lg border border-slate-200 bg-slate-50 p-1 text-xs overflow-x-auto hero-code">
-              <Code code={FIRST_MODEL_GUIDE.initialCode} lang={claferLang} theme="github-light" />
-            </div>
+            <CopyableCode label="Initial model" buttonLabel="Copy model">
+              <div class="rounded-lg border border-slate-200 overflow-hidden hero-code">
+                <Code code={FIRST_MODEL_GUIDE.initialCode} lang={claferLang} theme="github-light" />
+              </div>
+            </CopyableCode>
           </div>
           <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Equivalent FODA diagram</div>
-            <div class="rounded-lg border border-slate-200 bg-white p-4 flex items-center justify-center">
+            <div class="min-h-8 flex items-center text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Equivalent FODA diagram</div>
+            <DiagramPreview label="Feature model diagram">
               <FeatureModelDiagram />
-            </div>
+            </DiagramPreview>
           </div>
         </div>
       </section>
@@ -63,39 +63,42 @@ const ver = latestRelease?.data.version ?? FIRST_MODEL_GUIDE.version;
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-4 items-start">
           <!-- Browser -->
           <div class="min-w-0 rounded-xl border border-slate-200 p-6 flex flex-col gap-4">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-[#126B8A]">Option A · Browser (zero install)</h3>
-            <ol class="list-decimal pl-5 space-y-2.5 text-sm text-slate-700 leading-relaxed">
+            <h3 class="text-base font-semibold text-[#126B8A]">In your browser</h3>
+            <ol class="list-decimal pl-5 space-y-2.5 text-base text-slate-700 leading-relaxed">
               <li>
                 Open{' '}
                 <a href="https://wiselab.uwaterloo.ca/claferide/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer IDE ↗</a>.
               </li>
-              <li>Paste <code>{FIRST_MODEL_GUIDE.fileName}</code> into the editor and click <strong>Compile</strong>.</li>
+              <li>Paste the model above into the editor and click <strong>Compile</strong>.</li>
               <li>Click <strong>Next</strong> in the Instance Generator pane to step through all valid configurations.</li>
             </ol>
           </div>
 
           <!-- Local CLI -->
           <div class="min-w-0 rounded-xl border border-slate-200 p-6 flex flex-col gap-4">
-            <h3 class="text-xs font-semibold uppercase tracking-wider text-[#126B8A]">Option B · Local Java Toolchain (v{ver})</h3>
-            <p class="text-sm text-slate-600 leading-relaxed">
-              <strong>Prerequisites:</strong> {FIRST_MODEL_GUIDE.prerequisites}.
+            <h3 class="text-base font-semibold text-[#126B8A]">On your computer</h3>
+            <p class="text-base text-slate-600 leading-relaxed">
+              Requires <strong>Java 21 or newer</strong>.
             </p>
-            <p class="text-sm text-slate-600 leading-relaxed">
+            <p class="text-base text-slate-600 leading-relaxed">
               Download the unified Java bundle from{' '}
               <a href={BINARY_DISTRIBUTIONS_URL} target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Binary Distributions ↗</a>{' '}
               (see <a href={url('/install/')} class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Install</a>).
             </p>
-            <pre tabindex="0" role="region" aria-label="Local toolchain commands" class="rounded-lg bg-slate-900 text-slate-100 p-4 text-xs font-mono leading-relaxed overflow-x-auto m-0">{FIRST_MODEL_GUIDE.localCommands}</pre>
-            <div class="text-sm text-slate-600 leading-relaxed">
-              <p>Uses the recommended <strong>Java toolchain</strong> (<code>claferc</code> / <code>clafersg</code>).</p>
-              <div class="flex flex-wrap gap-x-4 gap-y-2 mt-2">
-                <a href="https://github.com/gsdlab/chocosolver#readme" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">chocosolver README ↗</a>
-                <a href="https://github.com/gsdlab/chocosolver/blob/master/MIGRATING_TO_JAVA.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Migrating to Java ↗</a>
+            <CopyableCode label="Run the model" buttonLabel="Copy commands">
+              <pre tabindex="0" role="region" aria-label="Local toolchain commands" class="rounded-lg bg-slate-900 text-slate-100 p-4 text-sm font-mono leading-relaxed overflow-x-auto m-0">{FIRST_MODEL_GUIDE.localCommands}</pre>
+            </CopyableCode>
+            <details class="border-t border-slate-200 pt-4 text-base text-slate-600 leading-relaxed">
+              <summary class="cursor-pointer font-medium text-slate-700">Compatibility &amp; older tools</summary>
+              <div class="mt-3 space-y-3">
+                <p>The bundle includes Choco4, Alloy, and Z3. On Linux, Z3 requires glibc 2.38 or newer; this example uses Choco.</p>
+                <p>The Haskell tools (<code>clafer</code> / <code>claferIG</code>) are maintained separately on Hackage.</p>
+                <div class="flex flex-wrap gap-x-4 gap-y-2">
+                  <a href="https://github.com/gsdlab/chocosolver#readme" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline underline-offset-2">Toolchain reference ↗</a>
+                  <a href="https://github.com/gsdlab/chocosolver/blob/master/MIGRATING_TO_JAVA.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline underline-offset-2">Migrating to Java ↗</a>
+                </div>
               </div>
-            </div>
-            <p class="border-t border-slate-200 pt-4 text-xs text-slate-600 leading-relaxed">
-              The legacy Haskell reference implementation (<code>clafer</code> / <code>claferIG</code>) is maintained separately on Hackage.
-            </p>
+            </details>
           </div>
         </div>
       </section>
@@ -103,30 +106,31 @@ const ver = latestRelease?.data.version ?? FIRST_MODEL_GUIDE.version;
       <!-- Step 3: Expected output -->
       <section id="result" class="scroll-mt-24">
         <h2 class="text-xl font-bold text-slate-950 mb-2">3. Inspect the expected result</h2>
-        <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+        <p class="text-base text-slate-600 mb-4 leading-relaxed">
           Two binary <code>xor</code> choices and one optional feature yield 2 × 2 × 2 = <strong>8 valid configurations</strong>.
         </p>
-        <pre tabindex="0" role="region" aria-label="Initial model solver output" class="rounded-lg bg-slate-900 text-emerald-300 p-4 text-xs font-mono leading-relaxed overflow-x-auto m-0">{FIRST_MODEL_GUIDE.initialOutput}</pre>
+        <pre tabindex="0" role="region" aria-label="Initial model solver output" class="rounded-lg bg-slate-900 text-emerald-300 p-4 text-sm font-mono leading-relaxed overflow-x-auto m-0">{FIRST_MODEL_GUIDE.initialOutput}</pre>
       </section>
 
       <!-- Step 4: Suggested edit -->
       <section id="edit" class="scroll-mt-24">
         <h2 class="text-xl font-bold text-slate-950 mb-2">4. Try one edit: add a cross-tree constraint</h2>
-        <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+        <p class="text-base text-slate-600 mb-4 leading-relaxed">
           {FIRST_MODEL_GUIDE.editDescription}
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
           <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Updated {FIRST_MODEL_GUIDE.fileName}</div>
-            <div class="rounded-lg border border-slate-200 bg-slate-50 p-1 text-xs overflow-x-auto hero-code">
-              <Code code={FIRST_MODEL_GUIDE.editedCode} lang={claferLang} theme="github-light" />
-            </div>
+            <CopyableCode label="Updated model" buttonLabel="Copy model">
+              <div class="rounded-lg border border-slate-200 overflow-hidden hero-code">
+                <Code code={FIRST_MODEL_GUIDE.editedCode} lang={claferLang} theme="github-light" />
+              </div>
+            </CopyableCode>
           </div>
           <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Result after re-running</div>
-            <pre tabindex="0" role="region" aria-label="Updated model solver output" class="rounded-lg bg-slate-900 text-emerald-300 p-4 text-xs font-mono leading-relaxed overflow-x-auto m-0">{FIRST_MODEL_GUIDE.editedOutput}</pre>
-            <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
+            <div class="min-h-8 flex items-center text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Result after re-running</div>
+            <pre tabindex="0" role="region" aria-label="Updated model solver output" class="rounded-lg bg-slate-900 text-emerald-300 p-4 text-sm font-mono leading-relaxed overflow-x-auto m-0">{FIRST_MODEL_GUIDE.editedOutput}</pre>
+            <p class="text-base text-slate-600 mt-2.5 leading-relaxed">
               The two configurations with <code>dual</code> and no <code>extraDisplay</code> are eliminated, leaving <strong>6 valid instances</strong>.
             </p>
           </div>
@@ -136,7 +140,7 @@ const ver = latestRelease?.data.version ?? FIRST_MODEL_GUIDE.version;
       <!-- Next steps -->
       <section id="next-steps" class="pt-6 border-t border-slate-200 scroll-mt-24">
         <h2 class="text-base font-bold text-slate-950 mb-3">Where to go next</h2>
-        <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+        <ul class="space-y-2 text-base text-slate-700 list-disc pl-5">
           <li>
             Explore <a href={url('/examples/#meta-model')} class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Meta-Models</a>,{' '}
             <a href={url('/examples/#temporal-modeling')} class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Temporal Modeling</a>, and{' '}

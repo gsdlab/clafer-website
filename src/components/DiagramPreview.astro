@@ -1,0 +1,52 @@
+---
+interface Props {
+  label: string;
+  border?: boolean;
+}
+const { label, border = true } = Astro.props;
+---
+
+<div class:list={['diagram-preview', border && 'rounded-lg border border-slate-200']} data-diagram-preview>
+  <div class="diagram-viewport"><slot /></div>
+  <div class="diagram-actions">
+    <button type="button" hidden class="hidden min-h-8 px-2 py-1 rounded text-sm font-medium text-[#126B8A] hover:bg-slate-50 cursor-pointer" data-enlarge aria-label={`Enlarge ${label}`}>Enlarge ↗</button>
+  </div>
+  <dialog aria-label={label} class="diagram-dialog">
+    <div class="flex items-center justify-between gap-4 border-b border-slate-200 px-4 py-3">
+      <span class="font-semibold text-slate-950">{label}</span>
+      <form method="dialog"><button class="min-h-9 px-3 py-1 rounded border border-slate-300 text-sm font-medium cursor-pointer">Close</button></form>
+    </div>
+    <div class="diagram-expanded" tabindex="0" role="region" aria-label={`${label}, scroll to explore`}></div>
+  </dialog>
+</div>
+
+<style>
+  .diagram-preview { min-width: 0; width: 100%; background: white; }
+  .diagram-viewport { height: 300px; padding: 12px 16px; display: flex; align-items: center; justify-content: center; }
+  .diagram-viewport :global(svg) { max-height: 100%; flex-shrink: 1; }
+  .diagram-actions { display: flex; justify-content: flex-end; padding: 0 8px 4px; }
+  .diagram-dialog { margin: auto; padding: 0; border: 1px solid #cbd5e1; border-radius: 12px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); width: 760px; background: white; color: #0f172a; }
+  .diagram-dialog::backdrop { background: rgb(15 23 42 / 55%); }
+  .diagram-expanded { padding: 24px; overflow: auto; max-height: calc(100dvh - 100px); }
+  .diagram-expanded :global(svg) { display: block; margin-inline: auto; width: var(--expanded-width) !important; min-width: var(--expanded-width); max-width: none !important; max-height: none !important; height: auto; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-diagram-preview]').forEach((preview) => {
+    const button = preview.querySelector<HTMLButtonElement>('[data-enlarge]');
+    const diagram = preview.querySelector<SVGSVGElement>('.diagram-viewport svg');
+    const dialog = preview.querySelector<HTMLDialogElement>('dialog');
+    const expanded = preview.querySelector<HTMLElement>('.diagram-expanded');
+    if (!button || !diagram || !dialog || !expanded || typeof dialog.showModal !== 'function') return;
+    button.hidden = false;
+    button.classList.remove('hidden');
+    button.addEventListener('click', () => {
+      const enlarged = diagram.cloneNode(true) as SVGSVGElement;
+      enlarged.style.setProperty('--expanded-width', `${diagram.viewBox.baseVal.width * 1.5}px`);
+      expanded.replaceChildren(enlarged);
+      dialog.showModal();
+      expanded.scrollTo(0, 0);
+    });
+    dialog.addEventListener('close', () => button.focus());
+  });
+</script>

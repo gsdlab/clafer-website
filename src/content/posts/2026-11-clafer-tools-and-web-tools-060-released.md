@@ -4,7 +4,7 @@ date: 2026-11-29
 author: "Michał Antkiewicz"
 authorUrl: "https://uwaterloo.ca/waterloo-intelligent-systems-engineering-lab/profiles/michal-antkiewicz"
 version: "0.6.0"
-shortTitle: "End-to-end Java toolchain, rich and core explicit models, LTL past operators"
+shortTitle: "Java toolchain and richer temporal models"
 summary: "This release adds a Java toolchain for Clafer. clafersg, the Clafer solution generator (previously chocosolver), compiles .cfr models with its own Java frontend."
 year: "2026"
 month: "11"
