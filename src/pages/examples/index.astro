@@ -2,6 +2,14 @@
 import { Code } from 'astro:components';
 import claferGrammar from '../../grammars/clafer.tmLanguage.json';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import {
+  EXAMPLES,
+  METAMODEL_SNIPPET,
+  CLASS_OBJECT_SNIPPET,
+  CONSTRAINTS_SNIPPET,
+  VERIFIED_CLAFER_BUILD,
+} from '../../data/examples';
+import { url } from '../../utils/url';
 import FeatureModelDiagram from '../../components/diagrams/FeatureModelDiagram.astro';
 import MetaModelDiagram from '../../components/diagrams/MetaModelDiagram.astro';
 import ClassObjectDiagram from '../../components/diagrams/ClassObjectDiagram.astro';
@@ -9,78 +17,23 @@ import TemporalDiagram from '../../components/diagrams/TemporalDiagram.astro';
 import OptimizationDiagram from '../../components/diagrams/OptimizationDiagram.astro';
 
 const claferLang = { ...claferGrammar, name: 'clafer' };
-const IDE_BASE = 'https://wiselab.uwaterloo.ca/claferide/?claferFileURL=https://wiselab.uwaterloo.ca/claferide/Examples/';
-
-const fmCode = `telematicsSystem
-  xor channel
-    single
-    dual
-  extraDisplay ?
-  xor size
-    small
-    large`;
-
-const metaCode = `abstract comp
-  version -> integer = 1 + 2
-
-abstract ECU : comp
-
-abstract display : comp
-  server -> ECU
-  [ this.version >= server.version ]`;
-
-const classCode = `abstract plaECU : ECU
-  \`display 1..2
-    [ server = parent ]
-
-ECU1 : plaECU
-
-ECU2 : plaECU ?
-  master -> ECU1`;
-
-const constraintsCode = `[ dual
-  extraDisplay
-  telematicsSystem.size.large ]`;
-
-const temporalCode = `final milk ?
-coin ?
-
-xor machine
-  initial idle -[ coin ]-> heating
-  heating -[ temperature = 10 ]-> brewing
-  brewing -[ milk ]->> frothing
-    [ this -[ no milk ]->> ready ]
-  frothing -->> ready
-  ready --> idle
-
-assert [ brewing => (!idle since coin) ]`;
-
-const optCode = `abstract Bike
-  Light : Feature ?   // cost 19.99, weight 0.25
-  Rack  : Feature ?   // cost 34.50, weight 1.20
-  Bell  : Feature ?   // cost 4.75,  weight 0.05
-  Frame : Feature     // cost 250,   weight 9.80
-  subtotal -> real = sum Feature.cost
-  tax      -> real = subtotal * 0.13
-  total    -> real = subtotal + tax
-  weightPerFeature -> real = (sum Feature.weight) / #Feature
-  [ total <= 340 ]
-  [ weightPerFeature < 5 ]
-
-<< max aBike.total >>`;
+const fmExample = EXAMPLES.find((e) => e.id === 'feature')!;
+const archExample = EXAMPLES.find((e) => e.id === 'structure')!;
+const temporalExample = EXAMPLES.find((e) => e.id === 'temporal')!;
+const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
 ---
 
 <BaseLayout
   title="Examples"
-  description="Clafer examples with FODA, UML, state machine, and Z3 optimization diagrams—all runnable in Clafer IDE."
+  description="Verified Clafer examples with FODA, UML, state machine, and Z3 optimization diagrams—complete .cfr models downloadable and runnable in Clafer IDE."
   activeNav="learn"
 >
   <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
-    <div class="text-xs font-semibold uppercase tracking-wider text-[#147293] mb-2">Learn</div>
+    <div class="text-xs font-semibold uppercase tracking-wider text-[#126B8A] mb-2">Learn</div>
     <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 mb-3">Examples</h1>
     <p class="text-base text-slate-600 leading-relaxed max-w-2xl mb-10">
       Clafer expresses feature models, meta-models, class and object diagrams, temporal state machines, and optimization problems in one notation.
-      Each example below opens directly in{' '}
+      All complete <code>.cfr</code> models below are verified with <code>{VERIFIED_CLAFER_BUILD}</code> and available for direct download or opening in{' '}
       <a href="https://wiselab.uwaterloo.ca/claferide/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer IDE ↗</a>,
       and larger models live on the{' '}
       <a href="https://wiselab.uwaterloo.ca/modelwiki/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer Model Wiki ↗</a>.
@@ -91,24 +44,25 @@ const optCode = `abstract Bike
       <section class="pt-0">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
           <h2 class="text-xl font-bold text-slate-950">Feature Model</h2>
-          <a
-            href={`${IDE_BASE}Telematics_PLA.cfr`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-xs font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]"
-          >
-            Open Telematics_PLA.cfr in Clafer IDE ↗
-          </a>
+          <div class="flex flex-wrap items-center gap-4 text-xs">
+            <a href={url(fmExample.downloadPath)} download={fmExample.fileName} class="font-mono text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2">
+              Download {fmExample.fileName}
+            </a>
+            <a href={fmExample.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">
+              {fmExample.ideLinkLabel}
+            </a>
+          </div>
         </div>
         <p class="text-sm text-slate-600 mt-1 mb-5">
           <a href="https://en.wikipedia.org/wiki/Feature_model" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Feature models</a>{' '}
           express families of products in software product lines, capturing mandatory features (filled circles), optional features (hollow circles), and alternative groups (unfilled arcs for <code>xor</code>).
+          This complete standalone model has <strong>8 valid configurations</strong> (the hosted <code>Telematics_PLA.cfr</code> adds architecture constraints narrowing it to 1).
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
           <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Clafer model</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Complete Clafer model ({fmExample.fileName})</div>
             <div class="rounded-lg border border-slate-200 bg-slate-50 p-1 text-xs overflow-x-auto hero-code">
-              <Code code={fmCode} lang={claferLang} theme="github-light" />
+              <Code code={fmExample.fullCode} lang={claferLang} theme="github-light" />
             </div>
           </div>
           <div>
@@ -124,24 +78,25 @@ const optCode = `abstract Bike
       <section class="pt-10">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
           <h2 class="text-xl font-bold text-slate-950">Meta-Model</h2>
-          <a
-            href={`${IDE_BASE}Telematics_PLA.cfr`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-xs font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]"
-          >
-            Open Telematics_PLA.cfr in Clafer IDE ↗
-          </a>
+          <div class="flex flex-wrap items-center gap-4 text-xs">
+            <a href={url(archExample.downloadPath)} download={archExample.fileName} class="font-mono text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2">
+              Download {archExample.fileName}
+            </a>
+            <a href={archExample.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">
+              {archExample.ideLinkLabel}
+            </a>
+          </div>
         </div>
         <p class="text-sm text-slate-600 mt-1 mb-5">
           <a href="https://en.wikipedia.org/wiki/Metamodeling" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Meta-models</a>{' '}
           define abstract concepts (italicized class names), typed attributes, inheritance (hollow generalization triangle), navigable references, and invariants.
+          Because abstract clafers are templates, instantiate them (as in the next section and <code>{archExample.fileName}</code>) to generate concrete objects.
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
           <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Clafer model</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Excerpt from {archExample.fileName}</div>
             <div class="rounded-lg border border-slate-200 bg-slate-50 p-1 text-xs overflow-x-auto hero-code">
-              <Code code={metaCode} lang={claferLang} theme="github-light" />
+              <Code code={METAMODEL_SNIPPET} lang={claferLang} theme="github-light" />
             </div>
           </div>
           <div>
@@ -157,30 +112,31 @@ const optCode = `abstract Bike
       <section class="pt-10">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
           <h2 class="text-xl font-bold text-slate-950">Class Diagrams, Objects &amp; Constraints</h2>
-          <a
-            href={`${IDE_BASE}Telematics_PLA.cfr`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-xs font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]"
-          >
-            Open Telematics_PLA.cfr in Clafer IDE ↗
-          </a>
+          <div class="flex flex-wrap items-center gap-4 text-xs">
+            <a href={url('/examples/Telematics_PLA.cfr')} download="Telematics_PLA.cfr" class="font-mono text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2">
+              Download Telematics_PLA.cfr
+            </a>
+            <a href={archExample.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">
+              {archExample.ideLinkLabel}
+            </a>
+          </div>
         </div>
         <p class="text-sm text-slate-600 mt-1 mb-5">
           Refine abstract types via composition (filled black diamond for contained <code>`display 1..2</code>), specialize concrete components (<code>ECU1</code>, optional <code>ECU2</code>), and restrict configurations with constraints.
+          Combining the meta-model above with these concrete classes in <code>{archExample.fileName}</code> yields <strong>6 valid instances</strong> (all with <code>version = 3</code>); the full <code>Telematics_PLA.cfr</code> adds product-line constraints and sets <code>comp.version = 1</code> to select a single architecture.
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
           <div class="space-y-4">
             <div>
-              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Clafer model</div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Excerpt from {archExample.fileName}</div>
               <div class="rounded-lg border border-slate-200 bg-slate-50 p-1 text-xs overflow-x-auto hero-code">
-                <Code code={classCode} lang={claferLang} theme="github-light" />
+                <Code code={CLASS_OBJECT_SNIPPET} lang={claferLang} theme="github-light" />
               </div>
             </div>
             <div>
-              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Constraints</div>
+              <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Additional constraints in Telematics_PLA.cfr</div>
               <div class="rounded-lg border border-slate-200 bg-slate-50 p-1 text-xs overflow-x-auto hero-code">
-                <Code code={constraintsCode} lang={claferLang} theme="github-light" />
+                <Code code={CONSTRAINTS_SNIPPET} lang={claferLang} theme="github-light" />
               </div>
             </div>
           </div>
@@ -197,24 +153,33 @@ const optCode = `abstract Bike
       <section class="pt-10">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
           <h2 class="text-xl font-bold text-slate-950">Behavioral &amp; Temporal Modeling</h2>
-          <a
-            href={`${IDE_BASE}CoffeeMachine.cfr`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-xs font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]"
-          >
-            Open CoffeeMachine.cfr in Clafer IDE ↗
-          </a>
+          <div class="flex flex-wrap items-center gap-4 text-xs">
+            <a href={url(temporalExample.downloadPath)} download={temporalExample.fileName} class="font-mono text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2">
+              Download {temporalExample.fileName}
+            </a>
+            <a href={temporalExample.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">
+              {temporalExample.ideLinkLabel}
+            </a>
+          </div>
         </div>
         <p class="text-sm text-slate-600 mt-1 mb-5">
           Combine guarded transitions (<code>--&gt;</code> next step, <code>--&gt;&gt;</code> multi-step), past- and future-time LTL assertions, and Dwyer's specification patterns—verified over execution traces with Alloy or Z3.
+          The excerpt below highlights the machine transitions; the complete downloadable <code>{temporalExample.fileName}</code> declares <code>temperature</code>, heating/cooling rules, assertions, and an initial scenario.
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-          <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Clafer model (excerpt)</div>
+          <div class="space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Excerpt from {temporalExample.fileName}</div>
             <div class="rounded-lg border border-slate-200 bg-slate-50 p-1 text-xs overflow-x-auto hero-code">
-              <Code code={temporalCode} lang={claferLang} theme="github-light" />
+              <Code code={temporalExample.heroCode} lang={claferLang} theme="github-light" />
             </div>
+            <details class="border border-slate-200 rounded-lg px-4 py-2.5 text-xs">
+              <summary class="cursor-pointer font-semibold text-slate-700 hover:text-slate-950">
+                View complete runnable {temporalExample.fileName}
+              </summary>
+              <div class="mt-3 overflow-x-auto hero-code bg-slate-50 rounded border border-slate-200">
+                <Code code={temporalExample.fullCode} lang={claferLang} theme="github-light" />
+              </div>
+            </details>
           </div>
           <div>
             <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Visualization (UML state machine)</div>
@@ -229,24 +194,33 @@ const optCode = `abstract Bike
       <section class="pt-10">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
           <h2 class="text-xl font-bold text-slate-950">Exact Reals &amp; Optimization (Z3)</h2>
-          <a
-            href={`${IDE_BASE}BikeReal.cfr`}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-xs font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]"
-          >
-            Open BikeReal.cfr in Clafer IDE ↗
-          </a>
+          <div class="flex flex-wrap items-center gap-4 text-xs">
+            <a href={url(z3Example.downloadPath)} download={z3Example.fileName} class="font-mono text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2">
+              Download {z3Example.fileName}
+            </a>
+            <a href={z3Example.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">
+              {z3Example.ideLinkLabel}
+            </a>
+          </div>
         </div>
         <p class="text-sm text-slate-600 mt-1 mb-5">
           Solve exact rational and real-valued constraints and prove optimality across competing quality attributes with <code>clafersg --backend z3</code>.
+          The excerpt below summarizes the bike model; expand or download <code>{z3Example.fileName}</code> for the complete standalone model including <code>abstract Feature</code>, <code>weightPerFeature</code>, and instance <code>aBike : Bike</code>.
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
-          <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Clafer model (excerpt)</div>
+          <div class="space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">Excerpt from {z3Example.fileName}</div>
             <div class="rounded-lg border border-slate-200 bg-slate-50 p-1 text-xs overflow-x-auto hero-code">
-              <Code code={optCode} lang={claferLang} theme="github-light" />
+              <Code code={z3Example.heroCode} lang={claferLang} theme="github-light" />
             </div>
+            <details class="border border-slate-200 rounded-lg px-4 py-2.5 text-xs">
+              <summary class="cursor-pointer font-semibold text-slate-700 hover:text-slate-950">
+                View complete runnable {z3Example.fileName}
+              </summary>
+              <div class="mt-3 overflow-x-auto hero-code bg-slate-50 rounded border border-slate-200">
+                <Code code={z3Example.fullCode} lang={claferLang} theme="github-light" />
+              </div>
+            </details>
           </div>
           <div>
             <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Feasible region &amp; proven optimum</div>

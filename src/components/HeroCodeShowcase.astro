@@ -1,6 +1,8 @@
 ---
 import { Code } from 'astro:components';
 import claferGrammar from '../grammars/clafer.tmLanguage.json';
+import { EXAMPLES, VERIFIED_CLAFER_VERSION } from '../data/examples';
+import { url } from '../utils/url';
 import FeatureModelDiagram from './diagrams/FeatureModelDiagram.astro';
 import MetaModelDiagram from './diagrams/MetaModelDiagram.astro';
 import TemporalDiagram from './diagrams/TemporalDiagram.astro';
@@ -10,105 +12,17 @@ const claferLang = {
   ...claferGrammar,
   name: 'clafer',
 };
-
-const IDE_BASE = 'https://wiselab.uwaterloo.ca/claferide/?claferFileURL=https://wiselab.uwaterloo.ca/claferide/Examples/';
-
-const examples = [
-  {
-    id: 'feature',
-    label: 'Feature Model',
-    file: 'Telematics_PLA.cfr',
-    notation: 'FODA Feature Model',
-    backend: 'Choco4',
-    ideHref: `${IDE_BASE}Telematics_PLA.cfr`,
-    code: `telematicsSystem
-  xor channel
-    single
-    dual
-  extraDisplay ?
-  xor size
-    small
-    large`,
-    output: `Choco> Instance #1 of 6
-telematicsSystem
-  channel = dual
-  extraDisplay
-  size = large`,
-  },
-  {
-    id: 'structure',
-    label: 'Class & Meta',
-    file: 'Telematics_PLA.cfr',
-    notation: 'UML Class Diagram',
-    backend: 'Choco4 / Alloy',
-    ideHref: `${IDE_BASE}Telematics_PLA.cfr`,
-    code: `abstract comp
-  version -> integer = 1 + 2
-
-abstract ECU : comp
-
-abstract display : comp
-  server -> ECU
-  [ this.version >= server.version ]`,
-    output: `Choco> Consistent · 1 instance
-ECU1 (version = 3)
-display1 (version = 3)
-  server -> ECU1`,
-  },
-  {
-    id: 'temporal',
-    label: 'Temporal',
-    file: 'CoffeeMachine.cfr',
-    notation: 'UML State Machine',
-    backend: 'Alloy / Z3',
-    ideHref: `${IDE_BASE}CoffeeMachine.cfr`,
-    code: `final milk ?
-coin ?
-xor machine
-  initial idle -[ coin ]-> heating
-  heating -[ temperature = 10 ]-> brewing
-  brewing -[ milk ]->> frothing
-    [ this -[ no milk ]->> ready ]
-  frothing -->> ready
-  ready --> idle`,
-    output: `Alloy> Trace (loop at S0)
-S0: idle, temp=0, coin    S1: heating, temp=5
-S2: heating, temp=10      S3: brewing
-S4: frothing (milk)       S5: ready --> S0`,
-  },
-  {
-    id: 'z3',
-    label: 'Z3 & Reals',
-    file: 'BikeReal.cfr',
-    notation: 'Feasible Region & Optimum',
-    backend: 'Z3 SMT',
-    ideHref: `${IDE_BASE}BikeReal.cfr`,
-    code: `abstract Bike
-  Light : Feature ?   // $19.99, 0.25 kg
-  Rack  : Feature ?   // $34.50, 1.20 kg
-  Bell  : Feature ?   // $4.75,  0.05 kg
-  Frame : Feature     // $250,   9.80 kg
-  subtotal -> real = sum Feature.cost
-  total    -> real = subtotal * 1.13
-  [ total <= 340 && weightPerFeature < 5 ]
-<< max aBike.total >>`,
-    output: `Z3> Proven optimal (exact rational)
-aBike: Frame, Rack, Bell
-  subtotal = 289.25   total = 326.8525
-  weightPerFeature = 11.05 / 3 (~3.683 kg)`,
-  },
-];
 ---
 
 <div class="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden" data-code-showcase>
-  <!-- Top Bar: horizontally scrollable tablist separated from always-visible IDE launch link -->
+  <!-- Top Bar: horizontally scrollable tablist separated from always-visible download & IDE links -->
   <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 px-3 py-2 border-b border-slate-200 bg-slate-50">
     <div
       class="flex items-center gap-1 overflow-x-auto min-w-0 max-w-full pb-0.5 sm:pb-0"
       role="tablist"
       aria-label="Clafer language examples"
     >
-      {examples.map((ex, i) => (
+      {EXAMPLES.map((ex, i) => (
         <button
           type="button"
           role="tab"
@@ -128,21 +42,30 @@ aBike: Frame, Rack, Bell
         </button>
       ))}
     </div>
-
-    <a
-      href={examples[0].ideHref}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-ide-link
-      class="text-xs font-semibold text-[#126B8A] hover:text-[#0E5670] underline decoration-[#126B8A]/50 underline-offset-2 whitespace-nowrap shrink-0 ml-auto"
-    >
-      Open in Clafer IDE ↗
-    </a>
+    <div class="flex items-center gap-3 shrink-0 ml-auto text-xs">
+      <a
+        href={url(EXAMPLES[0].downloadPath)}
+        download={EXAMPLES[0].fileName}
+        data-download-link
+        class="font-mono text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2 whitespace-nowrap"
+      >
+        {EXAMPLES[0].fileName}
+      </a>
+      <a
+        href={EXAMPLES[0].ideHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-ide-link
+        class="font-semibold text-[#126B8A] hover:text-[#0E5670] underline decoration-[#126B8A]/50 underline-offset-2 whitespace-nowrap"
+      >
+        {EXAMPLES[0].ideLinkLabel}
+      </a>
+    </div>
   </div>
 
   <!-- Fixed-Height Stacked Code Area (WAI-ARIA tabpanels + zero layout shift via CSS Grid + inert) -->
   <div class="grid grid-cols-1 grid-rows-1 bg-white">
-    {examples.map((ex, i) => (
+    {EXAMPLES.map((ex, i) => (
       <div
         role="tabpanel"
         id={`showcase-panel-${ex.id}`}
@@ -152,14 +75,18 @@ aBike: Frame, Rack, Bell
         aria-hidden={i !== 0 ? 'true' : 'false'}
         data-code-panel={ex.id}
         data-ide-href={ex.ideHref}
+        data-ide-label={ex.ideLinkLabel}
+        data-download-href={url(ex.downloadPath)}
+        data-download-name={ex.fileName}
         data-notation={ex.notation}
         data-backend={ex.backend}
+        data-excerpt={ex.isExcerpt ? 'true' : 'false'}
         class:list={[
           'col-start-1 row-start-1 hero-code min-w-0',
           i !== 0 && 'invisible pointer-events-none select-none',
         ]}
       >
-        <Code code={ex.code} lang={claferLang} theme="github-light" />
+        <Code code={ex.heroCode} lang={claferLang} theme="github-light" />
       </div>
     ))}
   </div>
@@ -181,19 +108,19 @@ aBike: Frame, Rack, Bell
         aria-pressed="false"
         class="px-2 py-0.5 rounded text-xs font-medium text-slate-700 hover:text-slate-950 transition cursor-pointer"
       >
-        Solver
+        Solver (v{VERIFIED_CLAFER_VERSION})
       </button>
     </div>
 
     <span class="font-mono text-slate-600 truncate" data-preview-caption>
-      {examples[0].notation}
+      {EXAMPLES[0].notation} · Complete model
     </span>
   </div>
 
   <!-- Fixed-Height Stacked Preview Area (Diagram & Solver occupy same cell -> 0px shift) -->
   <div class="grid grid-cols-1 grid-rows-1 border-t border-slate-200">
     <!-- Diagram Panels -->
-    {examples.map((ex, i) => (
+    {EXAMPLES.map((ex, i) => (
       <div
         data-diagram-panel={ex.id}
         inert={i !== 0 ? true : undefined}
@@ -210,8 +137,8 @@ aBike: Frame, Rack, Bell
       </div>
     ))}
 
-    <!-- Solver Output Panels -->
-    {examples.map((ex) => (
+    <!-- Verified Solver Output Panels -->
+    {EXAMPLES.map((ex) => (
       <div
         data-solver-panel={ex.id}
         inert={true}
@@ -219,9 +146,9 @@ aBike: Frame, Rack, Bell
         class="col-start-1 row-start-1 bg-slate-900 text-emerald-300 px-4 py-4 flex flex-col justify-center min-h-[205px] invisible pointer-events-none select-none"
       >
         <div class="text-xs font-mono text-slate-300 mb-2">
-          $ clafersg --file {ex.file} <span class="text-sky-300">({ex.backend})</span>
+          $ {ex.verifiedCommand} <span class="text-sky-300">({ex.backend})</span>
         </div>
-        <pre class="text-xs font-mono leading-relaxed overflow-x-auto m-0">{ex.output}</pre>
+        <pre class="text-xs font-mono leading-relaxed overflow-x-auto m-0">{ex.verifiedOutput}</pre>
       </div>
     ))}
   </div>
@@ -238,6 +165,7 @@ aBike: Frame, Rack, Bell
     const diagramPanels = Array.from(root.querySelectorAll('[data-diagram-panel]'));
     const solverPanels = Array.from(root.querySelectorAll('[data-solver-panel]'));
     const ideLink = root.querySelector('[data-ide-link]');
+    const downloadLink = root.querySelector('[data-download-link]');
     const caption = root.querySelector('[data-preview-caption]');
 
     let activeTab = 'feature';
@@ -280,12 +208,22 @@ aBike: Frame, Rack, Bell
         const on = p.getAttribute('data-code-panel') === activeTab;
         togglePanel(p, on, true);
         if (on) {
-          if (ideLink) ideLink.setAttribute('href', p.getAttribute('data-ide-href') || '');
+          if (ideLink) {
+            ideLink.setAttribute('href', p.getAttribute('data-ide-href') || '');
+            ideLink.textContent = p.getAttribute('data-ide-label') || 'Open in Clafer IDE ↗';
+          }
+          if (downloadLink) {
+            downloadLink.setAttribute('href', p.getAttribute('data-download-href') || '');
+            downloadLink.setAttribute('download', p.getAttribute('data-download-name') || '');
+            downloadLink.textContent = p.getAttribute('data-download-name') || '';
+          }
           if (caption) {
+            const isExcerpt = p.getAttribute('data-excerpt') === 'true';
+            const scopeNote = isExcerpt ? 'Excerpt (verified on full .cfr)' : 'Complete model';
             caption.textContent =
               activeMode === 'diagram'
-                ? p.getAttribute('data-notation') || ''
-                : 'Backend: ' + (p.getAttribute('data-backend') || '');
+                ? (p.getAttribute('data-notation') || '') + ' · ' + scopeNote
+                : 'Verified on full ' + (p.getAttribute('data-download-name') || '');
           }
         }
       });
