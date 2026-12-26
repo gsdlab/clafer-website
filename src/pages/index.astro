@@ -5,7 +5,7 @@ import { ONLINE_APPS, ONLINE_WIKIS_AND_CASES } from '../data/site';
 import { url, getSortedPosts, getLatestRelease, formatDate } from '../utils/url';
 
 const posts = await getSortedPosts();
-const latestReleases = posts.slice(0, 3);
+const latestNews = posts.slice(0, 3);
 const latestRelease = await getLatestRelease();
 
 const siteOrigin = Astro.site ?? new URL('https://clafer.org');
@@ -63,7 +63,7 @@ const jsonLd = {
         </h1>
 
         <p class="text-base text-slate-600 leading-relaxed max-w-xl">
-          Clafer unifies class models, feature models, and temporal specifications in one concise notation—with automated reasoning via{' '}
+          Clafer unifies class models, feature models, and temporal specifications in one concise notation—with automated reasoning and multi-objective optimization via{' '}
           <strong class="font-semibold text-slate-800">Choco4</strong>,{' '}
           <strong class="font-semibold text-slate-800">Alloy</strong>, and{' '}
           <strong class="font-semibold text-slate-800">Z3</strong>.
@@ -168,20 +168,20 @@ const jsonLd = {
     </div>
   </section>
 
-  <!-- Latest Releases + Curated Starting Paths -->
+  <!-- Latest News + Curated Starting Paths -->
   <section class="px-4 sm:px-6 py-12">
     <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
-      <!-- Releases Stream -->
+      <!-- News Stream -->
       <div class="lg:col-span-8 order-2 lg:order-1">
         <div class="flex items-baseline justify-between pb-3 border-b border-slate-200">
-          <h2 class="text-lg font-bold text-slate-950">Latest Releases</h2>
+          <h2 class="text-lg font-bold text-slate-950">Latest News</h2>
           <a href={url('/releases/')} class="text-sm font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">
-            All releases →
+            All news →
           </a>
         </div>
 
         <div class="divide-y divide-slate-200">
-          {latestReleases.map((post) => (
+          {latestNews.map((post) => (
             <article class="py-6 first:pt-5">
               <a href={url(post.data.legacyPath)} class="group block">
                 <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
@@ -201,7 +201,7 @@ const jsonLd = {
                 </div>
                 <p class="text-sm text-slate-600 leading-relaxed">{post.data.summary}</p>
                 <div class="mt-2.5 text-xs font-semibold text-[#147293] group-hover:underline">
-                  Read release notes →
+                  Read more →
                 </div>
               </a>
             </article>

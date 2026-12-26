@@ -44,7 +44,7 @@ Release announcement content in standard Markdown. Fenced `clafer` code blocks a
 
 Adding a release post automatically updates:
 - The latest-release link at the top of the homepage hero
-- The **Latest Releases** list on the homepage
+- The **Latest News** list on the homepage
 - The current version badge on `/install/`
 - The `/releases/` archive and `/rss.xml` feed
 

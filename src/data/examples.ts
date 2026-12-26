@@ -154,7 +154,7 @@ S6: ready (temp=10)     S7: idle, coin (temp=10) -> S3`,
   },
   {
     id: 'z3',
-    label: 'Z3 & Reals',
+    label: 'Z3 & Optimization',
     fileName: 'BikeReal.cfr',
     downloadPath: '/examples/BikeReal.cfr',
     isExcerpt: true,
