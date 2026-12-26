@@ -69,46 +69,50 @@ const jsonLd = {
           <strong class="font-semibold text-slate-800">Z3</strong>.
         </p>
 
-        <div class="flex flex-wrap items-center gap-2.5 pt-1">
-          <a
-            href="https://wiselab.uwaterloo.ca/claferide/"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#126B8A] hover:bg-[#0E5670] transition"
-          >
-            <span>Launch Clafer IDE</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-          <a
-            href={url('/first-model/')}
-            class="inline-flex items-center px-4 py-2.5 rounded-lg text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition"
-          >
-            Your First Model →
-          </a>
-          <a
-            href={url('/install/')}
-            class="inline-flex items-center px-3.5 py-2.5 rounded-lg text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition"
-          >
-            Install
-          </a>
-          <a
-            href="https://github.com/gsdlab/clafer/blob/master/doc/CheatSheet.md"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 px-3.5 py-2.5 rounded-lg text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition"
-          >
-            <span>Cheat Sheet</span>
-            <span aria-hidden="true">↗</span>
-          </a>
-          <a
-            href="https://github.com/gsdlab/clafer-skills"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-1 px-3.5 py-2.5 rounded-lg text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition"
-          >
-            <span>AI Agent Skills</span>
-            <span aria-hidden="true">↗</span>
-          </a>
+        <div class="space-y-3 pt-1">
+          <div class="flex flex-wrap items-center gap-2.5">
+            <a
+              href="https://wiselab.uwaterloo.ca/claferide/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#126B8A] hover:bg-[#0E5670] transition"
+            >
+              <span>Launch Clafer IDE</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href={url('/install/')}
+              class="inline-flex items-center px-3.5 py-2.5 rounded-lg text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition"
+            >
+              Install
+            </a>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+            <a
+              href={url('/first-model/')}
+              class="font-medium text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2"
+            >
+              First-model guide →
+            </a>
+            <a
+              href="https://github.com/gsdlab/clafer/blob/master/doc/CheatSheet.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 font-medium text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2"
+            >
+              <span>Cheat Sheet</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+            <a
+              href="https://github.com/gsdlab/clafer-skills"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 font-medium text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2"
+            >
+              <span>AI Agent Skills</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
         </div>
       </div>
 
