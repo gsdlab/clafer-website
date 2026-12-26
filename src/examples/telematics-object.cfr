@@ -8,9 +8,9 @@ abstract display : comp
   [ this.version >= server.version ]
 
 abstract plaECU : ECU
-  `display 1..2
+  plaDisplay : display 1..2
     [ server = parent ]
 
 // One ECU with one display
 ECU1 : plaECU
-  [ #display = 1 ]
+  [ #plaDisplay = 1 ]

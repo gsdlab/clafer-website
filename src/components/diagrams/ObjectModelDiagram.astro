@@ -1,16 +1,30 @@
 ---
+import { objects } from '../../data/objectDiagram.json';
+
 interface Props {
   class?: string;
 }
-const { class: className = 'w-full h-auto max-w-[300px]' } = Astro.props;
+const { class: className = 'w-full h-auto max-w-[320px]' } = Astro.props;
+const positions = Object.fromEntries(objects.map((object, i) => [object.name, {
+  y: 4 + i * 106,
+  height: Object.keys(object.attributes).length ? 50 : 30,
+}]));
 ---
 
+<!--
+  Named objects in a UML view of the Clafer instance, following SoSyM §§4.1,
+  4.3 (Fig. 12), and 5.3. References are themselves contained instances:
+  d1.server = {s1}, s1.parent = d1, and s1.dref = e1 = d1.parent.
+  Version references are displayed as attribute slots; the synthetic root
+  and its containment of e1 are omitted from this component view.
+  scripts/verify-examples.mjs checks the shared object data against solver JSON.
+-->
 <svg
-  viewBox="0 0 300 184"
+  viewBox="0 0 320 252"
   fill="none"
   xmlns="http://www.w3.org/2000/svg"
   role="img"
-  aria-label="UML object diagram: one instance of ECU1 contains one display. Both have version 3, and the display's server reference points back to that ECU1 instance."
+  aria-label="Object diagram: e1 is an ECU1 instance with version 3. It contains d1, a plaDisplay instance with version 3, whose parent is e1. d1 contains the server reference instance s1, whose parent is d1 and whose dref target is e1."
   class={className}
 >
   <style>
@@ -22,26 +36,52 @@ const { class: className = 'w-full h-auto max-w-[300px]' } = Astro.props;
     }
     .object-label { font-size: 15px; font-weight: 600; text-anchor: middle; text-decoration: underline; }
     .object-value { font-size: 13px; text-anchor: middle; }
-    .object-role { font-size: 12px; }
+    .object-role { font-size: 12px; text-anchor: end; }
   </style>
 
-  <!-- Anonymous instances use underlined : Type labels in UML object notation. -->
-  <rect x="80" y="2" width="140" height="52" class="object-box" />
-  <line x1="80" y1="28" x2="220" y2="28" class="object-link" />
-  <text x="150" y="21" class="object-label">: ECU1</text>
-  <text x="150" y="45" class="object-value">version = 3</text>
+  {objects.map((object) => {
+    const { y, height } = positions[object.name];
+    return (
+      <g>
+        <rect x="75" y={y} width="160" height={height} class="object-box" />
+        <text x="155" y={y + 20} class="object-label">{object.name} : {object.clafer}</text>
+        {Object.entries(object.attributes).map(([name, value]) => (
+          <>
+            <line x1="75" y1={y + 28} x2="235" y2={y + 28} class="object-link" />
+            <text x="155" y={y + 44} class="object-value">{name} = {value}</text>
+          </>
+        ))}
+      </g>
+    );
+  })}
 
-  <rect x="80" y="130" width="140" height="52" class="object-box" />
-  <line x1="80" y1="156" x2="220" y2="156" class="object-link" />
-  <text x="150" y="149" class="object-label">: display</text>
-  <text x="150" y="173" class="object-value">version = 3</text>
+  {objects.filter((object) => object.parent).map((object) => {
+    const parent = positions[object.parent!];
+    const top = parent.y + parent.height;
+    const bottom = positions[object.name].y;
+    return (
+      <g>
+        <polygon points={`110,${top} 105,${top + 7} 110,${top + 14} 115,${top + 7}`} fill="#0f172a" />
+        <line x1="110" y1={top + 14} x2="110" y2={bottom} class="object-link" />
+        <polyline points={`105,${top + 21} 110,${top + 14} 115,${top + 21}`} class="object-link" />
+        <polyline points={`105,${bottom - 7} 110,${bottom} 115,${bottom - 7}`} class="object-link" />
+        <text x="100" y={top + 22} class="object-role">parent</text>
+        <text x="100" y={bottom - 6} class="object-role">{object.clafer}</text>
+      </g>
+    );
+  })}
 
-  <!-- Containment runs from the ECU to its display; server points back to the ECU. -->
-  <polygon points="110,54 105,61 110,68 115,61" fill="#0f172a" />
-  <line x1="110" y1="68" x2="110" y2="130" class="object-link" />
-  <text x="102" y="100" text-anchor="end" class="object-role">contains</text>
-
-  <line x1="190" y1="130" x2="190" y2="54" class="object-link" />
-  <polyline points="185,62 190,54 195,62" class="object-link" />
-  <text x="198" y="100" class="object-role">server</text>
+  {objects.filter((object) => object.dref).map((object) => {
+    const source = positions[object.name];
+    const target = positions[object.dref!];
+    const fromY = source.y + source.height / 2;
+    const toY = target.y + target.height / 2;
+    return (
+      <g>
+        <path d={`M235 ${fromY} H280 V${toY} H235`} class="object-link" />
+        <polyline points={`243,${toY - 5} 235,${toY} 243,${toY + 5}`} class="object-link" />
+        <text x="272" y="190" class="object-role">dref</text>
+      </g>
+    );
+  })}
 </svg>

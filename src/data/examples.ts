@@ -116,7 +116,7 @@ Generated 6 instance(s) within the scope`,
     backend: 'Choco4',
     verifiedCommand: 'clafersg --file telematics-object.cfr --prettify --n 5',
     verifiedOutput: `ECU1
-  plaECU__display
+  plaDisplay
     server -> ECU1
     version$1 -> 3
   version -> 3

@@ -1,0 +1,7 @@
+{
+  "objects": [
+    { "name": "e1", "clafer": "ECU1", "parent": null, "attributes": { "version": 3 } },
+    { "name": "d1", "clafer": "plaDisplay", "parent": "e1", "attributes": { "version": 3 } },
+    { "name": "s1", "clafer": "server", "parent": "d1", "dref": "e1", "attributes": {} }
+  ]
+}
