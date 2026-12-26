@@ -48,6 +48,15 @@ assert.match(archOut, /server -> ECU1/, 'telematics-architecture.cfr should bind
 assert.match(archOut, /version -> 3/, 'telematics-architecture.cfr should compute version = 3');
 console.log('  OK telematics-architecture.cfr (6 instances, version = 3)');
 
+// Concrete object configuration -> exactly one ECU with one display pointing to it.
+const objectOut = runSolver(resolve(examplesDir, 'telematics-object.cfr'), ['--prettify', '--n', '5']);
+assert.match(objectOut, /Generated 1 instance\(s\) within the scope/, 'the object model should fix one configuration');
+assert.equal((objectOut.match(/\n  plaECU__display\n/g) ?? []).length, 1, 'the object diagram should have exactly one display');
+assert.match(objectOut, /server -> ECU1/, 'the display should reference its containing ECU');
+assert.match(objectOut, /version\$1 -> 3/, 'the display should have version = 3');
+assert.match(objectOut, /\n  version -> 3/, 'the ECU should have version = 3');
+console.log('  OK telematics-object.cfr (one ECU and one display, version = 3)');
+
 // 3. Full Telematics_PLA.cfr -> 1 constrained instance, version = 1
 const plaOut = runSolver(resolve(examplesDir, 'Telematics_PLA.cfr'), ['--n', '5']);
 assert.match(plaOut, /Generated 1 instance\(s\) within the scope/, 'Telematics_PLA.cfr should have 1 instance');
