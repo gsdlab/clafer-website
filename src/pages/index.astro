@@ -80,8 +80,14 @@ const jsonLd = {
             <span aria-hidden="true">↗</span>
           </a>
           <a
-            href={url('/install/')}
+            href={url('/first-model/')}
             class="inline-flex items-center px-4 py-2.5 rounded-lg text-sm font-semibold bg-slate-900 text-white hover:bg-slate-800 transition"
+          >
+            Your First Model →
+          </a>
+          <a
+            href={url('/install/')}
+            class="inline-flex items-center px-3.5 py-2.5 rounded-lg text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition"
           >
             Install
           </a>
@@ -162,7 +168,7 @@ const jsonLd = {
   <section class="px-4 sm:px-6 py-12">
     <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
       <!-- Releases Stream -->
-      <div class="lg:col-span-8">
+      <div class="lg:col-span-8 order-2 lg:order-1">
         <div class="flex items-baseline justify-between pb-3 border-b border-slate-200">
           <h2 class="text-lg font-bold text-slate-950">Latest Releases</h2>
           <a href={url('/releases/')} class="text-sm font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">
@@ -199,13 +205,23 @@ const jsonLd = {
         </div>
       </div>
 
-      <!-- Curated Next Steps (3 Clear Doors, Zero Link-Dump) -->
-      <aside class="lg:col-span-4">
+      <!-- Curated Next Steps (early on mobile, right rail on desktop) -->
+      <aside class="lg:col-span-4 order-1 lg:order-2">
         <div class="pb-3 border-b border-slate-200">
           <h2 class="text-lg font-bold text-slate-950">Get Started</h2>
         </div>
 
         <div class="divide-y divide-slate-200">
+          <div class="py-5">
+            <h3 class="text-sm font-bold text-slate-950">Run your first model</h3>
+            <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+              Follow a 2-minute walkthrough: write a 9-line model, run it in Clafer IDE or locally, and test a constraint.
+            </p>
+            <a href={url('/first-model/')} class="inline-block mt-2 text-xs font-semibold text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">
+              Your first model →
+            </a>
+          </div>
+
           <div class="py-5">
             <h3 class="text-sm font-bold text-slate-950">Install locally</h3>
             <p class="text-sm text-slate-600 mt-1 leading-relaxed">
@@ -217,23 +233,14 @@ const jsonLd = {
           </div>
 
           <div class="py-5">
-            <h3 class="text-sm font-bold text-slate-950">Learn the language</h3>
+            <h3 class="text-sm font-bold text-slate-950">Learn &amp; verify</h3>
             <p class="text-sm text-slate-600 mt-1 leading-relaxed">
-              Browse the syntax cheat sheet, guided modeling examples, backend compatibility matrix, and solver guides.
+              Browse the syntax cheat sheet, guided examples, backend guides, academic papers, and Lean-verified semantics.
             </p>
-            <a href={url('/documentation/')} class="inline-block mt-2 text-xs font-semibold text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">
-              Documentation →
-            </a>
-          </div>
-
-          <div class="py-5">
-            <h3 class="text-sm font-bold text-slate-950">Research &amp; verification</h3>
-            <p class="text-sm text-slate-600 mt-1 leading-relaxed">
-              Explore academic papers on structural, variability, and behavioral modeling alongside Lean-verified semantics.
-            </p>
-            <a href={url('/publications/')} class="inline-block mt-2 text-xs font-semibold text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">
-              Publications →
-            </a>
+            <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold">
+              <a href={url('/documentation/')} class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Documentation →</a>
+              <a href={url('/publications/')} class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Publications →</a>
+            </div>
           </div>
         </div>
       </aside>

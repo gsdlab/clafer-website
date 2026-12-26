@@ -2,6 +2,7 @@
 import { Code } from 'astro:components';
 import claferGrammar from '../../grammars/clafer.tmLanguage.json';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { EXAMPLE_ANCHORS } from '../../data/firstModel';
 import {
   EXAMPLES,
   METAMODEL_SNIPPET,
@@ -31,19 +32,30 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
   <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
     <div class="text-xs font-semibold uppercase tracking-wider text-[#126B8A] mb-2">Learn</div>
     <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 mb-3">Examples</h1>
-    <p class="text-base text-slate-600 leading-relaxed max-w-2xl mb-10">
+    <p class="text-base text-slate-600 leading-relaxed max-w-2xl mb-6">
       Clafer expresses feature models, meta-models, class and object diagrams, temporal state machines, and optimization problems in one notation.
+      Looking for a step-by-step walkthrough? Start with{' '}
+      <a href={url('/first-model/')} class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Your First Model</a>.
       All complete <code>.cfr</code> models below are verified with <code>{VERIFIED_CLAFER_BUILD}</code> and available for direct download or opening in{' '}
       <a href="https://wiselab.uwaterloo.ca/claferide/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer IDE ↗</a>,
       and larger models live on the{' '}
       <a href="https://wiselab.uwaterloo.ca/modelwiki/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer Model Wiki ↗</a>.
     </p>
 
+    <nav class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-slate-700 pb-6 border-b border-slate-200 mb-10" aria-label="Example sections">
+      {EXAMPLE_ANCHORS.map((a) => (
+        <a href={`#${a.id}`} class="underline decoration-slate-300 underline-offset-2 hover:text-[#126B8A]">{a.label}</a>
+      ))}
+    </nav>
+
     <div class="space-y-12 divide-y divide-slate-200">
       <!-- 1. Feature Model -->
-      <section class="pt-0">
+      <section id="feature-model" class="pt-0 scroll-mt-24">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 class="text-xl font-bold text-slate-950">Feature Model</h2>
+          <h2 class="text-xl font-bold text-slate-950">
+            Feature Model
+            <a href="#feature-model" class="ml-1.5 text-slate-500 hover:text-[#126B8A] font-normal text-base" aria-label="Link to Feature Model section">#</a>
+          </h2>
           <div class="flex flex-wrap items-center gap-4 text-xs">
             <a href={url(fmExample.downloadPath)} download={fmExample.fileName} class="font-mono text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2">
               Download {fmExample.fileName}
@@ -75,9 +87,12 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
       </section>
 
       <!-- 2. Meta-Model -->
-      <section class="pt-10">
+      <section id="meta-model" class="pt-10 scroll-mt-24">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 class="text-xl font-bold text-slate-950">Meta-Model</h2>
+          <h2 class="text-xl font-bold text-slate-950">
+            Meta-Model
+            <a href="#meta-model" class="ml-1.5 text-slate-500 hover:text-[#126B8A] font-normal text-base" aria-label="Link to Meta-Model section">#</a>
+          </h2>
           <div class="flex flex-wrap items-center gap-4 text-xs">
             <a href={url(archExample.downloadPath)} download={archExample.fileName} class="font-mono text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2">
               Download {archExample.fileName}
@@ -109,9 +124,12 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
       </section>
 
       <!-- 3. Class & Object Diagrams + Constraints -->
-      <section class="pt-10">
+      <section id="class-and-object-diagrams" class="pt-10 scroll-mt-24">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 class="text-xl font-bold text-slate-950">Class Diagrams, Objects &amp; Constraints</h2>
+          <h2 class="text-xl font-bold text-slate-950">
+            Class Diagrams, Objects &amp; Constraints
+            <a href="#class-and-object-diagrams" class="ml-1.5 text-slate-500 hover:text-[#126B8A] font-normal text-base" aria-label="Link to Class Diagrams section">#</a>
+          </h2>
           <div class="flex flex-wrap items-center gap-4 text-xs">
             <a href={url('/examples/Telematics_PLA.cfr')} download="Telematics_PLA.cfr" class="font-mono text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2">
               Download Telematics_PLA.cfr
@@ -150,9 +168,12 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
       </section>
 
       <!-- 4. Temporal State Machine -->
-      <section class="pt-10">
+      <section id="temporal-modeling" class="pt-10 scroll-mt-24">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 class="text-xl font-bold text-slate-950">Behavioral &amp; Temporal Modeling</h2>
+          <h2 class="text-xl font-bold text-slate-950">
+            Behavioral &amp; Temporal Modeling
+            <a href="#temporal-modeling" class="ml-1.5 text-slate-500 hover:text-[#126B8A] font-normal text-base" aria-label="Link to Behavioral and Temporal Modeling section">#</a>
+          </h2>
           <div class="flex flex-wrap items-center gap-4 text-xs">
             <a href={url(temporalExample.downloadPath)} download={temporalExample.fileName} class="font-mono text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2">
               Download {temporalExample.fileName}
@@ -191,9 +212,12 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
       </section>
 
       <!-- 5. Multi-Objective Optimization & Exact Reals (Z3) -->
-      <section class="pt-10">
+      <section id="optimization-z3" class="pt-10 scroll-mt-24">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 class="text-xl font-bold text-slate-950">Exact Reals &amp; Optimization (Z3)</h2>
+          <h2 class="text-xl font-bold text-slate-950">
+            Exact Reals &amp; Optimization (Z3)
+            <a href="#optimization-z3" class="ml-1.5 text-slate-500 hover:text-[#126B8A] font-normal text-base" aria-label="Link to Exact Reals and Optimization section">#</a>
+          </h2>
           <div class="flex flex-wrap items-center gap-4 text-xs">
             <a href={url(z3Example.downloadPath)} download={z3Example.fileName} class="font-mono text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2">
               Download {z3Example.fileName}
@@ -232,8 +256,11 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
       </section>
 
       <!-- Larger Collections -->
-      <section class="pt-10">
-        <h2 class="text-xl font-bold text-slate-950 mb-4">Larger Collections &amp; Case Studies</h2>
+      <section id="collections" class="pt-10 scroll-mt-24">
+        <h2 class="text-xl font-bold text-slate-950 mb-4">
+          Larger Collections &amp; Case Studies
+          <a href="#collections" class="ml-1.5 text-slate-400 hover:text-[#147293] font-normal text-base" aria-label="Link to Larger Collections section">#</a>
+        </h2>
         <div class="divide-y divide-slate-200 border-y border-slate-200 text-sm">
           <div class="py-3.5">
             <a href="https://wiselab.uwaterloo.ca/modelwiki/" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-950 hover:text-[#147293]">

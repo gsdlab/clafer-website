@@ -8,6 +8,7 @@ export async function GET(context: APIContext) {
 
   const corePages = [
     { path: '/', priority: '1.0', lastmod: latestDate },
+    { path: '/first-model/', priority: '0.9', lastmod: latestDate },
     { path: '/about/', priority: '0.8', lastmod: latestDate },
     { path: '/examples/', priority: '0.9', lastmod: latestDate },
     { path: '/documentation/', priority: '0.9', lastmod: latestDate },

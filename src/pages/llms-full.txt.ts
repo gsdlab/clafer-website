@@ -1,5 +1,6 @@
 import type { APIContext } from 'astro';
 import { BINARY_DISTRIBUTIONS_URL, ONLINE_APPS, ONLINE_WIKIS_AND_CASES } from '../data/site';
+import { DOC_ANCHORS, EXAMPLE_ANCHORS, FIRST_MODEL_GUIDE } from '../data/firstModel';
 import { EXAMPLES, VERIFIED_CLAFER_BUILD, VERIFIED_CLAFER_VERSION } from '../data/examples';
 import { getLatestRelease, getSortedPosts, url } from '../utils/url';
 
@@ -40,6 +41,33 @@ Scope: This digest is an overview synchronized with the website's verified examp
 - Authoritative Z3 Backend Guide: https://github.com/gsdlab/chocosolver/blob/master/z3/README.md
 - Binary Distributions (Java 21+ bundle with Choco4, Alloy, Z3): ${BINARY_DISTRIBUTIONS_URL}
 - GitHub Organization: https://github.com/gsdlab
+
+## Your First Model Quickstart (v${ver}, ${FIRST_MODEL_GUIDE.prerequisites})
+
+Guide page: ${abs('/first-model/')}
+
+Question: ${FIRST_MODEL_GUIDE.question}
+
+\`\`\`clafer
+${FIRST_MODEL_GUIDE.initialCode}
+\`\`\`
+
+Run locally with the Java toolchain (\`${FIRST_MODEL_GUIDE.verifiedBuild}\`):
+\`\`\`bash
+${FIRST_MODEL_GUIDE.localCommands}
+\`\`\`
+
+Expected output: 8 valid configurations. Adding \`[ dual => extraDisplay ]\` narrows the design space to 6 valid configurations.
+
+Note on toolchains: \`claferc\` and \`clafersg\` are the recommended unified Java toolchain (https://github.com/gsdlab/chocosolver). The legacy Haskell reference implementation (\`clafer\` / \`claferIG\`) is maintained separately on Hackage.
+
+### Stable Example & Documentation Anchors
+
+Examples (${abs('/examples/')}):
+${EXAMPLE_ANCHORS.map((a) => `- ${a.label}: ${abs(`/examples/#${a.id}`)}`).join('\n')}
+
+Documentation (${abs('/documentation/')}):
+${DOC_ANCHORS.map((a) => `- ${a.label}: ${abs(`/documentation/#${a.id}`)}`).join('\n')}
 
 ## Toolchain & Solver Selection (v${ver})
 
