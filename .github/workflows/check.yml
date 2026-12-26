@@ -16,7 +16,7 @@ jobs:
         include:
           - site: https://clafer.org
             base: /
-          - site: https://kbak.github.io
+          - site: https://gsdlab.github.io
             base: /clafer-website/
     env:
       SITE_URL: ${{ matrix.site }}

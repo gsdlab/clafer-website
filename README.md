@@ -17,7 +17,7 @@ Pull requests and deployments verify dependency locks (`node scripts/check-depen
 To test subpath deployment (as hosted on GitHub Pages without a custom domain):
 
 ```bash
-SITE_URL=https://kbak.github.io SITE_BASE=/clafer-website/ npm run build
+SITE_URL=https://gsdlab.github.io SITE_BASE=/clafer-website/ npm run build
 ```
 
 ## Publishing a New Release Post
@@ -53,24 +53,23 @@ All legacy Blogger URLs from 2012–2026 are preserved so existing links and aca
 - All 62 historical posts render directly at `/YYYY/MM/<slug>.html`
 - `/p/about.html`, `/p/examples.html`, `/p/documentation.html`, `/p/software.html`, `/p/people.html`, and `/p/publications.html` redirect cleanly to their modern paths
 
-## Moving to `gsdlab` and Enabling `clafer.org`
+## Enabling `clafer.org`
 
-Keep the prototype at its GitHub Pages project URL until Michał has reviewed and accepted the replacement. Coordinate the following cutover steps with the domain owner.
+This repository lives at `gsdlab/clafer-website` and currently publishes to its GitHub Pages project URL (`https://gsdlab.github.io/clafer-website/`). Coordinate the following domain cutover steps with Michał (the domain owner).
 
-1. Transfer this repository from `kbak/clafer-website` to `gsdlab/clafer-website` (or push to a new repo under `gsdlab`). Confirm that the project URL still builds and serves correctly.
-2. In **Settings → Pages**, set **Source** to **GitHub Actions**. Restrict the `github-pages` environment to deployments from `main` and configure any required reviewers before cutover.
-3. [Verify ownership of the domain for the destination GitHub organization](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages). Keep the verification TXT record in place. Do this before pointing the web-serving DNS records at GitHub, and avoid wildcard DNS records.
-4. In the repository's **Settings → Pages → Custom domain**, save the chosen canonical host (`clafer.org` or `www.clafer.org`) **before changing DNS**. Also create `public/CNAME` containing that same host and deploy `main`. In this repository, the file tells the build workflow to use the custom origin and `SITE_BASE=/`; it does **not** register the domain with GitHub Pages. [GitHub ignores CNAME files for custom Actions publishing workflows](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site), so both the Pages setting and our build configuration must agree.
-5. Point DNS records at your registrar to GitHub Pages, replacing conflicting Blogger records:
+1. In **Settings → Pages**, verify **Source** is set to **GitHub Actions** and that the project URL builds and serves correctly. Restrict the `github-pages` environment to deployments from `main` (skip required reviewers for now).
+2. [Verify ownership of the domain for the `gsdlab` GitHub organization](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages). Keep the verification TXT record in place. Do this before pointing the web-serving DNS records at GitHub, and avoid wildcard DNS records.
+3. In the repository's **Settings → Pages → Custom domain**, save the chosen canonical host (`clafer.org` or `www.clafer.org`) **before changing DNS**. Also create `public/CNAME` containing that same host and deploy `main`. In this repository, the file tells the build workflow to use the custom origin and `SITE_BASE=/`; it does **not** register the domain with GitHub Pages. [GitHub ignores CNAME files for custom Actions publishing workflows](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site), so both the Pages setting and our build configuration must agree.
+4. Point DNS records at the registrar to GitHub Pages, replacing conflicting Blogger records:
    - Apex `A` records for `clafer.org`:
      - `185.199.108.153`
      - `185.199.109.153`
      - `185.199.110.153`
      - `185.199.111.153`
    - `CNAME` record for `www`: `gsdlab.github.io`
-6. Enable **Enforce HTTPS** in **Settings → Pages** once the certificate is available. With both apex and `www` DNS configured, check that GitHub redirects the alternate host to the canonical one.
-7. Check the homepage, a historical `.html` article, a `/p/*.html` redirect, and an unknown URL over HTTPS. Confirm assets load, the unknown URL returns a real 404, and canonical URLs, sitemap entries, RSS links, and agent-reference links all use the chosen host. Check `/robots.txt` at the origin root and submit `/sitemap.xml` in the search-console properties for the domain.
+5. Enable **Enforce HTTPS** in **Settings → Pages** once the certificate is available. With both apex and `www` DNS configured, check that GitHub redirects the alternate host to the canonical one.
+6. Check the homepage, a historical `.html` article, a `/p/*.html` redirect, and an unknown URL over HTTPS. Confirm assets load, the unknown URL returns a real 404, and canonical URLs, sitemap entries, RSS links, and agent-reference links all use the chosen host. Check `/robots.txt` at the origin root and submit `/sitemap.xml` in the search-console properties for the domain.
 
-On a project URL, `/clafer-website/robots.txt` is not the origin's robots policy; crawlers read `https://kbak.github.io/robots.txt`. After the custom-domain cutover, the generated file will be at the correct origin-root location. Likewise, a second copy of this prototype should not remain independently indexed after launch: retire it or provide an appropriate redirect/canonical policy.
+On the project URL, `/clafer-website/robots.txt` is not the origin's robots policy; crawlers read `https://gsdlab.github.io/robots.txt`. After the custom-domain cutover, the generated file will be at the correct origin-root location.
 
 If a cutover must be rolled back, restore the previous hosting/DNS arrangement before removing the Pages custom-domain association. Do not leave DNS pointing at an unclaimed Pages site.

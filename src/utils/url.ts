@@ -2,7 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 /**
  * Prefix an internal site path with Astro's BASE_URL cleanly.
- * Works identically at `/` (clafer.org) and `/clafer-website/` (kbak.github.io/clafer-website/).
+ * Works identically at `/` (clafer.org) and `/clafer-website/` (gsdlab.github.io/clafer-website/).
  */
 export function url(path: string): string {
   if (/^https?:\/\//.test(path) || path.startsWith('#') || path.startsWith('mailto:')) {
