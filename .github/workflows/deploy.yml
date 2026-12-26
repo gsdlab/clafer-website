@@ -43,6 +43,9 @@ jobs:
             echo "SITE_BASE=/${REPO_NAME}/" >> "$GITHUB_ENV"
           fi
 
+      - name: Check Astro types and templates
+        run: npm run check
+
       - name: Build Astro site
         run: npm run build
 

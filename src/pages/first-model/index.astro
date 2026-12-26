@@ -1,13 +1,12 @@
 ---
 import { Code } from 'astro:components';
-import claferGrammar from '../../grammars/clafer.tmLanguage.json';
+import { claferLang } from '../../grammars/clafer';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import FeatureModelDiagram from '../../components/diagrams/FeatureModelDiagram.astro';
 import { FIRST_MODEL_GUIDE } from '../../data/firstModel';
 import { BINARY_DISTRIBUTIONS_URL } from '../../data/site';
 import { getLatestRelease, url } from '../../utils/url';
 
-const claferLang = { ...claferGrammar, name: 'clafer' };
 const latestRelease = await getLatestRelease();
 const ver = latestRelease?.data.version ?? FIRST_MODEL_GUIDE.version;
 ---
