@@ -29,7 +29,11 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - name: Check dependency locks and pinning
+        run: node scripts/check-dependencies.mjs
+      - run: npm ci --ignore-scripts
+      - name: Verify npm registry signatures
+        run: npm audit signatures
       - name: Check Astro types and templates
         run: npm run check
       - run: npm run build

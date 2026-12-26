@@ -27,8 +27,14 @@ jobs:
           node-version: 24
           cache: npm
 
+      - name: Check dependency locks and pinning
+        run: node scripts/check-dependencies.mjs
+
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
+
+      - name: Verify npm registry signatures
+        run: npm audit signatures
 
       - name: Configure site URL and base path
         id: site_env
