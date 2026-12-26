@@ -10,6 +10,11 @@ const { activeNav } = Astro.props;
 
 const learnItems = [
   {
+    label: 'Your First Model',
+    desc: 'Two-minute quickstart: write a small model, run it, and test a constraint.',
+    href: url('/first-model/'),
+  },
+  {
     label: 'About Clafer',
     desc: 'What lightweight modeling is and what you can do with Clafer.',
     href: url('/about/'),
@@ -244,6 +249,7 @@ const learnItems = [
     </div>
 
     <div class="grid grid-cols-2 gap-y-2.5 gap-x-4 font-medium text-slate-800">
+      <a href={url('/first-model/')} class="hover:text-[#147293]">Your First Model</a>
       <a href={url('/about/')} class="hover:text-[#147293]">About Clafer</a>
       <a href={url('/examples/')} class="hover:text-[#147293]">Examples</a>
       <a href={url('/documentation/')} class="hover:text-[#147293]">Documentation</a>

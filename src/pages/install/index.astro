@@ -17,6 +17,7 @@ const ver = latestRelease?.data.version ?? '0.6.1';
     <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 mb-3">Install &amp; Tools</h1>
     <p class="text-base text-slate-600 leading-relaxed max-w-2xl mb-10">
       Run Clafer in your browser with zero setup, or install the standalone Java bundle locally for command-line solving and editor integration.
+      New to Clafer? Follow the <a href={url('/first-model/')} class="text-[#147293] font-medium hover:underline">Your First Model guide →</a>.
     </p>
 
     <div class="space-y-12">
@@ -60,12 +61,24 @@ const ver = latestRelease?.data.version ?? '0.6.1';
             </div>
           </div>
 
-          <div class="mt-5 pt-4 border-t border-slate-200 text-xs text-slate-600 flex flex-wrap gap-x-6 gap-y-2">
-            <span>
-              <strong>Haskell reference implementation:</strong> available as Linux bundles on the
+          <div class="mt-4 pt-4 border-t border-slate-200 space-y-2 text-xs text-slate-600">
+            <div>
+              <strong>Verify your install (v{ver}, Java 21+):</strong>{' '}
+              <code>clafersg --version</code> &nbsp;·&nbsp; <code>clafersg --file model.cfr --n 1</code>
+              <span class="text-slate-500"> (Linux Z3 needs glibc 2.38+; Choco and Alloy run on all supported platforms).</span>
+            </div>
+            <div>
+              <strong>Java toolchain reference:</strong>{' '}
+              <a href="https://github.com/gsdlab/chocosolver#readme" target="_blank" rel="noopener noreferrer" class="text-[#147293] hover:underline">chocosolver README ↗</a>,{' '}
+              <a href="https://github.com/gsdlab/chocosolver/blob/master/MIGRATING_TO_JAVA.md" target="_blank" rel="noopener noreferrer" class="text-[#147293] hover:underline">Migrating to Java ↗</a>, and{' '}
+              <a href="https://github.com/gsdlab/chocosolver/blob/master/z3/README.md" target="_blank" rel="noopener noreferrer" class="text-[#147293] hover:underline">Z3 Guide ↗</a>.
+            </div>
+            <div class="pt-1">
+              <strong>Haskell reference implementation (separate from the Java bundle):</strong>{' '}
+              <code>clafer</code>, <code>claferIG</code>, and <code>claferwiki</code> are still released as Linux x86_64 bundles on the
               <a href={BINARY_DISTRIBUTIONS_URL} target="_blank" rel="noopener noreferrer" class="text-[#147293] hover:underline">distributions page</a>
-              or via Hackage (<code>clafer</code>, <code>claferIG</code>, <code>claferwiki</code>).
-            </span>
+              and on Hackage (<code>clafer</code>, <code>claferIG</code>, <code>claferwiki</code>). Most users should start with the unified Java bundle above.
+            </div>
           </div>
         </div>
       </section>

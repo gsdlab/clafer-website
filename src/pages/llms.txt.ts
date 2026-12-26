@@ -1,5 +1,6 @@
 import type { APIContext } from 'astro';
 import { BINARY_DISTRIBUTIONS_URL, ONLINE_APPS, ONLINE_WIKIS_AND_CASES } from '../data/site';
+import { DOC_ANCHORS, EXAMPLE_ANCHORS } from '../data/firstModel';
 import { getLatestRelease, getSortedPosts, url } from '../utils/url';
 
 export async function GET(context: APIContext) {
@@ -31,9 +32,12 @@ export async function GET(context: APIContext) {
     '## Site Pages',
     '',
     `- [Home](${abs('/')}): Overview, interactive examples, online tools, and latest releases.`,
+    `- [Your First Model](${abs('/first-model/')}): Two-minute end-to-end quickstart (browser or local Java CLI, expected output, and constraint edit).`,
     `- [About Clafer](${abs('/about/')}): Core concepts and capabilities of lightweight modeling.`,
     `- [Examples](${abs('/examples/')}): Feature models, meta-models, class/object diagrams, temporal state machines, and Z3 optimization.`,
+    ...EXAMPLE_ANCHORS.map((a) => `  - [${a.label}](${abs(`/examples/#${a.id}`)})`),
     `- [Documentation](${abs('/documentation/')}): Language references, solver guides, tutorials, and formal semantics.`,
+    ...DOC_ANCHORS.map((a) => `  - [${a.label}](${abs(`/documentation/#${a.id}`)})`),
     `- [Install & Tools](${abs('/install/')}): Standalone Java bundle (${BINARY_DISTRIBUTIONS_URL}), VS Code & Sublime extensions, agent skills, and repositories.`,
     `- [Publications](${abs('/publications/')}): Academic papers, theses, and Lean 4 formalization artifacts.`,
     `- [People](${abs('/people/')}): Researchers and contributors at WISE Lab (University of Waterloo) and MODELS Group (IT University of Copenhagen).`,

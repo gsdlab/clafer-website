@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { DOC_ANCHORS } from '../../data/firstModel';
 import { url } from '../../utils/url';
 ---
 
@@ -11,16 +12,25 @@ import { url } from '../../utils/url';
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
     <div class="text-xs font-semibold uppercase tracking-wider text-[#147293] mb-2">Learn</div>
     <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 mb-3">Documentation</h1>
-    <p class="text-base text-slate-600 leading-relaxed max-w-2xl mb-10">
-      Language references, solver guides, interactive tutorials, and formal semantics. Academic papers and theses are listed separately under
+    <p class="text-base text-slate-600 leading-relaxed max-w-2xl mb-6">
+      Language references, solver guides, interactive tutorials, and formal semantics. New to Clafer? Start with
+      <a href={url('/first-model/')} class="text-[#147293] font-medium hover:underline">Your First Model</a>.
+      Academic papers and theses are listed separately under
       <a href={url('/publications/')} class="text-[#147293] font-medium hover:underline">Publications</a>.
     </p>
 
+    <nav class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-slate-600 pb-6 border-b border-slate-200 mb-10" aria-label="Documentation sections">
+      {DOC_ANCHORS.map((a) => (
+        <a href={`#${a.id}`} class="hover:text-[#147293]">{a.label}</a>
+      ))}
+    </nav>
+
     <div class="space-y-10">
       <!-- Language Reference -->
-      <section>
+      <section id="language-reference" class="scroll-mt-24">
         <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 pb-2 border-b border-slate-200 mb-1">
           Language Reference
+          <a href="#language-reference" class="ml-1.5 text-slate-400 hover:text-[#147293] font-normal" aria-label="Link to Language Reference section">#</a>
         </h2>
         <dl class="divide-y divide-slate-200 text-sm">
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
@@ -75,9 +85,10 @@ import { url } from '../../utils/url';
       </section>
 
       <!-- Tutorials & Learning -->
-      <section>
+      <section id="tutorials" class="scroll-mt-24">
         <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 pb-2 border-b border-slate-200 mb-1">
           Interactive Tutorials &amp; Learning
+          <a href="#tutorials" class="ml-1.5 text-slate-400 hover:text-[#147293] font-normal" aria-label="Link to Interactive Tutorials section">#</a>
         </h2>
         <dl class="divide-y divide-slate-200 text-sm">
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
@@ -116,9 +127,10 @@ import { url } from '../../utils/url';
       </section>
 
       <!-- Solvers & Toolchain Guides -->
-      <section>
+      <section id="solvers-and-toolchains" class="scroll-mt-24">
         <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 pb-2 border-b border-slate-200 mb-1">
           Solvers &amp; Toolchain Guides
+          <a href="#solvers-and-toolchains" class="ml-1.5 text-slate-400 hover:text-[#147293] font-normal" aria-label="Link to Solvers and Toolchain Guides section">#</a>
         </h2>
         <dl class="divide-y divide-slate-200 text-sm">
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
@@ -168,9 +180,10 @@ import { url } from '../../utils/url';
       </section>
 
       <!-- Formal Verification -->
-      <section>
+      <section id="formal-verification" class="scroll-mt-24">
         <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 pb-2 border-b border-slate-200 mb-1">
           Formal Semantics &amp; Verification
+          <a href="#formal-verification" class="ml-1.5 text-slate-400 hover:text-[#147293] font-normal" aria-label="Link to Formal Verification section">#</a>
         </h2>
         <dl class="divide-y divide-slate-200 text-sm">
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
