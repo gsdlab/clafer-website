@@ -153,3 +153,7 @@ summary.nav-summary::-webkit-details-marker {
   line-height: 1.65 !important;
   overflow-x: auto;
 }
+
+/* Runnable examples and commands should be comfortable to read and select. */
+[data-copy-content] { min-width: 0; }
+[data-copy-content] .hero-code pre { font-size: 0.875rem !important; }

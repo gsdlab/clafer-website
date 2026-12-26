@@ -4,7 +4,7 @@ date: 2026-12-22
 author: "Michał Antkiewicz"
 authorUrl: "https://uwaterloo.ca/waterloo-intelligent-systems-engineering-lab/profiles/michal-antkiewicz"
 version: "0.6.1"
-shortTitle: "Z3 backend, Java implementation parity with the Haskell one"
+shortTitle: "Z3 support and Java toolchain improvements"
 summary: "This release adds a third solver backend, Z3, and completes the Java toolchain. clafersg, the Clafer solution generator, now solves models with real and double values, unbounded integers and native…"
 year: "2026"
 month: "12"
