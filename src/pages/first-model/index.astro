@@ -61,11 +61,11 @@ const ver = latestRelease?.data.version ?? FIRST_MODEL_GUIDE.version;
       <section id="run" class="scroll-mt-24">
         <h2 class="text-xl font-bold text-slate-950 mb-2">2. Run it in the browser or locally</h2>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-4 items-start">
           <!-- Browser -->
-          <div class="rounded-xl border border-slate-200 p-5 space-y-3">
-            <div class="text-xs font-semibold uppercase tracking-wider text-[#126B8A]">Option A · Browser (zero install)</div>
-            <ol class="list-decimal pl-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
+          <div class="min-w-0 rounded-xl border border-slate-200 p-6 flex flex-col gap-4">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-[#126B8A]">Option A · Browser (zero install)</h3>
+            <ol class="list-decimal pl-5 space-y-2.5 text-sm text-slate-700 leading-relaxed">
               <li>
                 Open{' '}
                 <a href="https://wiselab.uwaterloo.ca/claferide/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer IDE ↗</a>.
@@ -76,19 +76,25 @@ const ver = latestRelease?.data.version ?? FIRST_MODEL_GUIDE.version;
           </div>
 
           <!-- Local CLI -->
-          <div class="rounded-xl border border-slate-200 p-5 space-y-3">
-            <div class="text-xs font-semibold uppercase tracking-wider text-[#126B8A]">Option B · Local Java Toolchain (v{ver})</div>
-            <p class="text-xs text-slate-600 leading-relaxed">
+          <div class="min-w-0 rounded-xl border border-slate-200 p-6 flex flex-col gap-4">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-[#126B8A]">Option B · Local Java Toolchain (v{ver})</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
               <strong>Prerequisites:</strong> {FIRST_MODEL_GUIDE.prerequisites}.
+            </p>
+            <p class="text-sm text-slate-600 leading-relaxed">
               Download the unified Java bundle from{' '}
               <a href={BINARY_DISTRIBUTIONS_URL} target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Binary Distributions ↗</a>{' '}
               (see <a href={url('/install/')} class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Install</a>).
             </p>
-            <pre class="rounded-lg bg-slate-900 text-slate-100 p-3 text-xs font-mono overflow-x-auto m-0">{FIRST_MODEL_GUIDE.localCommands}</pre>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              Uses the recommended <strong>Java toolchain</strong> (<code>claferc</code> / <code>clafersg</code>;{' '}
-              <a href="https://github.com/gsdlab/chocosolver#readme" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">chocosolver README ↗</a>,{' '}
-              <a href="https://github.com/gsdlab/chocosolver/blob/master/MIGRATING_TO_JAVA.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Migrating to Java ↗</a>).
+            <pre class="rounded-lg bg-slate-900 text-slate-100 p-4 text-xs font-mono leading-relaxed overflow-x-auto m-0">{FIRST_MODEL_GUIDE.localCommands}</pre>
+            <div class="text-sm text-slate-600 leading-relaxed">
+              <p>Uses the recommended <strong>Java toolchain</strong> (<code>claferc</code> / <code>clafersg</code>).</p>
+              <div class="flex flex-wrap gap-x-4 gap-y-2 mt-2">
+                <a href="https://github.com/gsdlab/chocosolver#readme" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">chocosolver README ↗</a>
+                <a href="https://github.com/gsdlab/chocosolver/blob/master/MIGRATING_TO_JAVA.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Migrating to Java ↗</a>
+              </div>
+            </div>
+            <p class="border-t border-slate-200 pt-4 text-xs text-slate-600 leading-relaxed">
               The legacy Haskell reference implementation (<code>clafer</code> / <code>claferIG</code>) is maintained separately on Hackage.
             </p>
           </div>
@@ -100,7 +106,6 @@ const ver = latestRelease?.data.version ?? FIRST_MODEL_GUIDE.version;
         <h2 class="text-xl font-bold text-slate-950 mb-2">3. Inspect the expected result</h2>
         <p class="text-sm text-slate-600 mb-4 leading-relaxed">
           Two binary <code>xor</code> choices and one optional feature yield 2 × 2 × 2 = <strong>8 valid configurations</strong>.
-          Verified output from <code>{FIRST_MODEL_GUIDE.verifiedBuild}</code>:
         </p>
         <pre class="rounded-lg bg-slate-900 text-emerald-300 p-4 text-xs font-mono leading-relaxed overflow-x-auto m-0">{FIRST_MODEL_GUIDE.initialOutput}</pre>
       </section>
@@ -120,7 +125,7 @@ const ver = latestRelease?.data.version ?? FIRST_MODEL_GUIDE.version;
             </div>
           </div>
           <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Result after re-running ({FIRST_MODEL_GUIDE.verifiedBuild})</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Result after re-running</div>
             <pre class="rounded-lg bg-slate-900 text-emerald-300 p-4 text-xs font-mono leading-relaxed overflow-x-auto m-0">{FIRST_MODEL_GUIDE.editedOutput}</pre>
             <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
               The two configurations with <code>dual</code> and no <code>extraDisplay</code> are eliminated, leaving <strong>6 valid instances</strong>.
