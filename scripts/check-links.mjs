@@ -11,6 +11,7 @@ import { resolve } from 'node:path';
 const dist = resolve('dist');
 const curatedPages = [
   'index.html',
+  'first-model/index.html',
   'about/index.html',
   'examples/index.html',
   'documentation/index.html',
@@ -42,24 +43,32 @@ let okCount = 0;
 async function checkDoi(rawUrl) {
   const doi = new URL(rawUrl).pathname.replace(/^\/+/, '');
   const apiUrl = `https://doi.org/api/handles/${encodeURIComponent(doi)}`;
-  const res = await fetch(apiUrl, {
-    headers: { 'User-Agent': 'clafer-website-link-check/1.0' },
-    signal: AbortSignal.timeout(12_000),
-  });
-  if (res.status === 404) {
-    return { status: 'broken', reason: 'DOI handle not found (404)' };
+  try {
+    const res = await fetch(apiUrl, {
+      headers: { 'User-Agent': 'clafer-website-link-check/1.0' },
+      signal: AbortSignal.timeout(12_000),
+    });
+    if (res.status === 404) {
+      return { status: 'broken', reason: 'DOI handle not found (404)' };
+    }
+    if (!res.ok) {
+      return { status: 'warn', reason: `DOI API HTTP ${res.status}` };
+    }
+    const data = await res.json();
+    if (data.responseCode === 1) {
+      return { status: 'ok' };
+    }
+    if (data.responseCode === 100) {
+      return { status: 'broken', reason: 'DOI handle does not exist (responseCode 100)' };
+    }
+    return { status: 'warn', reason: `DOI API responseCode ${data.responseCode}` };
+  } catch (err) {
+    const code = err?.cause?.code || err?.code || '';
+    if (code === 'ENOTFOUND' || code === 'EAI_NONAME') {
+      return { status: 'broken', reason: `DOI API DNS lookup failed (${code})` };
+    }
+    return { status: 'warn', reason: `DOI API ${err?.name || 'Error'}: ${err?.message || code}` };
   }
-  if (!res.ok) {
-    return { status: 'warn', reason: `DOI API HTTP ${res.status}` };
-  }
-  const data = await res.json();
-  if (data.responseCode === 1) {
-    return { status: 'ok' };
-  }
-  if (data.responseCode === 100) {
-    return { status: 'broken', reason: 'DOI handle does not exist (responseCode 100)' };
-  }
-  return { status: 'warn', reason: `DOI API responseCode ${data.responseCode}` };
 }
 
 async function checkHttp(rawUrl) {

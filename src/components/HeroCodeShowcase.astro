@@ -70,7 +70,6 @@ const claferLang = {
         role="tabpanel"
         id={`showcase-panel-${ex.id}`}
         aria-labelledby={`showcase-tab-${ex.id}`}
-        tabindex={i === 0 ? '0' : '-1'}
         inert={i !== 0 ? true : undefined}
         aria-hidden={i !== 0 ? 'true' : 'false'}
         data-code-panel={ex.id}
@@ -171,17 +170,15 @@ const claferLang = {
     let activeTab = 'feature';
     let activeMode = 'diagram';
 
-    function togglePanel(el, on, focusableWhenOn) {
+    function togglePanel(el, on) {
       el.classList.toggle('invisible', !on);
       el.classList.toggle('pointer-events-none', !on);
       el.classList.toggle('select-none', !on);
       el.setAttribute('aria-hidden', String(!on));
       if (on) {
         el.removeAttribute('inert');
-        if (focusableWhenOn) el.setAttribute('tabindex', '0');
       } else {
         el.setAttribute('inert', '');
-        if (focusableWhenOn) el.setAttribute('tabindex', '-1');
       }
     }
 
@@ -206,7 +203,7 @@ const claferLang = {
 
       codePanels.forEach((p) => {
         const on = p.getAttribute('data-code-panel') === activeTab;
-        togglePanel(p, on, true);
+        togglePanel(p, on);
         if (on) {
           if (ideLink) {
             ideLink.setAttribute('href', p.getAttribute('data-ide-href') || '');
@@ -230,12 +227,12 @@ const claferLang = {
 
       diagramPanels.forEach((p) => {
         const on = activeMode === 'diagram' && p.getAttribute('data-diagram-panel') === activeTab;
-        togglePanel(p, on, false);
+        togglePanel(p, on);
       });
 
       solverPanels.forEach((p) => {
         const on = activeMode === 'solver' && p.getAttribute('data-solver-panel') === activeTab;
-        togglePanel(p, on, false);
+        togglePanel(p, on);
       });
     }
 
