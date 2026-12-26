@@ -29,12 +29,14 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
   activeNav="learn"
 >
   <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
-    <div class="text-xs font-semibold uppercase tracking-wider text-[#147293] mb-2">Learn</div>
+    <div class="text-xs font-semibold uppercase tracking-wider text-[#126B8A] mb-2">Learn</div>
     <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 mb-3">Examples</h1>
     <p class="text-base text-slate-600 leading-relaxed max-w-2xl mb-10">
       Clafer expresses feature models, meta-models, class and object diagrams, temporal state machines, and optimization problems in one notation.
       All complete <code>.cfr</code> models below are verified with <code>{VERIFIED_CLAFER_BUILD}</code> and available for direct download or opening in{' '}
-      <a href="https://wiselab.uwaterloo.ca/claferide/" target="_blank" rel="noopener noreferrer" class="text-[#147293] font-medium hover:underline">Clafer IDE ↗</a>.
+      <a href="https://wiselab.uwaterloo.ca/claferide/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer IDE ↗</a>,
+      and larger models live on the{' '}
+      <a href="https://wiselab.uwaterloo.ca/modelwiki/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer Model Wiki ↗</a>.
     </p>
 
     <div class="space-y-12 divide-y divide-slate-200">
@@ -43,16 +45,16 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
         <div class="flex flex-wrap items-baseline justify-between gap-2">
           <h2 class="text-xl font-bold text-slate-950">Feature Model</h2>
           <div class="flex flex-wrap items-center gap-4 text-xs">
-            <a href={url(fmExample.downloadPath)} download={fmExample.fileName} class="font-mono text-slate-600 hover:text-slate-950 hover:underline">
+            <a href={url(fmExample.downloadPath)} download={fmExample.fileName} class="font-mono text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2">
               Download {fmExample.fileName}
             </a>
-            <a href={fmExample.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#147293] hover:underline">
+            <a href={fmExample.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">
               {fmExample.ideLinkLabel}
             </a>
           </div>
         </div>
         <p class="text-sm text-slate-600 mt-1 mb-5">
-          <a href="https://en.wikipedia.org/wiki/Feature_model" target="_blank" rel="noopener noreferrer" class="text-[#147293] hover:underline">Feature models</a>{' '}
+          <a href="https://en.wikipedia.org/wiki/Feature_model" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Feature models</a>{' '}
           express families of products in software product lines, capturing mandatory features (filled circles), optional features (hollow circles), and alternative groups (unfilled arcs for <code>xor</code>).
           This complete standalone model has <strong>8 valid configurations</strong> (the hosted <code>Telematics_PLA.cfr</code> adds architecture constraints narrowing it to 1).
         </p>
@@ -77,16 +79,16 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
         <div class="flex flex-wrap items-baseline justify-between gap-2">
           <h2 class="text-xl font-bold text-slate-950">Meta-Model</h2>
           <div class="flex flex-wrap items-center gap-4 text-xs">
-            <a href={url(archExample.downloadPath)} download={archExample.fileName} class="font-mono text-slate-600 hover:text-slate-950 hover:underline">
+            <a href={url(archExample.downloadPath)} download={archExample.fileName} class="font-mono text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2">
               Download {archExample.fileName}
             </a>
-            <a href={archExample.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#147293] hover:underline">
+            <a href={archExample.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">
               {archExample.ideLinkLabel}
             </a>
           </div>
         </div>
         <p class="text-sm text-slate-600 mt-1 mb-5">
-          <a href="https://en.wikipedia.org/wiki/Metamodeling" target="_blank" rel="noopener noreferrer" class="text-[#147293] hover:underline">Meta-models</a>{' '}
+          <a href="https://en.wikipedia.org/wiki/Metamodeling" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Meta-models</a>{' '}
           define abstract concepts (italicized class names), typed attributes, inheritance (hollow generalization triangle), navigable references, and invariants.
           Because abstract clafers are templates, instantiate them (as in the next section and <code>{archExample.fileName}</code>) to generate concrete objects.
         </p>
@@ -111,10 +113,10 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
         <div class="flex flex-wrap items-baseline justify-between gap-2">
           <h2 class="text-xl font-bold text-slate-950">Class Diagrams, Objects &amp; Constraints</h2>
           <div class="flex flex-wrap items-center gap-4 text-xs">
-            <a href={url('/examples/Telematics_PLA.cfr')} download="Telematics_PLA.cfr" class="font-mono text-slate-600 hover:text-slate-950 hover:underline">
+            <a href={url('/examples/Telematics_PLA.cfr')} download="Telematics_PLA.cfr" class="font-mono text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2">
               Download Telematics_PLA.cfr
             </a>
-            <a href={archExample.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#147293] hover:underline">
+            <a href={archExample.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">
               {archExample.ideLinkLabel}
             </a>
           </div>
@@ -152,10 +154,10 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
         <div class="flex flex-wrap items-baseline justify-between gap-2">
           <h2 class="text-xl font-bold text-slate-950">Behavioral &amp; Temporal Modeling</h2>
           <div class="flex flex-wrap items-center gap-4 text-xs">
-            <a href={url(temporalExample.downloadPath)} download={temporalExample.fileName} class="font-mono text-slate-600 hover:text-slate-950 hover:underline">
+            <a href={url(temporalExample.downloadPath)} download={temporalExample.fileName} class="font-mono text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2">
               Download {temporalExample.fileName}
             </a>
-            <a href={temporalExample.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#147293] hover:underline">
+            <a href={temporalExample.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">
               {temporalExample.ideLinkLabel}
             </a>
           </div>
@@ -193,10 +195,10 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
         <div class="flex flex-wrap items-baseline justify-between gap-2">
           <h2 class="text-xl font-bold text-slate-950">Exact Reals &amp; Optimization (Z3)</h2>
           <div class="flex flex-wrap items-center gap-4 text-xs">
-            <a href={url(z3Example.downloadPath)} download={z3Example.fileName} class="font-mono text-slate-600 hover:text-slate-950 hover:underline">
+            <a href={url(z3Example.downloadPath)} download={z3Example.fileName} class="font-mono text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2">
               Download {z3Example.fileName}
             </a>
-            <a href={z3Example.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#147293] hover:underline">
+            <a href={z3Example.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">
               {z3Example.ideLinkLabel}
             </a>
           </div>

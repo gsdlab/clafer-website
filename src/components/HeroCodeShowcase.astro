@@ -15,32 +15,39 @@ const claferLang = {
 ---
 
 <div class="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden" data-code-showcase>
-  <!-- Top Tab Bar -->
-  <div class="flex items-center justify-between gap-2 px-3 py-2 border-b border-slate-200 bg-slate-50 overflow-x-auto">
-    <div class="flex items-center gap-1" role="tablist" aria-label="Clafer language examples">
+  <!-- Top Bar: horizontally scrollable tablist separated from always-visible download & IDE links -->
+  <div class="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2 px-3 py-2 border-b border-slate-200 bg-slate-50">
+    <div
+      class="flex items-center gap-1 overflow-x-auto min-w-0 max-w-full pb-0.5 sm:pb-0"
+      role="tablist"
+      aria-label="Clafer language examples"
+    >
       {EXAMPLES.map((ex, i) => (
         <button
           type="button"
           role="tab"
+          id={`showcase-tab-${ex.id}`}
+          aria-controls={`showcase-panel-${ex.id}`}
           aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? '0' : '-1'}
           data-tab-btn={ex.id}
           class:list={[
-            'px-2.5 py-1 rounded-md text-xs font-medium border whitespace-nowrap transition cursor-pointer',
+            'px-2.5 py-1 rounded-md text-xs font-medium border whitespace-nowrap transition cursor-pointer shrink-0',
             i === 0
-              ? 'bg-white text-[#147293] border-slate-300 shadow-xs'
-              : 'text-slate-600 border-transparent hover:text-slate-900',
+              ? 'bg-white text-[#126B8A] border-slate-300 shadow-xs'
+              : 'text-slate-700 border-transparent hover:text-slate-950',
           ]}
         >
           {ex.label}
         </button>
       ))}
     </div>
-    <div class="flex items-center gap-3 shrink-0 text-xs">
+    <div class="flex items-center gap-3 shrink-0 ml-auto text-xs">
       <a
         href={url(EXAMPLES[0].downloadPath)}
         download={EXAMPLES[0].fileName}
         data-download-link
-        class="font-mono text-slate-600 hover:text-slate-950 hover:underline whitespace-nowrap"
+        class="font-mono text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2 whitespace-nowrap"
       >
         {EXAMPLES[0].fileName}
       </a>
@@ -49,18 +56,23 @@ const claferLang = {
         target="_blank"
         rel="noopener noreferrer"
         data-ide-link
-        class="font-medium text-[#147293] hover:underline whitespace-nowrap"
+        class="font-semibold text-[#126B8A] hover:text-[#0E5670] underline decoration-[#126B8A]/50 underline-offset-2 whitespace-nowrap"
       >
         {EXAMPLES[0].ideLinkLabel}
       </a>
     </div>
   </div>
 
-  <!-- Fixed-Height Stacked Code Area (Zero layout shift across tabs) -->
+  <!-- Fixed-Height Stacked Code Area (WAI-ARIA tabpanels + zero layout shift via CSS Grid + inert) -->
   <div class="grid grid-cols-1 grid-rows-1 bg-white">
     {EXAMPLES.map((ex, i) => (
       <div
         role="tabpanel"
+        id={`showcase-panel-${ex.id}`}
+        aria-labelledby={`showcase-tab-${ex.id}`}
+        tabindex={i === 0 ? '0' : '-1'}
+        inert={i !== 0 ? true : undefined}
+        aria-hidden={i !== 0 ? 'true' : 'false'}
         data-code-panel={ex.id}
         data-ide-href={ex.ideHref}
         data-ide-label={ex.ideLinkLabel}
@@ -69,7 +81,6 @@ const claferLang = {
         data-notation={ex.notation}
         data-backend={ex.backend}
         data-excerpt={ex.isExcerpt ? 'true' : 'false'}
-        aria-hidden={i !== 0 ? 'true' : 'false'}
         class:list={[
           'col-start-1 row-start-1 hero-code min-w-0',
           i !== 0 && 'invisible pointer-events-none select-none',
@@ -82,7 +93,7 @@ const claferLang = {
 
   <!-- Bottom Pane Header: Diagram | Solver Output Toggle -->
   <div class="flex items-center justify-between gap-2 px-3.5 py-2 border-t border-slate-200 bg-slate-50 text-xs">
-    <div class="inline-flex rounded-md border border-slate-200 bg-white p-0.5" role="group" aria-label="Preview mode">
+    <div class="inline-flex rounded-md border border-slate-300 bg-white p-0.5" role="group" aria-label="Preview mode">
       <button
         type="button"
         data-mode-btn="diagram"
@@ -95,13 +106,13 @@ const claferLang = {
         type="button"
         data-mode-btn="solver"
         aria-pressed="false"
-        class="px-2 py-0.5 rounded text-xs font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer"
+        class="px-2 py-0.5 rounded text-xs font-medium text-slate-700 hover:text-slate-950 transition cursor-pointer"
       >
         Solver (v{VERIFIED_CLAFER_VERSION})
       </button>
     </div>
 
-    <span class="font-mono text-slate-500 truncate" data-preview-caption>
+    <span class="font-mono text-slate-600 truncate" data-preview-caption>
       {EXAMPLES[0].notation} · Complete model
     </span>
   </div>
@@ -112,6 +123,7 @@ const claferLang = {
     {EXAMPLES.map((ex, i) => (
       <div
         data-diagram-panel={ex.id}
+        inert={i !== 0 ? true : undefined}
         aria-hidden={i !== 0 ? 'true' : 'false'}
         class:list={[
           'col-start-1 row-start-1 bg-white px-4 py-3 flex items-center justify-center min-h-[205px]',
@@ -129,10 +141,11 @@ const claferLang = {
     {EXAMPLES.map((ex) => (
       <div
         data-solver-panel={ex.id}
+        inert={true}
         aria-hidden="true"
         class="col-start-1 row-start-1 bg-slate-900 text-emerald-300 px-4 py-4 flex flex-col justify-center min-h-[205px] invisible pointer-events-none select-none"
       >
-        <div class="text-xs font-mono text-slate-400 mb-2">
+        <div class="text-xs font-mono text-slate-300 mb-2">
           $ {ex.verifiedCommand} <span class="text-sky-300">({ex.backend})</span>
         </div>
         <pre class="text-xs font-mono leading-relaxed overflow-x-auto m-0">{ex.verifiedOutput}</pre>
@@ -146,11 +159,11 @@ const claferLang = {
     const root = document.querySelector('[data-code-showcase]');
     if (!root) return;
 
-    const tabBtns = root.querySelectorAll('[data-tab-btn]');
-    const modeBtns = root.querySelectorAll('[data-mode-btn]');
-    const codePanels = root.querySelectorAll('[data-code-panel]');
-    const diagramPanels = root.querySelectorAll('[data-diagram-panel]');
-    const solverPanels = root.querySelectorAll('[data-solver-panel]');
+    const tabBtns = Array.from(root.querySelectorAll('[data-tab-btn]'));
+    const modeBtns = Array.from(root.querySelectorAll('[data-mode-btn]'));
+    const codePanels = Array.from(root.querySelectorAll('[data-code-panel]'));
+    const diagramPanels = Array.from(root.querySelectorAll('[data-diagram-panel]'));
+    const solverPanels = Array.from(root.querySelectorAll('[data-solver-panel]'));
     const ideLink = root.querySelector('[data-ide-link]');
     const downloadLink = root.querySelector('[data-download-link]');
     const caption = root.querySelector('[data-preview-caption]');
@@ -158,13 +171,29 @@ const claferLang = {
     let activeTab = 'feature';
     let activeMode = 'diagram';
 
-    function sync() {
+    function togglePanel(el, on, focusableWhenOn) {
+      el.classList.toggle('invisible', !on);
+      el.classList.toggle('pointer-events-none', !on);
+      el.classList.toggle('select-none', !on);
+      el.setAttribute('aria-hidden', String(!on));
+      if (on) {
+        el.removeAttribute('inert');
+        if (focusableWhenOn) el.setAttribute('tabindex', '0');
+      } else {
+        el.setAttribute('inert', '');
+        if (focusableWhenOn) el.setAttribute('tabindex', '-1');
+      }
+    }
+
+    function sync(moveFocusToActiveTab) {
       tabBtns.forEach((b) => {
         const on = b.getAttribute('data-tab-btn') === activeTab;
         b.setAttribute('aria-selected', String(on));
+        b.setAttribute('tabindex', on ? '0' : '-1');
         b.className = on
-          ? 'px-2.5 py-1 rounded-md text-xs font-medium border whitespace-nowrap transition cursor-pointer bg-white text-[#147293] border-slate-300 shadow-xs'
-          : 'px-2.5 py-1 rounded-md text-xs font-medium border whitespace-nowrap transition cursor-pointer text-slate-600 border-transparent hover:text-slate-900';
+          ? 'px-2.5 py-1 rounded-md text-xs font-medium border whitespace-nowrap transition cursor-pointer shrink-0 bg-white text-[#126B8A] border-slate-300 shadow-xs'
+          : 'px-2.5 py-1 rounded-md text-xs font-medium border whitespace-nowrap transition cursor-pointer shrink-0 text-slate-700 border-transparent hover:text-slate-950';
+        if (on && moveFocusToActiveTab) b.focus();
       });
 
       modeBtns.forEach((b) => {
@@ -172,15 +201,12 @@ const claferLang = {
         b.setAttribute('aria-pressed', String(on));
         b.className = on
           ? 'px-2 py-0.5 rounded text-xs font-medium bg-slate-900 text-white transition cursor-pointer'
-          : 'px-2 py-0.5 rounded text-xs font-medium text-slate-600 hover:text-slate-900 transition cursor-pointer';
+          : 'px-2 py-0.5 rounded text-xs font-medium text-slate-700 hover:text-slate-950 transition cursor-pointer';
       });
 
       codePanels.forEach((p) => {
         const on = p.getAttribute('data-code-panel') === activeTab;
-        p.classList.toggle('invisible', !on);
-        p.classList.toggle('pointer-events-none', !on);
-        p.classList.toggle('select-none', !on);
-        p.setAttribute('aria-hidden', String(!on));
+        togglePanel(p, on, true);
         if (on) {
           if (ideLink) {
             ideLink.setAttribute('href', p.getAttribute('data-ide-href') || '');
@@ -204,32 +230,41 @@ const claferLang = {
 
       diagramPanels.forEach((p) => {
         const on = activeMode === 'diagram' && p.getAttribute('data-diagram-panel') === activeTab;
-        p.classList.toggle('invisible', !on);
-        p.classList.toggle('pointer-events-none', !on);
-        p.classList.toggle('select-none', !on);
-        p.setAttribute('aria-hidden', String(!on));
+        togglePanel(p, on, false);
       });
 
       solverPanels.forEach((p) => {
         const on = activeMode === 'solver' && p.getAttribute('data-solver-panel') === activeTab;
-        p.classList.toggle('invisible', !on);
-        p.classList.toggle('pointer-events-none', !on);
-        p.classList.toggle('select-none', !on);
-        p.setAttribute('aria-hidden', String(!on));
+        togglePanel(p, on, false);
       });
     }
 
-    tabBtns.forEach((b) => {
+    tabBtns.forEach((b, index) => {
       b.addEventListener('click', () => {
         activeTab = b.getAttribute('data-tab-btn') || 'feature';
-        sync();
+        sync(false);
+      });
+
+      // WAI-ARIA Tabs keyboard pattern: ArrowLeft/ArrowRight/Home/End
+      b.addEventListener('keydown', (e) => {
+        let nextIndex = -1;
+        if (e.key === 'ArrowRight') nextIndex = (index + 1) % tabBtns.length;
+        else if (e.key === 'ArrowLeft') nextIndex = (index - 1 + tabBtns.length) % tabBtns.length;
+        else if (e.key === 'Home') nextIndex = 0;
+        else if (e.key === 'End') nextIndex = tabBtns.length - 1;
+
+        if (nextIndex !== -1) {
+          e.preventDefault();
+          activeTab = tabBtns[nextIndex].getAttribute('data-tab-btn') || 'feature';
+          sync(true);
+        }
       });
     });
 
     modeBtns.forEach((b) => {
       b.addEventListener('click', () => {
         activeMode = b.getAttribute('data-mode-btn') || 'diagram';
-        sync();
+        sync(false);
       });
     });
   })();
