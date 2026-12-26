@@ -25,7 +25,7 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
 
 <BaseLayout
   title="Examples"
-  description="Verified Clafer examples with CVL, UML, state machine, and Z3 optimization diagrams—complete .cfr models downloadable and runnable in Clafer IDE."
+  description="Verified Clafer examples with FODA, UML, state machine, and Z3 optimization diagrams—complete .cfr models downloadable and runnable in Clafer IDE."
   activeNav="learn"
 >
   <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
@@ -53,7 +53,7 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
         </div>
         <p class="text-sm text-slate-600 mt-1 mb-5">
           <a href="https://en.wikipedia.org/wiki/Feature_model" target="_blank" rel="noopener noreferrer" class="text-[#147293] hover:underline">Feature models</a>{' '}
-          express families of products in software product lines, capturing mandatory features (solid edges), optional features (dashed edges), and group multiplicities (<code>xor</code> = <code>1..1</code>).
+          express families of products in software product lines, capturing mandatory features (filled circles), optional features (hollow circles), and alternative groups (unfilled arcs for <code>xor</code>).
           This complete standalone model has <strong>8 valid configurations</strong> (the hosted <code>Telematics_PLA.cfr</code> adds architecture constraints narrowing it to 1).
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
@@ -64,7 +64,7 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
             </div>
           </div>
           <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Visualization (CVL notation)</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Visualization (FODA notation)</div>
             <div class="rounded-lg border border-slate-200 bg-white p-5 flex items-center justify-center">
               <FeatureModelDiagram />
             </div>

@@ -53,7 +53,7 @@ export const EXAMPLES: ClaferExample[] = [
     ideFileName: 'Telematics_PLA.cfr',
     ideHref: `${IDE_EXAMPLES_BASE}Telematics_PLA.cfr`,
     ideLinkLabel: 'Open Telematics_PLA.cfr in Clafer IDE ↗',
-    notation: 'CVL Feature Model',
+    notation: 'FODA Feature Model',
     backend: 'Choco4',
     verifiedCommand: 'clafersg --file telematics-feature.cfr --n 10',
     verifiedOutput: `Solving with Choco (static model)...
