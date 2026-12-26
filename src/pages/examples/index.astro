@@ -14,7 +14,7 @@ import {
 import { url } from '../../utils/url';
 import FeatureModelDiagram from '../../components/diagrams/FeatureModelDiagram.astro';
 import MetaModelDiagram from '../../components/diagrams/MetaModelDiagram.astro';
-import ClassObjectDiagram from '../../components/diagrams/ClassObjectDiagram.astro';
+import ClassDiagram from '../../components/diagrams/ClassDiagram.astro';
 import ObjectModelDiagram from '../../components/diagrams/ObjectModelDiagram.astro';
 import TemporalDiagram from '../../components/diagrams/TemporalDiagram.astro';
 import OptimizationDiagram from '../../components/diagrams/OptimizationDiagram.astro';
@@ -107,7 +107,7 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
         </div>
         <p class="text-base text-slate-600 leading-relaxed mt-2 mb-5">
           <a href="https://en.wikipedia.org/wiki/Metamodeling" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Meta-models</a>{' '}
-          define abstract concepts (italicized class names), typed attributes, inheritance (hollow generalization triangle), navigable references, and invariants.
+          define abstract concepts (italicized class names), typed attributes, inheritance (hollow generalization triangle), reified references (contained association classes with <code>parent</code> and <code>dref</code>), and invariants.
           Because abstract clafers are templates, instantiate them (as in the next section and <code>{archExample.fileName}</code>) to generate concrete objects.
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
@@ -123,15 +123,19 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
             <DiagramPreview label="Meta-model diagram">
               <MetaModelDiagram />
             </DiagramPreview>
+            <p class="text-sm text-slate-600 leading-relaxed mt-3">
+              <code>version</code> appears as an attribute on <code>comp</code>. The reference clafer <code>server</code> is reified as a contained association class (<code>parent</code>, <code>dref</code>, <code>server*</code>); see{' '}
+              <a href="https://gsd.uwaterloo.ca/sites/default/files/2014-Bak-Clafer-Unifying-Class-Feature-Modeling%28SOSYM%29.pdf" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline underline-offset-2">the Clafer paper, §4.1 (Fig. 6b) ↗</a>.
+            </p>
           </div>
         </div>
       </section>
 
-      <!-- 3. Class & Object Diagrams + Constraints -->
+      <!-- 3. Class Diagrams & Constraints -->
       <section id="class-and-object-diagrams" class="pt-10 scroll-mt-24">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
           <h2 class="text-xl font-bold text-slate-950">
-            Class Diagrams, Objects &amp; Constraints
+            Class Diagrams &amp; Constraints
             <a href="#class-and-object-diagrams" class="ml-1.5 text-slate-600 hover:text-[#126B8A] font-normal text-base" aria-label="Link to Class Diagrams section">#</a>
           </h2>
           <div class="flex flex-wrap items-center gap-4 text-xs">
@@ -144,7 +148,7 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
           </div>
         </div>
         <p class="text-base text-slate-600 leading-relaxed mt-2 mb-5">
-          Refine abstract types via composition (filled black diamond for contained <code>`display 1..2</code>), specialize concrete components (<code>ECU1</code>, optional <code>ECU2</code>), and restrict configurations with constraints.
+          Refine abstract types via inheritance and composition (filled black diamond for contained <code>plaDisplay : display 1..2</code> with <code>parent</code> and <code>[ server = parent ]</code>), specialize concrete components (<code>ECU1</code>, optional <code>ECU2</code> with reified reference <code>master -&gt; ECU1</code>), and restrict configurations with constraints.
           Combining the meta-model above with these concrete classes in <code>{archExample.fileName}</code> yields <strong>6 valid instances</strong> (all with <code>version = 3</code>); the full <code>Telematics_PLA.cfr</code> adds product-line constraints and sets <code>comp.version = 1</code> to select a single architecture.
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
@@ -166,9 +170,12 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
           </div>
           <div>
             <div class="min-h-8 flex items-center text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Visualization (UML notation)</div>
-            <DiagramPreview label="Class and object diagram">
-              <ClassObjectDiagram />
+            <DiagramPreview label="Class diagram">
+              <ClassDiagram />
             </DiagramPreview>
+            <p class="text-sm text-slate-600 leading-relaxed mt-3">
+              The synthetic root is omitted; <code>ECU1</code> (<code>1..1</code>) and <code>ECU2</code> (<code>0..1</code>) show top-level multiplicities, and <code>server</code>/<code>master</code> are reified association classes.
+            </p>
           </div>
         </div>
       </section>

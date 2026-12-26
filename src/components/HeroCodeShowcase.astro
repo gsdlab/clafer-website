@@ -5,7 +5,7 @@ import { claferLang } from '../grammars/clafer';
 import { EXAMPLES } from '../data/examples';
 import { url } from '../utils/url';
 import FeatureModelDiagram from './diagrams/FeatureModelDiagram.astro';
-import MetaModelDiagram from './diagrams/MetaModelDiagram.astro';
+import ClassModelDiagram from './diagrams/ClassModelDiagram.astro';
 import ObjectModelDiagram from './diagrams/ObjectModelDiagram.astro';
 import TemporalDiagram from './diagrams/TemporalDiagram.astro';
 import OptimizationDiagram from './diagrams/OptimizationDiagram.astro';
@@ -128,7 +128,7 @@ import OptimizationDiagram from './diagrams/OptimizationDiagram.astro';
       >
         <DiagramPreview label={ex.notation} border={false}>
           {ex.id === 'feature' && <FeatureModelDiagram />}
-          {ex.id === 'structure' && <MetaModelDiagram />}
+          {ex.id === 'structure' && <ClassModelDiagram />}
           {ex.id === 'object' && <ObjectModelDiagram />}
           {ex.id === 'temporal' && <TemporalDiagram />}
           {ex.id === 'z3' && <OptimizationDiagram />}

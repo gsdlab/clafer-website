@@ -81,7 +81,7 @@ abstract display : comp
   server -> ECU
   [ this.version >= server.version ]
 abstract plaECU : ECU
-  \`display 1..2
+  plaDisplay : display 1..2
     [ server = parent ]
 ECU1 : plaECU
 ECU2 : plaECU ?
@@ -95,7 +95,7 @@ ECU2 : plaECU ?
     verifiedOutput: `Solving with Choco (static model)...
 === Instance 1 of 6 ===
 ECU1
-  plaECU__display
+  plaDisplay
     server -> ECU1
     version$2 -> 3
   version -> 3
@@ -196,7 +196,7 @@ abstract display : comp
   [ this.version >= server.version ]`;
 
 export const CLASS_OBJECT_SNIPPET = `abstract plaECU : ECU
-  \`display 1..2
+  plaDisplay : display 1..2
     [ server = parent ]
 
 ECU1 : plaECU

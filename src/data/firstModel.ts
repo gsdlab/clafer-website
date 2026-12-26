@@ -47,7 +47,7 @@ Generated 6 instance(s) within the scope`,
 export const EXAMPLE_ANCHORS = [
   { id: 'feature-model', label: 'Feature Model' },
   { id: 'meta-model', label: 'Meta-Model' },
-  { id: 'class-and-object-diagrams', label: 'Class & Object Diagrams' },
+  { id: 'class-and-object-diagrams', label: 'Class Diagrams & Constraints' },
   { id: 'object-model', label: 'Object Model' },
   { id: 'temporal-modeling', label: 'Temporal Modeling' },
   { id: 'optimization-z3', label: 'Exact Reals & Optimization (Z3)' },

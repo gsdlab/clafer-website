@@ -41,12 +41,41 @@ try {
   rmSync(tempDir, { recursive: true, force: true });
 }
 
-// 2. Standalone Meta + Class Architecture -> 6 instances, version = 3
-const archOut = runSolver(resolve(examplesDir, 'telematics-architecture.cfr'), ['--prettify', '--n', '10']);
+// 2. Standalone Meta + Class Architecture -> 6 instances, version = 3, plaDisplay & master references
+const archPath = resolve(examplesDir, 'telematics-architecture.cfr');
+const archOut = runSolver(archPath, ['--prettify', '--n', '10']);
 assert.match(archOut, /Generated 6 instance\(s\) within the scope/, 'telematics-architecture.cfr should have 6 instances');
+assert.match(archOut, /plaDisplay/, 'telematics-architecture.cfr should use plaDisplay');
 assert.match(archOut, /server -> ECU1/, 'telematics-architecture.cfr should bind server -> ECU1');
 assert.match(archOut, /version -> 3/, 'telematics-architecture.cfr should compute version = 3');
-console.log('  OK telematics-architecture.cfr (6 instances, version = 3)');
+const archJsonOut = runSolver(archPath, ['--json', '--n', '10']);
+const archConfigs = archJsonOut.split('\n').filter((line) => line.startsWith('{')).map((line) => JSON.parse(line));
+assert.equal(archConfigs.length, 6, 'telematics-architecture.cfr JSON should yield 6 configurations');
+let configsWithEcu2 = 0;
+for (const cfg of archConfigs) {
+  const ecu1s = cfg.elements.filter((el) => el.ident === 'ECU1');
+  const ecu2s = cfg.elements.filter((el) => el.ident === 'ECU2');
+  assert.equal(ecu1s.length, 1, 'every configuration has exactly one ECU1');
+  assert(ecu2s.length <= 1, 'ECU2 has cardinality 0..1');
+  const ecu1 = ecu1s[0];
+  for (const ecu of [...ecu1s, ...ecu2s]) {
+    const displays = ecu.elements.filter((el) => el.ident === 'plaDisplay');
+    assert(displays.length >= 1 && displays.length <= 2, `${ecu.ident} must own 1..2 plaDisplay`);
+    for (const d of displays) {
+      const servers = d.elements.filter((el) => el.ident === 'server');
+      assert.equal(servers.length, 1, 'each plaDisplay must own exactly one server reference');
+      assert.equal(servers[0].value, ecu.uid, 'each plaDisplay.server.dref must target its parent ECU');
+    }
+  }
+  if (ecu2s.length === 1) {
+    configsWithEcu2 += 1;
+    const masters = ecu2s[0].elements.filter((el) => el.ident === 'master');
+    assert.equal(masters.length, 1, 'ECU2 must own exactly one master reference');
+    assert.equal(masters[0].value, ecu1.uid, 'ECU2.master.dref must target ECU1');
+  }
+}
+assert.equal(configsWithEcu2, 4, '4 of the 6 configurations include ECU2 (1..2 displays each on ECU1 & ECU2)');
+console.log('  OK telematics-architecture.cfr (6 instances, plaDisplay 1..2, server=parent, ECU2.master->ECU1, version=3)');
 
 // Check the objects and relations actually rendered by ObjectModelDiagram.
 // SoSyM §§4.1, 4.3, 5.3: a reference is a contained instance with a dref target.
