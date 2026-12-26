@@ -1,7 +1,7 @@
 ---
 import { Code } from 'astro:components';
 import claferGrammar from '../grammars/clafer.tmLanguage.json';
-import { EXAMPLES, VERIFIED_CLAFER_VERSION } from '../data/examples';
+import { EXAMPLES } from '../data/examples';
 import { url } from '../utils/url';
 import FeatureModelDiagram from './diagrams/FeatureModelDiagram.astro';
 import MetaModelDiagram from './diagrams/MetaModelDiagram.astro';
@@ -79,7 +79,6 @@ const claferLang = {
         data-download-name={ex.fileName}
         data-notation={ex.notation}
         data-backend={ex.backend}
-        data-excerpt={ex.isExcerpt ? 'true' : 'false'}
         class:list={[
           'col-start-1 row-start-1 hero-code min-w-0',
           i !== 0 && 'invisible pointer-events-none select-none',
@@ -107,12 +106,12 @@ const claferLang = {
         aria-pressed="false"
         class="px-2 py-0.5 rounded text-xs font-medium text-slate-700 hover:text-slate-950 transition cursor-pointer"
       >
-        Solver (v{VERIFIED_CLAFER_VERSION})
+        Solver
       </button>
     </div>
 
     <span class="font-mono text-slate-600" data-preview-caption>
-      {EXAMPLES[0].notation} · Complete model
+      {EXAMPLES[0].notation}
     </span>
   </div>
 
@@ -214,12 +213,10 @@ const claferLang = {
             downloadLink.setAttribute('download', p.getAttribute('data-download-name') || '');
           }
           if (caption) {
-            const isExcerpt = p.getAttribute('data-excerpt') === 'true';
-            const scopeNote = isExcerpt ? 'Excerpt (verified on full .cfr)' : 'Complete model';
             caption.textContent =
               activeMode === 'diagram'
-                ? (p.getAttribute('data-notation') || '') + ' · ' + scopeNote
-                : 'Verified full model · ' + (p.getAttribute('data-backend') || '');
+                ? (p.getAttribute('data-notation') || '')
+                : (p.getAttribute('data-backend') || '');
           }
         }
       });
