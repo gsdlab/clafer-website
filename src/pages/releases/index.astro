@@ -25,7 +25,7 @@ const years = Array.from(byYear.keys()).sort((a, b) => Number(b) - Number(a));
         <div class="text-xs font-semibold uppercase tracking-wider text-[#147293] mb-2">Changelog</div>
         <h1 class="text-3xl font-extrabold tracking-tight text-slate-950">Releases &amp; News</h1>
       </div>
-      <a href={url('/rss.xml')} class="text-xs font-medium text-slate-600 hover:text-[#147293] transition">
+      <a href={url('/rss.xml')} class="text-xs font-medium text-slate-700 underline decoration-slate-400 underline-offset-2 hover:text-[#126B8A] transition">
         RSS Feed ↗
       </a>
     </div>
@@ -34,10 +34,10 @@ const years = Array.from(byYear.keys()).sort((a, b) => Number(b) - Number(a));
     </p>
 
     <!-- Year jump bar -->
-    <nav class="flex flex-wrap gap-x-4 gap-y-2 text-xs font-mono text-slate-600 pb-6 border-b border-slate-200 mb-10" aria-label="Jump to year">
+    <nav class="flex flex-wrap gap-x-4 gap-y-2 text-xs font-mono text-slate-700 pb-6 border-b border-slate-200 mb-10" aria-label="Jump to year">
       {years.map((y) => (
-        <a href={`#year-${y}`} class="hover:text-[#147293] transition">
-          {y} <span class="text-slate-400">({byYear.get(y)!.length})</span>
+        <a href={`#year-${y}`} class="underline decoration-slate-300 underline-offset-2 hover:text-[#126B8A] transition">
+          {y} <span class="text-slate-600">({byYear.get(y)!.length})</span>
         </a>
       ))}
     </nav>
