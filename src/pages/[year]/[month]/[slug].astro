@@ -50,7 +50,7 @@ const jsonLd = {
 };
 ---
 
-<BaseLayout title={post.data.title} description={post.data.summary} activeNav="releases" jsonLd={jsonLd}>
+<BaseLayout title={post.data.title} description={post.data.summary} activeNav="releases" jsonLd={jsonLd} canonicalPath={post.data.legacyPath}>
   <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
     <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-4">
       <a href={url('/releases/')} class="hover:text-[#147293] font-medium">← Releases</a>

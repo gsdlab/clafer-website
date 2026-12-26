@@ -7,7 +7,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: 'Clafer: Lightweight Modeling Language',
     description: 'Releases and news for the Clafer lightweight modeling language and toolchain.',
-    site: context.site ?? 'https://clafer.org',
+    site: new URL(url('/'), context.site ?? 'https://clafer.org').toString(),
     items: posts.slice(0, 25).map((post) => ({
       title: post.data.title,
       pubDate: post.data.date,
