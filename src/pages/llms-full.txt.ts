@@ -1,6 +1,7 @@
 import type { APIContext } from 'astro';
 import { BINARY_DISTRIBUTIONS_URL, ONLINE_APPS, ONLINE_WIKIS_AND_CASES } from '../data/site';
 import { DOC_ANCHORS, EXAMPLE_ANCHORS, FIRST_MODEL_GUIDE } from '../data/firstModel';
+import { EXAMPLES, VERIFIED_CLAFER_BUILD, VERIFIED_CLAFER_VERSION } from '../data/examples';
 import { getLatestRelease, getSortedPosts, url } from '../utils/url';
 
 export async function GET(context: APIContext) {
@@ -8,16 +9,36 @@ export async function GET(context: APIContext) {
   const abs = (p: string) => new URL(url(p), origin).toString();
   const posts = await getSortedPosts();
   const latest = await getLatestRelease();
-  const ver = latest?.data.version ?? '0.6.1';
+  const ver = latest?.data.version ?? VERIFIED_CLAFER_VERSION;
 
-  const body = `# Clafer — Complete Reference Digest for AI Agents
+  const exampleSections = EXAMPLES.map(
+    (ex, idx) => `### ${idx + 1}. ${ex.label} (${ex.fileName})
+
+- Download standalone model: ${abs(ex.downloadPath)}
+- Open hosted companion in Clafer IDE: ${ex.ideHref}
+- Verified command (${VERIFIED_CLAFER_BUILD}): \`${ex.verifiedCommand}\`
+
+\`\`\`clafer
+${ex.fullCode}
+\`\`\`
+
+Verified solver summary:
+\`\`\`text
+${ex.verifiedOutput}
+\`\`\``
+  ).join('\n\n');
+
+  const body = `# Clafer — Overview Digest for AI Agents
 
 > Clafer (class, feature, reference) is an open-source lightweight modeling language developed at WISE Lab (University of Waterloo) and the MODELS Group (IT University of Copenhagen). It unifies feature modeling, class/meta-modeling, temporal/behavioral modeling, and multi-objective optimization in a single concise textual notation.
 
+Scope: This digest is an overview synchronized with the website's verified example files (verified with \`${VERIFIED_CLAFER_BUILD}\`; latest site release v${ver}). For full authoritative language syntax and backend compatibility rules, always consult the Cheat Sheet and Z3 Guide linked below.
+
 - Website: ${abs('/')}
-- Current Version: v${ver}
+- Latest Release: v${ver}
 - Agent Skills Repository: https://github.com/gsdlab/clafer-skills
-- Language Cheat Sheet: https://github.com/gsdlab/clafer/blob/master/doc/CheatSheet.md
+- Authoritative Language Cheat Sheet: https://github.com/gsdlab/clafer/blob/master/doc/CheatSheet.md
+- Authoritative Z3 Backend Guide: https://github.com/gsdlab/chocosolver/blob/master/z3/README.md
 - Binary Distributions (Java 21+ bundle with Choco4, Alloy, Z3): ${BINARY_DISTRIBUTIONS_URL}
 - GitHub Organization: https://github.com/gsdlab
 
@@ -50,98 +71,25 @@ ${DOC_ANCHORS.map((a) => `- ${a.label}: ${abs(`/documentation/#${a.id}`)}`).join
 
 ## Toolchain & Solver Selection (v${ver})
 
-The unified Java bundle provides \`claferc\` (compiler), \`clafersg\` (solution generator), and \`clafer-ls\` (language server) with three built-in solver backends:
+The unified Java bundle (requires Java 21+) provides \`claferc\` (compiler), \`clafersg\` (solution generator), and \`clafer-ls\` (language server) with three built-in solver backends:
 
 - **Choco4** (default for static models): Fast on integer arithmetic, feature configurations, and enumerating all Pareto-optimal integer/decimal instances.
 - **Alloy** (default for temporal models): Strong on relational structure, static/temporal assertions, counterexamples, and unsat cores (\`--backend alloy\`).
-- **Z3** (\`--backend z3\`, automatic for reals/doubles/large integer ranges): Unbounded integers, exact rationals/reals, IEEE 754 doubles, native strings, static and temporal Pareto optimization (\`--z3-temporal-objectives initial|worst\`).
+- **Z3** (\`--backend z3\`, automatic for static reals/doubles/large integer ranges): Unbounded integers, exact rationals/reals, IEEE 754 doubles, native strings, static and temporal Pareto optimization (\`--z3-temporal-objectives initial|worst\`).
 
 Common CLI commands:
 \`\`\`bash
 claferc model.cfr                     # compile & validate syntax/types
-clafersg --file model.cfr             # interactive instance/trace generator (auto backend)
-clafersg --backend z3 --file model.cfr
-clafersg --backend alloy --file model.cfr
+clafersg --file model.cfr --n 1       # find 1 instance or trace (auto backend)
+clafersg --backend z3 --file model.cfr --n 1
+clafersg --backend alloy --file model.cfr --n 1
 \`\`\`
 
-## Concise Clafer Language Examples
+## Complete, Verified Clafer Models
 
-### 1. Feature Model (Product-Line Variability)
-\`\`\`clafer
-telematicsSystem
-  xor channel
-    single
-    dual
-  extraDisplay ?
-  xor size
-    small
-    large
-\`\`\`
-Try in Clafer IDE: https://wiselab.uwaterloo.ca/claferide/?claferFileURL=https://wiselab.uwaterloo.ca/claferide/Examples/Telematics_PLA.cfr
+Every model below is the exact, complete standalone file from \`src/examples/\`, verified with \`${VERIFIED_CLAFER_BUILD}\`.
 
-### 2. Meta-Model, Inheritance, Composition & References
-\`\`\`clafer
-abstract comp
-  version -> integer = 1 + 2
-
-abstract ECU : comp
-abstract display : comp
-  server -> ECU
-  [ this.version >= server.version ]
-
-abstract plaECU : ECU
-  \`display 1..2
-    [ server = parent ]
-
-ECU1 : plaECU
-ECU2 : plaECU ?
-  master -> ECU1
-\`\`\`
-
-### 3. Temporal / Behavioral Modeling (LTL, Transitions, Dwyer Patterns)
-\`\`\`clafer
-final milk ?
-coin ?
-xor machine
-  initial idle -[ coin ]-> heating
-  heating -[ temperature = 10 ]-> brewing
-  brewing -[ milk ]->> frothing
-    [ this -[ no milk ]->> ready ]
-  frothing -->> ready
-  ready --> idle
-assert [ brewing => (!idle since coin) ]
-\`\`\`
-Try in Clafer IDE: https://wiselab.uwaterloo.ca/claferide/?claferFileURL=https://wiselab.uwaterloo.ca/claferide/Examples/CoffeeMachine.cfr
-
-### 4. Exact Reals & Optimization (Z3)
-\`\`\`clafer
-abstract Feature
-  cost -> real
-  weight -> real
-
-abstract Bike
-  Light : Feature ?
-    [ cost = 19.99 ]
-    [ weight = 0.25 ]
-  Rack : Feature ?
-    [ cost = 34.5 ]
-    [ weight = 1.2 ]
-  Bell : Feature ?
-    [ cost = 4.75 ]
-    [ weight = 0.05 ]
-  Frame : Feature
-    [ cost = 250 ]
-    [ weight = 9.8 ]
-  subtotal -> real = sum Feature.cost
-  total -> real = subtotal * 1.13
-  weightPerFeature -> real = (sum Feature.weight) / #Feature
-  [ total <= 340 ]
-  [ weightPerFeature < 5 ]
-
-aBike : Bike
-<< max aBike.total >>
-\`\`\`
-Try in Clafer IDE: https://wiselab.uwaterloo.ca/claferide/?claferFileURL=https://wiselab.uwaterloo.ca/claferide/Examples/BikeReal.cfr
+${exampleSections}
 
 ## Online Tools & Executable Wikis
 

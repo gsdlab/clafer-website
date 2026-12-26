@@ -1,0 +1,17 @@
+abstract comp
+  version -> integer = 1 + 2
+
+abstract ECU : comp
+
+abstract display : comp
+  server -> ECU
+  [ this.version >= server.version ]
+
+abstract plaECU : ECU
+  `display 1..2
+    [ server = parent ]
+
+ECU1 : plaECU
+
+ECU2 : plaECU ?
+  master -> ECU1
