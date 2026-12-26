@@ -13,3 +13,10 @@ updates:
     versioning-strategy: increase
     cooldown:
       default-days: 7
+    ignore:
+      # @astrojs/check only supports TypeScript 5/6 and astro check rejects TS 7+.
+      # Remove once Astro ships stable TypeScript 7 checking (tracked in #29,
+      # withastro/roadmap#1321, withastro/astro#17852).
+      - dependency-name: typescript
+        update-types:
+          - version-update:semver-major

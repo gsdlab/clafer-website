@@ -21,7 +21,7 @@ CI workflows (`.github/workflows/check.yml`, `.github/workflows/deploy.yml`, and
 - **Complete SHA-512 lockfile integrity:** Every non-bundled entry in `package-lock.json` is pinned to `https://registry.npmjs.org/` with a `sha512-` integrity digest, verified on every CI run via `node scripts/check-dependencies.mjs` and `npm audit signatures`.
 - **Install scripts disabled:** `.npmrc` sets `ignore-scripts=true`, `save-exact=true`, `package-lock=true`, and `registry=https://registry.npmjs.org/`. CI workflows additionally invoke `npm ci --ignore-scripts`.
 - **Pinned GitHub Actions:** All workflow actions are pinned to immutable 40-character commit SHAs with least-privilege `contents: read` workflow permissions and `persist-credentials: false` on checkout.
-- **Dependabot cooldown:** `.github/dependabot.yml` enforces a 7-day `cooldown` on routine `npm` and `github-actions` version updates (while allowing security updates immediately) and uses `versioning-strategy: increase` to preserve exact pins.
+- **Dependabot cooldown:** `.github/dependabot.yml` enforces a 7-day `cooldown` on routine `npm` and `github-actions` version updates (while allowing security updates immediately) and uses `versioning-strategy: increase` to preserve exact pins. Routine major updates to `typescript` (7.x) are temporarily ignored because `@astrojs/check@0.9.12` requires TypeScript 5/6 and `astro check` rejects TypeScript 7+; revisit once Astro ships stable TypeScript 7 checking (tracked in issue #29).
 
 ## Remaining Accepted Build-Time Exceptions
 
