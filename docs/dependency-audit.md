@@ -6,13 +6,13 @@ This repository builds a **purely static site** (`output: 'static'`) hosted on G
 
 | Package | Previous | Updated | Notes |
 | :--- | :--- | :--- | :--- |
-| `astro` | `5.18.2` | `7.5.3` | Resolves upstream Astro 5.x advisories, upgrades bundled `sharp` to `0.35.6`, `zod` to `4.6.7`, and `esbuild`. |
+| `astro` | `5.18.2` | `7.5.3` | Resolves upstream Astro 5.x advisories, upgrades bundled `sharp` to `0.35.6` and `zod` to `4.6.7`, and removes `esbuild` (Vite 8). |
 | `@astrojs/rss` | `4.0.17` | `4.0.20` | Current release compatible with Astro 7. |
 | `tailwindcss` / `@tailwindcss/vite` | `4.1.18` | `4.3.5` | Latest Tailwind CSS v4. |
 | `@tailwindcss/typography` | `0.5.19` | `0.5.20` | Kept at latest release (not downgraded). |
 | `postcss-selector-parser` | `6.0.10` | `^6.1.6` (override) | Same-major 6.x fix for `GHSA-rj75-hqrm-r3gf` / `GHSA-67xj-gfww-g738` pinned by `@tailwindcss/typography`. |
 
-CI workflows (`.github/workflows/check.yml` and `.github/workflows/deploy.yml`) were updated to Node 24 LTS to satisfy Astro 7's `node >= 22.23.4` engine requirement.
+CI workflows (`.github/workflows/check.yml`, `.github/workflows/deploy.yml`, and `.github/workflows/link-check.yml`) were updated to Node 24 LTS to satisfy Astro 7's `node >= 22.23.4` engine requirement.
 
 ## Remaining Accepted Build-Time Exceptions
 

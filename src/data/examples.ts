@@ -59,8 +59,10 @@ export const EXAMPLES: ClaferExample[] = [
     verifiedOutput: `Solving with Choco (static model)...
 === Instance 1 of 8 ===
 telematicsSystem
-  channel -> dual
-  size    -> large
+  channel
+    dual
+  size
+    large
 Generated 8 instance(s) within the scope`,
   },
   {
@@ -68,7 +70,7 @@ Generated 8 instance(s) within the scope`,
     label: 'Class & Meta',
     fileName: 'telematics-architecture.cfr',
     downloadPath: '/examples/telematics-architecture.cfr',
-    isExcerpt: true,
+    isExcerpt: false,
     fullCode: telematicsArchitectureRaw.trim(),
     heroCode: `abstract comp
   version -> integer = 1 + 2
@@ -87,11 +89,14 @@ ECU2 : plaECU ?
     ideLinkLabel: 'Open Telematics_PLA.cfr in Clafer IDE ↗',
     notation: 'UML Class Diagram',
     backend: 'Choco4',
-    verifiedCommand: 'clafersg --file telematics-architecture.cfr --n 10',
+    verifiedCommand: 'clafersg --file telematics-architecture.cfr --prettify --n 10',
     verifiedOutput: `Solving with Choco (static model)...
 === Instance 1 of 6 ===
-ECU1 : plaECU (version = 3)
-  display (server -> ECU1, version = 3)
+ECU1
+  plaECU__display
+    server -> ECU1
+    version$2 -> 3
+  version -> 3
 Generated 6 instance(s) within the scope`,
   },
   {
@@ -131,15 +136,17 @@ S6: ready (temp=10)     S7: idle, coin (temp=10) -> S3`,
     downloadPath: '/examples/BikeReal.cfr',
     isExcerpt: true,
     fullCode: bikeRealRaw.trim(),
-    heroCode: `// Excerpt from BikeReal.cfr
+    heroCode: `// Excerpt from BikeReal.cfr (see full .cfr for Feature, weightPerFeature, aBike)
 abstract Bike
   Light : Feature ?   // cost 19.99, weight 0.25
   Rack  : Feature ?   // cost 34.50, weight 1.20
   Bell  : Feature ?   // cost 4.75,  weight 0.05
   Frame : Feature     // cost 250,   weight 9.80
   subtotal -> real = sum Feature.cost
-  total    -> real = subtotal + subtotal * 0.13
-  [ total <= 340 && weightPerFeature < 5 ]
+  tax      -> real = subtotal * 0.13
+  total    -> real = subtotal + tax
+  [ total <= 340 ]
+  [ weightPerFeature < 5 ]
 << max aBike.total >>`,
     ideFileName: 'BikeReal.cfr',
     ideHref: `${IDE_EXAMPLES_BASE}BikeReal.cfr`,

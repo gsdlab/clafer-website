@@ -25,7 +25,7 @@ const ver = latestRelease?.data.version ?? FIRST_MODEL_GUIDE.version;
     </p>
 
     <!-- Intended question -->
-    <div class="border-l-2 border-[#1D90B8] pl-4 py-1 mb-10 text-sm text-slate-700">
+    <div class="border-l-2 border-[#126B8A] pl-4 py-1 mb-10 text-sm text-slate-700">
       <strong class="text-slate-950">Question we're answering:</strong> {FIRST_MODEL_GUIDE.question}
     </div>
 
@@ -34,7 +34,9 @@ const ver = latestRelease?.data.version ?? FIRST_MODEL_GUIDE.version;
       <section id="model" class="scroll-mt-24">
         <h2 class="text-xl font-bold text-slate-950 mb-2">1. Write a small feature model</h2>
         <p class="text-sm text-slate-600 mb-5 leading-relaxed">
-          Save the following 9-line model as <code>{FIRST_MODEL_GUIDE.fileName}</code> (or paste it into{' '}
+          Save or{' '}
+          <a href={url(FIRST_MODEL_GUIDE.downloadPath)} download={FIRST_MODEL_GUIDE.fileName} class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">download</a>{' '}
+          the following 8-line model as <code>{FIRST_MODEL_GUIDE.fileName}</code> (or paste it into{' '}
           <a href="https://wiselab.uwaterloo.ca/claferide/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer IDE ↗</a>).
           Indented children belong to their parent; <code>xor</code> selects exactly one child, and <code>?</code> marks an optional feature.
         </p>

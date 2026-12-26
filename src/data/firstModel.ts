@@ -1,20 +1,18 @@
+import telematicsFeatureRaw from '../examples/telematics-feature.cfr?raw';
+
+const initialModel = telematicsFeatureRaw.trim();
+
 export const FIRST_MODEL_GUIDE = {
   version: '0.6.1',
   verifiedBuild: 'clafersg v0.6.1.2026-12-22',
   prerequisites: 'Java 21 or newer (included solvers: Choco4, Alloy, and Z3; Linux Z3 requires glibc 2.38+)',
-  fileName: 'telematics.cfr',
+  fileName: 'telematics-feature.cfr',
+  downloadPath: '/examples/telematics-feature.cfr',
   question:
     'How many valid product configurations does this telematics feature model allow, and how does adding a cross-tree requirement narrow the design space?',
-  initialCode: `telematicsSystem
-  xor channel
-    single
-    dual
-  extraDisplay ?
-  xor size
-    small
-    large`,
-  localCommands: `claferc telematics.cfr
-clafersg --file telematics.cfr --n 10`,
+  initialCode: initialModel,
+  localCommands: `claferc telematics-feature.cfr
+clafersg --file telematics-feature.cfr --n 10`,
   initialOutput: `Solving with Choco (the static model has no real or double values)...
 Compiling the Clafer model...
 Instantiating...
@@ -31,15 +29,7 @@ telematicsSystem
 Generated 8 instance(s) within the scope`,
   editDescription:
     'Require an extra display whenever a dual channel is chosen by adding one constraint inside telematicsSystem:',
-  editedCode: `telematicsSystem
-  xor channel
-    single
-    dual
-  extraDisplay ?
-  xor size
-    small
-    large
-  [ dual => extraDisplay ]`,
+  editedCode: `${initialModel}\n  [ dual => extraDisplay ]`,
   editedOutput: `=== Instance 1 Begin ===
 
 telematicsSystem
