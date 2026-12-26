@@ -107,8 +107,8 @@ ${ONLINE_WIKIS_AND_CASES.map((t) => `- **${t.name}** (${t.href}): ${t.descriptio
 - Sublime Text Integration: https://github.com/gsdlab/ClaferToolsST
 - AI Agent Skills: https://github.com/gsdlab/clafer-skills
 - Case Studies (Automotive & SAT/SMT by Example): https://github.com/gsdlab/ClaferCaseStudies
-- Lean 4 / Bend 2 Mechanized Semantics: https://github.com/kbak/clafer-semantics
-- Verified Clafer-to-Alloy Compiler (Lean 4): https://github.com/kbak/clafer-compiler-lean
+- Lean 4 / Bend 2 Mechanized Semantics: https://github.com/gsdlab/clafer-semantics
+- Verified Clafer-to-Alloy Compiler (Lean 4): https://github.com/gsdlab/clafer-compiler-lean
 
 ## Recent Releases
 
