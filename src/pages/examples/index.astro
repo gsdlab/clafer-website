@@ -72,7 +72,7 @@ const optCode = `abstract Bike
 
 <BaseLayout
   title="Examples"
-  description="Clafer examples with CVL, UML, state machine, and Z3 optimization diagrams—all runnable in Clafer IDE."
+  description="Clafer examples with FODA, UML, state machine, and Z3 optimization diagrams—all runnable in Clafer IDE."
   activeNav="learn"
 >
   <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
@@ -81,9 +81,9 @@ const optCode = `abstract Bike
     <p class="text-base text-slate-600 leading-relaxed max-w-2xl mb-10">
       Clafer expresses feature models, meta-models, class and object diagrams, temporal state machines, and optimization problems in one notation.
       Each example below opens directly in{' '}
-      <a href="https://wiselab.uwaterloo.ca/claferide/" target="_blank" rel="noopener noreferrer" class="text-[#147293] font-medium hover:underline">Clafer IDE ↗</a>,
+      <a href="https://wiselab.uwaterloo.ca/claferide/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer IDE ↗</a>,
       and larger models live on the{' '}
-      <a href="https://wiselab.uwaterloo.ca/modelwiki/" target="_blank" rel="noopener noreferrer" class="text-[#147293] font-medium hover:underline">Clafer Model Wiki ↗</a>.
+      <a href="https://wiselab.uwaterloo.ca/modelwiki/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer Model Wiki ↗</a>.
     </p>
 
     <div class="space-y-12 divide-y divide-slate-200">
@@ -95,14 +95,14 @@ const optCode = `abstract Bike
             href={`${IDE_BASE}Telematics_PLA.cfr`}
             target="_blank"
             rel="noopener noreferrer"
-            class="text-xs font-medium text-[#147293] hover:underline"
+            class="text-xs font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]"
           >
             Open Telematics_PLA.cfr in Clafer IDE ↗
           </a>
         </div>
         <p class="text-sm text-slate-600 mt-1 mb-5">
-          <a href="https://en.wikipedia.org/wiki/Feature_model" target="_blank" rel="noopener noreferrer" class="text-[#147293] hover:underline">Feature models</a>{' '}
-          express families of products in software product lines, capturing mandatory features (solid edges), optional features (dashed edges), and group multiplicities (<code>xor</code> = <code>1..1</code>).
+          <a href="https://en.wikipedia.org/wiki/Feature_model" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Feature models</a>{' '}
+          express families of products in software product lines, capturing mandatory features (filled circles), optional features (hollow circles), and alternative groups (unfilled arcs for <code>xor</code>).
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
           <div>
@@ -112,7 +112,7 @@ const optCode = `abstract Bike
             </div>
           </div>
           <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Visualization (CVL notation)</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Visualization (FODA notation)</div>
             <div class="rounded-lg border border-slate-200 bg-white p-5 flex items-center justify-center">
               <FeatureModelDiagram />
             </div>
@@ -128,13 +128,13 @@ const optCode = `abstract Bike
             href={`${IDE_BASE}Telematics_PLA.cfr`}
             target="_blank"
             rel="noopener noreferrer"
-            class="text-xs font-medium text-[#147293] hover:underline"
+            class="text-xs font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]"
           >
             Open Telematics_PLA.cfr in Clafer IDE ↗
           </a>
         </div>
         <p class="text-sm text-slate-600 mt-1 mb-5">
-          <a href="https://en.wikipedia.org/wiki/Metamodeling" target="_blank" rel="noopener noreferrer" class="text-[#147293] hover:underline">Meta-models</a>{' '}
+          <a href="https://en.wikipedia.org/wiki/Metamodeling" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Meta-models</a>{' '}
           define abstract concepts (italicized class names), typed attributes, inheritance (hollow generalization triangle), navigable references, and invariants.
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
@@ -161,7 +161,7 @@ const optCode = `abstract Bike
             href={`${IDE_BASE}Telematics_PLA.cfr`}
             target="_blank"
             rel="noopener noreferrer"
-            class="text-xs font-medium text-[#147293] hover:underline"
+            class="text-xs font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]"
           >
             Open Telematics_PLA.cfr in Clafer IDE ↗
           </a>
@@ -201,7 +201,7 @@ const optCode = `abstract Bike
             href={`${IDE_BASE}CoffeeMachine.cfr`}
             target="_blank"
             rel="noopener noreferrer"
-            class="text-xs font-medium text-[#147293] hover:underline"
+            class="text-xs font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]"
           >
             Open CoffeeMachine.cfr in Clafer IDE ↗
           </a>
@@ -233,7 +233,7 @@ const optCode = `abstract Bike
             href={`${IDE_BASE}BikeReal.cfr`}
             target="_blank"
             rel="noopener noreferrer"
-            class="text-xs font-medium text-[#147293] hover:underline"
+            class="text-xs font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]"
           >
             Open BikeReal.cfr in Clafer IDE ↗
           </a>
