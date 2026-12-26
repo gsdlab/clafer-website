@@ -31,7 +31,7 @@ date: 2027-01-15
 author: "Michał Antkiewicz"
 authorUrl: "https://uwaterloo.ca/waterloo-intelligent-systems-engineering-lab/profiles/michal-antkiewicz"
 version: "0.6.2"
-shortTitle: "Short summary shown in the homepage hero link"
+shortTitle: "Short summary shown in the homepage Latest News list"
 summary: "One or two sentence summary shown on the homepage and Releases archive."
 year: "2027"
 month: "01"
@@ -43,7 +43,6 @@ Release announcement content in standard Markdown. Fenced `clafer` code blocks a
 ```
 
 Adding a release post automatically updates:
-- The latest-release link at the top of the homepage hero
 - The **Latest News** list on the homepage
 - The current version badge on `/install/`
 - The `/releases/` archive and `/rss.xml` feed

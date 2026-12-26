@@ -41,23 +41,6 @@ const jsonLd = {
   <section class="border-b border-slate-200 px-4 sm:px-6 py-12 sm:py-16">
     <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       <div class="lg:col-span-6 space-y-5 lg:pt-4">
-        {latestRelease && (
-          <a
-            href={url(latestRelease.data.legacyPath)}
-            class="inline-flex items-center gap-2 text-xs sm:text-sm text-slate-600 hover:text-slate-950 transition group max-w-full"
-          >
-            {latestRelease.data.version && (
-              <span class="px-2 py-0.5 rounded font-mono text-xs font-semibold bg-[#eef7fb] text-[#126B8A] shrink-0">
-                v{latestRelease.data.version}
-              </span>
-            )}
-            <span class="truncate underline decoration-slate-400/70 underline-offset-2 group-hover:decoration-slate-900">
-              {latestRelease.data.shortTitle ?? latestRelease.data.title}
-            </span>
-            <span class="text-[#126B8A] group-hover:translate-x-0.5 transition-transform shrink-0" aria-hidden="true">→</span>
-          </a>
-        )}
-
         <h1 class="text-3xl sm:text-4xl lg:text-[2.5rem] font-extrabold tracking-tight text-slate-950 leading-[1.15]">
           Lightweight modeling for <span class="text-[#126B8A]">structure, variability, and behavior</span>.
         </h1>
