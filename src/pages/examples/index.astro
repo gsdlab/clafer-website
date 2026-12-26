@@ -8,7 +8,6 @@ import {
   METAMODEL_SNIPPET,
   CLASS_OBJECT_SNIPPET,
   CONSTRAINTS_SNIPPET,
-  VERIFIED_CLAFER_BUILD,
 } from '../../data/examples';
 import { url } from '../../utils/url';
 import FeatureModelDiagram from '../../components/diagrams/FeatureModelDiagram.astro';
@@ -27,7 +26,7 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
 
 <BaseLayout
   title="Examples"
-  description="Verified Clafer examples with FODA, UML, state machine, and Z3 optimization diagrams—complete .cfr models downloadable and runnable in Clafer IDE."
+  description="Explore Clafer through feature models, class and object diagrams, state machines, and optimization. Download models and try them yourself."
   activeNav="learn"
 >
   <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
@@ -37,7 +36,7 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
       Clafer expresses feature models, meta-models, class and object diagrams, temporal state machines, and optimization problems in one notation.
       Looking for a step-by-step walkthrough? Start with{' '}
       <a href={url('/first-model/')} class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Your First Model</a>.
-      All complete <code>.cfr</code> models below are verified with <code>{VERIFIED_CLAFER_BUILD}</code> and available for direct download or opening in{' '}
+      Download the models below to try them yourself, or explore examples in{' '}
       <a href="https://wiselab.uwaterloo.ca/claferide/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer IDE ↗</a>,
       and larger models live on the{' '}
       <a href="https://wiselab.uwaterloo.ca/modelwiki/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer Model Wiki ↗</a>.
@@ -180,10 +179,11 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
           </a>
         </div>
         <p class="text-sm text-slate-600 mt-1 mb-5">
-          A class model defines types and possible relationships; an object model shows concrete instances.
-          Reusing the types above, this configuration fixes one <code>ECU1</code> with exactly one display.
-          Both have <code>version = 3</code>, and the display's <code>server</code> points back to its containing ECU.
-          The underlined boxes show the resulting objects.
+          This model selects one ECU with one display. The diagram names their instances <code>e1</code> and <code>d1</code>;
+          <code>s1</code> is an instance of the display's <code>server</code> reference.
+          Each label reads <code>instance name : clafer</code>.
+          Follow <code>parent</code> from <code>d1</code> to its ECU, or follow <code>server</code> to <code>s1</code>
+          and then <code>dref</code> to the same ECU: that is what <code>[ server = parent ]</code> requires.
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
           <div>
@@ -193,10 +193,15 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
             </div>
           </div>
           <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">One solved instance (UML notation)</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Object diagram</div>
             <div class="rounded-lg border border-slate-200 bg-white p-5 flex items-center justify-center">
               <ObjectModelDiagram />
             </div>
+            <p class="text-xs text-slate-600 mt-3">
+              Versions appear as attributes. The synthetic root is omitted.
+              See <a href="https://gsd.uwaterloo.ca/sites/default/files/2014-Bak-Clafer-Unifying-Class-Feature-Modeling%28SOSYM%29.pdf" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline underline-offset-2">the Clafer paper, §§4.1 and 4.3 ↗</a>
+              for references and named instances.
+            </p>
           </div>
         </div>
       </section>

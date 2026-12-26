@@ -48,14 +48,70 @@ assert.match(archOut, /server -> ECU1/, 'telematics-architecture.cfr should bind
 assert.match(archOut, /version -> 3/, 'telematics-architecture.cfr should compute version = 3');
 console.log('  OK telematics-architecture.cfr (6 instances, version = 3)');
 
-// Concrete object configuration -> exactly one ECU with one display pointing to it.
-const objectOut = runSolver(resolve(examplesDir, 'telematics-object.cfr'), ['--prettify', '--n', '5']);
+// Check the objects and relations actually rendered by ObjectModelDiagram.
+// SoSyM §§4.1, 4.3, 5.3: a reference is a contained instance with a dref target.
+// The Lean counterpart separates contains/Parents from deref/References in
+// Clafer/Semantics/Structural.lean. Diagram names are aliases for solver identities.
+const objectPath = resolve(examplesDir, 'telematics-object.cfr');
+const objectOut = runSolver(objectPath, ['--json', '--n', '5']);
 assert.match(objectOut, /Generated 1 instance\(s\) within the scope/, 'the object model should fix one configuration');
-assert.equal((objectOut.match(/\n  plaECU__display\n/g) ?? []).length, 1, 'the object diagram should have exactly one display');
-assert.match(objectOut, /server -> ECU1/, 'the display should reference its containing ECU');
-assert.match(objectOut, /version\$1 -> 3/, 'the display should have version = 3');
-assert.match(objectOut, /\n  version -> 3/, 'the ECU should have version = 3');
-console.log('  OK telematics-object.cfr (one ECU and one display, version = 3)');
+const configurations = objectOut.split('\n').filter((line) => line.startsWith('{')).map((line) => JSON.parse(line));
+assert.equal(configurations.length, 1);
+const { objects } = JSON.parse(readFileSync(resolve('src/data/objectDiagram.json'), 'utf8'));
+const instances = [];
+function collectInstances(elements, parent = null) {
+  for (const element of elements) {
+    instances.push({ ...element, parent });
+    collectInstances(element.elements, element.uid);
+  }
+}
+collectInstances(configurations[0].elements);
+const aliases = new Map();
+const represented = new Set();
+for (const object of objects) {
+  assert(!aliases.has(object.name), 'diagram instance names must be distinct');
+  if (object.parent) assert(aliases.has(object.parent), 'parent must identify an existing diagram object');
+  const parent = object.parent ? aliases.get(object.parent).uid : null;
+  const matches = instances.filter((instance) => instance.ident === object.clafer && instance.parent === parent);
+  assert.equal(matches.length, 1, `${object.name} must identify exactly one ${object.clafer} under its parent`);
+  aliases.set(object.name, matches[0]);
+  represented.add(matches[0].uid);
+  for (const [name, value] of Object.entries(object.attributes)) {
+    const slots = matches[0].elements.filter((child) => child.ident === name);
+    assert.equal(slots.length, 1, `${object.name}.${name} must be a singleton attribute`);
+    assert.equal(slots[0].value, value, `${object.name}.${name} must match the solved value`);
+    represented.add(slots[0].uid);
+  }
+}
+for (const object of objects) {
+  const instance = aliases.get(object.name);
+  if (object.dref) {
+    assert(aliases.has(object.dref), 'dref must target an existing diagram object');
+    assert.equal(instance.value, aliases.get(object.dref).uid, `${object.name}.dref must reach the actual solver target`);
+  } else {
+    assert.equal(instance.value, undefined, 'a reference object must show its dref');
+  }
+}
+assert.equal(represented.size, instances.length, 'every instance must appear as an object or attribute slot');
+
+const objectChecksDir = mkdtempSync(join(tmpdir(), 'clafer-object-'));
+try {
+  const source = readFileSync(objectPath, 'utf8');
+  const secondEcu = '\nECU2 : plaECU\n  [ #plaDisplay = 1 ]\n';
+  const probes = [
+    ['two-ecus', source + secondEcu, 1],
+    ['extra-display', source + '\n[ #ECU1.plaDisplay = 2 ]\n', 0],
+    ['wrong-server', source + secondEcu + '\n[ ECU1.plaDisplay.server = ECU2 ]\n', 0],
+  ];
+  for (const [name, model, expected] of probes) {
+    const path = join(objectChecksDir, `${name}.cfr`);
+    writeFileSync(path, model);
+    assert.match(runSolver(path, ['--n', '5']), new RegExp(`Generated ${expected} instance\\(s\\) within the scope`), name);
+  }
+} finally {
+  rmSync(objectChecksDir, { recursive: true, force: true });
+}
+console.log('  OK object diagram identities, containment, references, and attributes match the solved model');
 
 // 3. Full Telematics_PLA.cfr -> 1 constrained instance, version = 1
 const plaOut = runSolver(resolve(examplesDir, 'Telematics_PLA.cfr'), ['--n', '5']);
