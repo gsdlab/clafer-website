@@ -39,9 +39,9 @@ const learnItems = [
 
 <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
-    <!-- Left: Logo + Nav -->
+    <!-- Left: Logo + Desktop Nav -->
     <div class="flex items-center gap-7 min-w-0">
-      <a href={url('/')} class="flex items-center shrink-0 focus:outline-none" aria-label="Clafer home">
+      <a href={url('/')} class="flex items-center shrink-0 rounded" aria-label="Clafer home">
         <img
           src={url('/images/clafer-logo.png')}
           alt="Clafer"
@@ -52,27 +52,25 @@ const learnItems = [
       </a>
 
       <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-700" aria-label="Primary">
-        <!-- Online Tools Dropdown -->
-        <div class="relative" data-dropdown="tools">
-          <button
-            type="button"
-            data-dropdown-trigger="tools"
-            aria-expanded="false"
-            class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-950 transition inline-flex items-center gap-1 cursor-pointer"
+        <!-- Online Tools Disclosure (works natively without JS via <details>) -->
+        <details class="relative group" data-nav-disclosure="tools">
+          <summary
+            class="nav-summary px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-950 transition inline-flex items-center gap-1 cursor-pointer select-none"
+            aria-controls="nav-panel-tools"
           >
             <span>Online Tools</span>
-            <svg class="w-3.5 h-3.5 opacity-60 transition-transform" data-chevron viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <svg class="w-3.5 h-3.5 text-slate-600 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
             </svg>
-          </button>
+          </summary>
 
           <div
-            data-dropdown-panel="tools"
-            class="hidden absolute left-0 top-full mt-2 w-[540px] max-w-[92vw] rounded-xl border border-slate-200 bg-white shadow-xl p-4 z-50"
+            id="nav-panel-tools"
+            class="absolute left-0 top-full mt-2 w-[540px] max-w-[92vw] rounded-xl border border-slate-200 bg-white shadow-xl p-4 z-50"
           >
             <div class="grid grid-cols-2 gap-5">
               <div>
-                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 px-2 mb-2">
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-600 px-2 mb-2">
                   Web Applications
                 </div>
                 <div class="space-y-1">
@@ -81,13 +79,13 @@ const learnItems = [
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="block p-2 rounded-lg hover:bg-slate-50 transition group"
+                      class="block p-2 rounded-lg hover:bg-slate-50 transition group/item"
                     >
                       <div class="flex items-center justify-between gap-2">
-                        <span class="text-sm font-semibold text-slate-900 group-hover:text-[#147293]">
+                        <span class="text-sm font-semibold text-slate-900 group-hover/item:text-[#126B8A] underline decoration-slate-300 underline-offset-2">
                           {item.name}
                         </span>
-                        <span class="text-xs text-slate-400 group-hover:text-[#147293]">↗</span>
+                        <span class="text-xs text-slate-600 group-hover/item:text-[#126B8A]" aria-hidden="true">↗</span>
                       </div>
                       <p class="text-xs text-slate-600 mt-0.5 leading-snug">{item.description}</p>
                     </a>
@@ -96,7 +94,7 @@ const learnItems = [
               </div>
 
               <div>
-                <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 px-2 mb-2">
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-600 px-2 mb-2">
                   Wikis &amp; Case Studies
                 </div>
                 <div class="space-y-1">
@@ -105,13 +103,13 @@ const learnItems = [
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="block p-2 rounded-lg hover:bg-slate-50 transition group"
+                      class="block p-2 rounded-lg hover:bg-slate-50 transition group/item"
                     >
                       <div class="flex items-center justify-between gap-2">
-                        <span class="text-sm font-semibold text-slate-900 group-hover:text-[#147293]">
+                        <span class="text-sm font-semibold text-slate-900 group-hover/item:text-[#126B8A] underline decoration-slate-300 underline-offset-2">
                           {item.name}
                         </span>
-                        <span class="text-xs text-slate-400 group-hover:text-[#147293]">↗</span>
+                        <span class="text-xs text-slate-600 group-hover/item:text-[#126B8A]" aria-hidden="true">↗</span>
                       </div>
                       <p class="text-xs text-slate-600 mt-0.5 leading-snug">{item.description}</p>
                     </a>
@@ -120,36 +118,34 @@ const learnItems = [
               </div>
             </div>
           </div>
-        </div>
+        </details>
 
-        <!-- Learn Dropdown -->
-        <div class="relative" data-dropdown="learn">
-          <button
-            type="button"
-            data-dropdown-trigger="learn"
-            aria-expanded="false"
+        <!-- Learn Disclosure (works natively without JS via <details>) -->
+        <details class="relative group" data-nav-disclosure="learn">
+          <summary
             class:list={[
-              'px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-950 transition inline-flex items-center gap-1 cursor-pointer',
+              'nav-summary px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-950 transition inline-flex items-center gap-1 cursor-pointer select-none',
               activeNav === 'learn' && 'text-slate-950 font-semibold',
             ]}
+            aria-controls="nav-panel-learn"
           >
             <span>Learn</span>
-            <svg class="w-3.5 h-3.5 opacity-60 transition-transform" data-chevron viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <svg class="w-3.5 h-3.5 text-slate-600 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
             </svg>
-          </button>
+          </summary>
 
           <div
-            data-dropdown-panel="learn"
-            class="hidden absolute left-0 top-full mt-2 w-80 rounded-xl border border-slate-200 bg-white shadow-xl p-3 z-50"
+            id="nav-panel-learn"
+            class="absolute left-0 top-full mt-2 w-80 rounded-xl border border-slate-200 bg-white shadow-xl p-3 z-50"
           >
             <div class="space-y-1">
               {learnItems.map((item) => (
                 <a
                   href={item.href}
-                  class="block p-2 rounded-lg hover:bg-slate-50 transition group"
+                  class="block p-2 rounded-lg hover:bg-slate-50 transition group/item"
                 >
-                  <div class="text-sm font-semibold text-slate-900 group-hover:text-[#147293]">
+                  <div class="text-sm font-semibold text-slate-900 group-hover/item:text-[#126B8A] underline decoration-slate-300 underline-offset-2">
                     {item.label}
                   </div>
                   <p class="text-xs text-slate-600 mt-0.5 leading-snug">{item.desc}</p>
@@ -157,10 +153,11 @@ const learnItems = [
               ))}
             </div>
           </div>
-        </div>
+        </details>
 
         <a
           href={url('/install/')}
+          aria-current={activeNav === 'install' ? 'page' : undefined}
           class:list={[
             'px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-950 transition',
             activeNav === 'install' && 'text-slate-950 font-semibold',
@@ -171,6 +168,7 @@ const learnItems = [
 
         <a
           href={url('/releases/')}
+          aria-current={activeNav === 'releases' ? 'page' : undefined}
           class:list={[
             'px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-950 transition',
             activeNav === 'releases' && 'text-slate-950 font-semibold',
@@ -181,6 +179,7 @@ const learnItems = [
 
         <a
           href={url('/people/')}
+          aria-current={activeNav === 'people' ? 'page' : undefined}
           class:list={[
             'px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-950 transition',
             activeNav === 'people' && 'text-slate-950 font-semibold',
@@ -191,14 +190,14 @@ const learnItems = [
       </nav>
     </div>
 
-    <!-- Right: GitHub + Primary CTA + Mobile Menu Toggle -->
+    <!-- Right: GitHub + Primary CTA + Mobile Disclosure Menu -->
     <div class="flex items-center gap-2 shrink-0">
       <a
         href={GITHUB_ORG_URL}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Clafer on GitHub"
-        class="hidden md:inline-flex p-2 rounded-lg text-slate-600 hover:text-slate-950 hover:bg-slate-100 transition"
+        class="hidden md:inline-flex p-2 rounded-lg text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition"
       >
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
@@ -209,105 +208,104 @@ const learnItems = [
         href="https://wiselab.uwaterloo.ca/claferide/"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-white bg-[#1D90B8] hover:bg-[#147293] transition"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-white bg-[#126B8A] hover:bg-[#0E5670] transition"
       >
         <span>Try Clafer IDE</span>
         <span aria-hidden="true">↗</span>
       </a>
 
-      <button
-        type="button"
-        id="mobileMenuBtn"
-        aria-expanded="false"
-        aria-label="Toggle navigation menu"
-        class="md:hidden p-2 rounded-lg border border-slate-200 text-slate-700 hover:bg-slate-100"
-      >
-        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-          <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
-        </svg>
-      </button>
-    </div>
-  </div>
+      <!-- Mobile Navigation Disclosure (works natively without JS via <details>) -->
+      <details class="md:hidden" data-nav-disclosure="mobile">
+        <summary
+          class="nav-summary p-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 cursor-pointer list-none"
+          aria-label="Toggle navigation menu"
+          aria-controls="mobileMenuPanel"
+        >
+          <svg class="w-5 h-5 block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" />
+          </svg>
+        </summary>
 
-  <!-- Mobile Navigation Drawer -->
-  <div id="mobileMenuPanel" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-5 space-y-5 text-sm">
-    <div>
-      <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Online Tools</div>
-      <div class="divide-y divide-slate-100 border-y border-slate-100">
-        {[...ONLINE_APPS, ...ONLINE_WIKIS_AND_CASES].map((item) => (
-          <a
-            href={item.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="flex items-center justify-between py-2.5 text-slate-800 hover:text-[#147293]"
-          >
-            <span class="font-medium">{item.name}</span>
-            <span class="text-xs text-slate-400">↗</span>
-          </a>
-        ))}
-      </div>
-    </div>
+        <nav
+          id="mobileMenuPanel"
+          aria-label="Mobile navigation"
+          class="fixed inset-x-0 top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-slate-200 bg-white shadow-lg px-4 py-5 space-y-5 text-sm z-50"
+        >
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Online Tools</div>
+            <div class="divide-y divide-slate-100 border-y border-slate-100">
+              {[...ONLINE_APPS, ...ONLINE_WIKIS_AND_CASES].map((item) => (
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="flex items-center justify-between py-2.5 text-slate-900 hover:text-[#126B8A]"
+                >
+                  <span class="font-medium underline decoration-slate-300 underline-offset-2">{item.name}</span>
+                  <span class="text-xs text-slate-600" aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          </div>
 
-    <div class="grid grid-cols-2 gap-y-2.5 gap-x-4 font-medium text-slate-800">
-      <a href={url('/first-model/')} class="hover:text-[#147293]">Your First Model</a>
-      <a href={url('/about/')} class="hover:text-[#147293]">About Clafer</a>
-      <a href={url('/examples/')} class="hover:text-[#147293]">Examples</a>
-      <a href={url('/documentation/')} class="hover:text-[#147293]">Documentation</a>
-      <a href={url('/publications/')} class="hover:text-[#147293]">Publications</a>
-      <a href={url('/install/')} class="hover:text-[#147293]">Install</a>
-      <a href={url('/releases/')} class="hover:text-[#147293]">Releases</a>
-      <a href={url('/people/')} class="hover:text-[#147293]">People</a>
-      <a href={GITHUB_ORG_URL} target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">GitHub ↗</a>
+          <div class="grid grid-cols-2 gap-y-2.5 gap-x-4 font-medium text-slate-900">
+            <a href={url('/first-model/')} class="py-1 underline decoration-slate-300 underline-offset-2 hover:text-[#126B8A]">Your First Model</a>
+            <a href={url('/about/')} class="py-1 underline decoration-slate-300 underline-offset-2 hover:text-[#126B8A]">About Clafer</a>
+            <a href={url('/examples/')} class="py-1 underline decoration-slate-300 underline-offset-2 hover:text-[#126B8A]">Examples</a>
+            <a href={url('/documentation/')} class="py-1 underline decoration-slate-300 underline-offset-2 hover:text-[#126B8A]">Documentation</a>
+            <a href={url('/publications/')} class="py-1 underline decoration-slate-300 underline-offset-2 hover:text-[#126B8A]">Publications</a>
+            <a href={url('/install/')} class="py-1 underline decoration-slate-300 underline-offset-2 hover:text-[#126B8A]">Install</a>
+            <a href={url('/releases/')} class="py-1 underline decoration-slate-300 underline-offset-2 hover:text-[#126B8A]">Releases</a>
+            <a href={url('/people/')} class="py-1 underline decoration-slate-300 underline-offset-2 hover:text-[#126B8A]">People</a>
+            <a href={GITHUB_ORG_URL} target="_blank" rel="noopener noreferrer" class="py-1 underline decoration-slate-300 underline-offset-2 hover:text-[#126B8A]">GitHub ↗</a>
+          </div>
+        </nav>
+      </details>
     </div>
   </div>
 </header>
 
 <script is:inline>
   (() => {
-    const triggers = document.querySelectorAll('[data-dropdown-trigger]');
-    const panels = document.querySelectorAll('[data-dropdown-panel]');
+    const disclosures = Array.from(document.querySelectorAll('details[data-nav-disclosure]'));
 
-    function closeAll() {
-      panels.forEach((p) => p.classList.add('hidden'));
-      triggers.forEach((t) => {
-        t.setAttribute('aria-expanded', 'false');
-        const chev = t.querySelector('[data-chevron]');
-        if (chev) chev.classList.remove('rotate-180');
-      });
+    function closeDisclosure(details, restoreFocus) {
+      if (!details.open) return;
+      details.open = false;
+      if (restoreFocus) {
+        const summary = details.querySelector('summary');
+        if (summary) summary.focus();
+      }
     }
 
-    triggers.forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const key = btn.getAttribute('data-dropdown-trigger');
-        const panel = document.querySelector(`[data-dropdown-panel="${key}"]`);
-        const isOpen = panel && !panel.classList.contains('hidden');
-        closeAll();
-        if (!isOpen && panel) {
-          panel.classList.remove('hidden');
-          btn.setAttribute('aria-expanded', 'true');
-          const chev = btn.querySelector('[data-chevron]');
-          if (chev) chev.classList.add('rotate-180');
+    // Keep only one menu open at a time
+    disclosures.forEach((details) => {
+      details.addEventListener('toggle', () => {
+        if (details.open) {
+          disclosures.forEach((other) => {
+            if (other !== details) other.open = false;
+          });
         }
       });
     });
 
+    // Close on outside click
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('[data-dropdown]')) closeAll();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeAll();
-    });
-
-    const mobileBtn = document.getElementById('mobileMenuBtn');
-    const mobilePanel = document.getElementById('mobileMenuPanel');
-    if (mobileBtn && mobilePanel) {
-      mobileBtn.addEventListener('click', () => {
-        const open = !mobilePanel.classList.contains('hidden');
-        mobilePanel.classList.toggle('hidden', open);
-        mobileBtn.setAttribute('aria-expanded', String(!open));
+      disclosures.forEach((details) => {
+        if (details.open && !details.contains(e.target)) {
+          closeDisclosure(details, false);
+        }
       });
-    }
+    });
+
+    // Close on Escape and restore focus to the matching trigger summary
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const openDetails = disclosures.find((d) => d.open);
+      if (openDetails) {
+        e.preventDefault();
+        closeDisclosure(openDetails, true);
+      }
+    });
   })();
 </script>

@@ -3,8 +3,9 @@
 
 @layer base {
   :root {
-    --brand: #1d90b8;
-    --brand-dark: #147293;
+    /* WCAG AA compliant Clafer brand blues (>= 5.7:1 with white text and on white backgrounds) */
+    --brand: #126b8a;
+    --brand-dark: #0e5670;
     --brand-soft: #eef7fb;
   }
 
@@ -15,6 +16,11 @@
     background-color: #ffffff;
     -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  [id] {
+    scroll-margin-top: 5.5rem;
   }
 
   code,
@@ -23,6 +29,57 @@
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
       "Liberation Mono", "Courier New", monospace;
   }
+
+  a:focus-visible,
+  button:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--brand-dark);
+    outline-offset: 2px;
+    border-radius: 0.25rem;
+  }
+}
+
+/* Skip to main content link (visible on keyboard focus) */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0.75rem;
+  z-index: 60;
+  padding: 0.5rem 0.875rem;
+  border-radius: 0.5rem;
+  background-color: #0f172a;
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0.75rem;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hide default disclosure triangle on custom <details>/<summary> menus */
+summary.nav-summary {
+  list-style: none;
+}
+summary.nav-summary::-webkit-details-marker {
+  display: none;
 }
 
 /* Shiki / code blocks inside prose */
@@ -51,13 +108,14 @@
 }
 
 .prose a {
-  color: var(--brand-dark);
-  text-decoration-color: rgba(29, 144, 184, 0.35);
+  color: var(--brand);
+  text-decoration: underline;
+  text-decoration-color: rgba(18, 107, 138, 0.55);
   text-underline-offset: 2px;
 }
 
 .prose a:hover {
-  color: #0e5872;
+  color: var(--brand-dark);
   text-decoration-color: var(--brand-dark);
 }
 

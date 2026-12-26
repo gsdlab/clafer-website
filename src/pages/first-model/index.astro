@@ -18,7 +18,7 @@ const ver = latestRelease?.data.version ?? FIRST_MODEL_GUIDE.version;
   activeNav="learn"
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
-    <div class="text-xs font-semibold uppercase tracking-wider text-[#147293] mb-2">Quickstart</div>
+    <div class="text-xs font-semibold uppercase tracking-wider text-[#126B8A] mb-2">Quickstart</div>
     <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 mb-3">Your First Model</h1>
     <p class="text-base text-slate-600 leading-relaxed max-w-2xl mb-8">
       Go from zero to a solved Clafer model in two minutes—either in your browser or with the local Java CLI bundle.
@@ -35,7 +35,7 @@ const ver = latestRelease?.data.version ?? FIRST_MODEL_GUIDE.version;
         <h2 class="text-xl font-bold text-slate-950 mb-2">1. Write a small feature model</h2>
         <p class="text-sm text-slate-600 mb-5 leading-relaxed">
           Save the following 9-line model as <code>{FIRST_MODEL_GUIDE.fileName}</code> (or paste it into{' '}
-          <a href="https://wiselab.uwaterloo.ca/claferide/" target="_blank" rel="noopener noreferrer" class="text-[#147293] font-medium hover:underline">Clafer IDE ↗</a>).
+          <a href="https://wiselab.uwaterloo.ca/claferide/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer IDE ↗</a>).
           Indented children belong to their parent; <code>xor</code> selects exactly one child, and <code>?</code> marks an optional feature.
         </p>
 
@@ -62,11 +62,11 @@ const ver = latestRelease?.data.version ?? FIRST_MODEL_GUIDE.version;
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
           <!-- Browser -->
           <div class="rounded-xl border border-slate-200 p-5 space-y-3">
-            <div class="text-xs font-semibold uppercase tracking-wider text-[#147293]">Option A · Browser (zero install)</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[#126B8A]">Option A · Browser (zero install)</div>
             <ol class="list-decimal pl-5 space-y-1.5 text-sm text-slate-700 leading-relaxed">
               <li>
                 Open{' '}
-                <a href="https://wiselab.uwaterloo.ca/claferide/" target="_blank" rel="noopener noreferrer" class="text-[#147293] font-medium hover:underline">Clafer IDE ↗</a>.
+                <a href="https://wiselab.uwaterloo.ca/claferide/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer IDE ↗</a>.
               </li>
               <li>Paste <code>{FIRST_MODEL_GUIDE.fileName}</code> into the editor and click <strong>Compile</strong>.</li>
               <li>Click <strong>Next</strong> in the Instance Generator pane to step through all valid configurations.</li>
@@ -75,18 +75,18 @@ const ver = latestRelease?.data.version ?? FIRST_MODEL_GUIDE.version;
 
           <!-- Local CLI -->
           <div class="rounded-xl border border-slate-200 p-5 space-y-3">
-            <div class="text-xs font-semibold uppercase tracking-wider text-[#147293]">Option B · Local Java Toolchain (v{ver})</div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-[#126B8A]">Option B · Local Java Toolchain (v{ver})</div>
             <p class="text-xs text-slate-600 leading-relaxed">
               <strong>Prerequisites:</strong> {FIRST_MODEL_GUIDE.prerequisites}.
               Download the unified Java bundle from{' '}
-              <a href={BINARY_DISTRIBUTIONS_URL} target="_blank" rel="noopener noreferrer" class="text-[#147293] hover:underline">Binary Distributions ↗</a>{' '}
-              (see <a href={url('/install/')} class="text-[#147293] hover:underline">Install</a>).
+              <a href={BINARY_DISTRIBUTIONS_URL} target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Binary Distributions ↗</a>{' '}
+              (see <a href={url('/install/')} class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Install</a>).
             </p>
             <pre class="rounded-lg bg-slate-900 text-slate-100 p-3 text-xs font-mono overflow-x-auto m-0">{FIRST_MODEL_GUIDE.localCommands}</pre>
-            <p class="text-xs text-slate-500 leading-relaxed">
+            <p class="text-xs text-slate-600 leading-relaxed">
               Uses the recommended <strong>Java toolchain</strong> (<code>claferc</code> / <code>clafersg</code>;{' '}
-              <a href="https://github.com/gsdlab/chocosolver#readme" target="_blank" rel="noopener noreferrer" class="text-[#147293] hover:underline">chocosolver README ↗</a>,{' '}
-              <a href="https://github.com/gsdlab/chocosolver/blob/master/MIGRATING_TO_JAVA.md" target="_blank" rel="noopener noreferrer" class="text-[#147293] hover:underline">Migrating to Java ↗</a>).
+              <a href="https://github.com/gsdlab/chocosolver#readme" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">chocosolver README ↗</a>,{' '}
+              <a href="https://github.com/gsdlab/chocosolver/blob/master/MIGRATING_TO_JAVA.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Migrating to Java ↗</a>).
               The legacy Haskell reference implementation (<code>clafer</code> / <code>claferIG</code>) is maintained separately on Hackage.
             </p>
           </div>
@@ -132,19 +132,19 @@ const ver = latestRelease?.data.version ?? FIRST_MODEL_GUIDE.version;
         <h2 class="text-base font-bold text-slate-950 mb-3">Where to go next</h2>
         <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
           <li>
-            Explore <a href={url('/examples/#meta-model')} class="text-[#147293] font-medium hover:underline">Meta-Models</a>,{' '}
-            <a href={url('/examples/#temporal-modeling')} class="text-[#147293] font-medium hover:underline">Temporal Modeling</a>, and{' '}
-            <a href={url('/examples/#optimization-z3')} class="text-[#147293] font-medium hover:underline">Z3 Exact-Real Optimization</a>.
+            Explore <a href={url('/examples/#meta-model')} class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Meta-Models</a>,{' '}
+            <a href={url('/examples/#temporal-modeling')} class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Temporal Modeling</a>, and{' '}
+            <a href={url('/examples/#optimization-z3')} class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Z3 Exact-Real Optimization</a>.
           </li>
           <li>
             Keep the{' '}
-            <a href="https://github.com/gsdlab/clafer/blob/master/doc/CheatSheet.md" target="_blank" rel="noopener noreferrer" class="text-[#147293] font-medium hover:underline">Clafer Cheat Sheet ↗</a>{' '}
-            and <a href={url('/documentation/#solvers-and-toolchains')} class="text-[#147293] font-medium hover:underline">Solver &amp; Toolchain Guides</a> handy.
+            <a href="https://github.com/gsdlab/clafer/blob/master/doc/CheatSheet.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer Cheat Sheet ↗</a>{' '}
+            and <a href={url('/documentation/#solvers-and-toolchains')} class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Solver &amp; Toolchain Guides</a> handy.
           </li>
           <li>
             Set up local editor tooling (VS Code, Sublime Text) or{' '}
-            <a href="https://github.com/gsdlab/clafer-skills" target="_blank" rel="noopener noreferrer" class="text-[#147293] font-medium hover:underline">AI Agent Skills ↗</a>{' '}
-            via the <a href={url('/install/')} class="text-[#147293] font-medium hover:underline">Install</a> page.
+            <a href="https://github.com/gsdlab/clafer-skills" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">AI Agent Skills ↗</a>{' '}
+            via the <a href={url('/install/')} class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Install</a> page.
           </li>
         </ul>
       </section>

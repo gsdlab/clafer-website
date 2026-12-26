@@ -10,18 +10,18 @@ import { url } from '../../utils/url';
   activeNav="learn"
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
-    <div class="text-xs font-semibold uppercase tracking-wider text-[#147293] mb-2">Learn</div>
+    <div class="text-xs font-semibold uppercase tracking-wider text-[#126B8A] mb-2">Learn</div>
     <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 mb-3">Documentation</h1>
     <p class="text-base text-slate-600 leading-relaxed max-w-2xl mb-6">
-      Language references, solver guides, interactive tutorials, and formal semantics. New to Clafer? Start with
-      <a href={url('/first-model/')} class="text-[#147293] font-medium hover:underline">Your First Model</a>.
-      Academic papers and theses are listed separately under
-      <a href={url('/publications/')} class="text-[#147293] font-medium hover:underline">Publications</a>.
+      Language references, solver guides, interactive tutorials, and formal semantics. New to Clafer? Start with{' '}
+      <a href={url('/first-model/')} class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Your First Model</a>.
+      Academic papers and theses are listed separately under{' '}
+      <a href={url('/publications/')} class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Publications</a>.
     </p>
 
-    <nav class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-slate-600 pb-6 border-b border-slate-200 mb-10" aria-label="Documentation sections">
+    <nav class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-slate-700 pb-6 border-b border-slate-200 mb-10" aria-label="Documentation sections">
       {DOC_ANCHORS.map((a) => (
-        <a href={`#${a.id}`} class="hover:text-[#147293]">{a.label}</a>
+        <a href={`#${a.id}`} class="underline decoration-slate-300 underline-offset-2 hover:text-[#126B8A]">{a.label}</a>
       ))}
     </nav>
 
@@ -62,8 +62,8 @@ import { url } from '../../utils/url';
               </a>
             </dt>
             <dd class="sm:col-span-2 text-slate-600">
-              Labeled BNF grammar compatible with <a href="https://hackage.haskell.org/package/BNFC" target="_blank" rel="noopener noreferrer" class="text-[#147293] hover:underline">BNFC</a>, alongside the generated
-              <a href="https://github.com/gsdlab/clafer/raw/master/doc/clafer.pdf" target="_blank" rel="noopener noreferrer" class="text-[#147293] hover:underline">syntax reference PDF ↗</a>.
+              Labeled BNF grammar compatible with <a href="https://hackage.haskell.org/package/BNFC" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">BNFC</a>, alongside the generated
+              <a href="https://github.com/gsdlab/clafer/raw/master/doc/clafer.pdf" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">syntax reference PDF ↗</a>.
             </dd>
           </div>
 
@@ -75,10 +75,10 @@ import { url } from '../../utils/url';
             </dt>
             <dd class="sm:col-span-2 text-slate-600">
               Detailed specifications for
-              <a href="https://github.com/gsdlab/clafer/blob/master/doc/initial-value.md" target="_blank" rel="noopener noreferrer" class="text-[#147293] hover:underline">initial values</a>,
-              <a href="https://github.com/gsdlab/clafer/blob/master/doc/rich-and-core-explicit.md" target="_blank" rel="noopener noreferrer" class="text-[#147293] hover:underline">rich and core explicit models</a>,
-              <a href="https://github.com/gsdlab/clafer/blob/master/doc/static-semantics-errata.md" target="_blank" rel="noopener noreferrer" class="text-[#147293] hover:underline">static errata</a>, and
-              <a href="https://github.com/gsdlab/clafer/blob/master/doc/temporal-semantics-errata.md" target="_blank" rel="noopener noreferrer" class="text-[#147293] hover:underline">temporal errata</a>.
+              <a href="https://github.com/gsdlab/clafer/blob/master/doc/initial-value.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">initial values</a>,
+              <a href="https://github.com/gsdlab/clafer/blob/master/doc/rich-and-core-explicit.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">rich and core explicit models</a>,
+              <a href="https://github.com/gsdlab/clafer/blob/master/doc/static-semantics-errata.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">static errata</a>, and
+              <a href="https://github.com/gsdlab/clafer/blob/master/doc/temporal-semantics-errata.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">temporal errata</a>.
             </dd>
           </div>
         </dl>
@@ -194,8 +194,8 @@ import { url } from '../../utils/url';
             </dt>
             <dd class="sm:col-span-2 text-slate-600">
               Machine-checked structural and behavioral semantics with
-              <a href="https://github.com/kbak/clafer-semantics/blob/main/docs/structure-and-behavior.md" target="_blank" rel="noopener noreferrer" class="text-[#147293] hover:underline">structure &amp; behavior notes</a> and
-              <a href="https://github.com/kbak/clafer-semantics/blob/main/docs/proved-properties.md" target="_blank" rel="noopener noreferrer" class="text-[#147293] hover:underline">proved properties</a>.
+              <a href="https://github.com/kbak/clafer-semantics/blob/main/docs/structure-and-behavior.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">structure &amp; behavior notes</a> and
+              <a href="https://github.com/kbak/clafer-semantics/blob/main/docs/proved-properties.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">proved properties</a>.
             </dd>
           </div>
 
