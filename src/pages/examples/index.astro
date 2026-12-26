@@ -1,6 +1,6 @@
 ---
 import { Code } from 'astro:components';
-import claferGrammar from '../../grammars/clafer.tmLanguage.json';
+import { claferLang } from '../../grammars/clafer';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { EXAMPLE_ANCHORS } from '../../data/firstModel';
 import {
@@ -18,7 +18,6 @@ import ObjectModelDiagram from '../../components/diagrams/ObjectModelDiagram.ast
 import TemporalDiagram from '../../components/diagrams/TemporalDiagram.astro';
 import OptimizationDiagram from '../../components/diagrams/OptimizationDiagram.astro';
 
-const claferLang = { ...claferGrammar, name: 'clafer' };
 const fmExample = EXAMPLES.find((e) => e.id === 'feature')!;
 const archExample = EXAMPLES.find((e) => e.id === 'structure')!;
 const objectExample = EXAMPLES.find((e) => e.id === 'object')!;

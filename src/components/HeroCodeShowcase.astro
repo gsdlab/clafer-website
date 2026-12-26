@@ -1,6 +1,6 @@
 ---
 import { Code } from 'astro:components';
-import claferGrammar from '../grammars/clafer.tmLanguage.json';
+import { claferLang } from '../grammars/clafer';
 import { EXAMPLES } from '../data/examples';
 import { url } from '../utils/url';
 import FeatureModelDiagram from './diagrams/FeatureModelDiagram.astro';
@@ -9,10 +9,6 @@ import ObjectModelDiagram from './diagrams/ObjectModelDiagram.astro';
 import TemporalDiagram from './diagrams/TemporalDiagram.astro';
 import OptimizationDiagram from './diagrams/OptimizationDiagram.astro';
 
-const claferLang = {
-  ...claferGrammar,
-  name: 'clafer',
-};
 ---
 
 <div class="rounded-xl border border-slate-200 bg-white shadow-sm overflow-hidden" data-code-showcase>

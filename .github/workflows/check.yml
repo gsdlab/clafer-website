@@ -30,5 +30,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Check Astro types and templates
+        run: npm run check
       - run: npm run build
       - run: node scripts/check-built-site.mjs
