@@ -147,7 +147,8 @@ summary.nav-summary::-webkit-details-marker {
 .hero-code pre {
   margin: 0 !important;
   padding: 1rem 1.125rem !important;
-  background: transparent !important;
+  /* Preserve the white background the github-light token colors are designed for. */
+  background: #ffffff !important;
   font-size: 0.8125rem !important;
   line-height: 1.65 !important;
   overflow-x: auto;

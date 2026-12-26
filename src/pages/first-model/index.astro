@@ -86,7 +86,7 @@ const ver = latestRelease?.data.version ?? FIRST_MODEL_GUIDE.version;
               <a href={BINARY_DISTRIBUTIONS_URL} target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Binary Distributions ↗</a>{' '}
               (see <a href={url('/install/')} class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Install</a>).
             </p>
-            <pre class="rounded-lg bg-slate-900 text-slate-100 p-4 text-xs font-mono leading-relaxed overflow-x-auto m-0">{FIRST_MODEL_GUIDE.localCommands}</pre>
+            <pre tabindex="0" role="region" aria-label="Local toolchain commands" class="rounded-lg bg-slate-900 text-slate-100 p-4 text-xs font-mono leading-relaxed overflow-x-auto m-0">{FIRST_MODEL_GUIDE.localCommands}</pre>
             <div class="text-sm text-slate-600 leading-relaxed">
               <p>Uses the recommended <strong>Java toolchain</strong> (<code>claferc</code> / <code>clafersg</code>).</p>
               <div class="flex flex-wrap gap-x-4 gap-y-2 mt-2">
@@ -107,7 +107,7 @@ const ver = latestRelease?.data.version ?? FIRST_MODEL_GUIDE.version;
         <p class="text-sm text-slate-600 mb-4 leading-relaxed">
           Two binary <code>xor</code> choices and one optional feature yield 2 × 2 × 2 = <strong>8 valid configurations</strong>.
         </p>
-        <pre class="rounded-lg bg-slate-900 text-emerald-300 p-4 text-xs font-mono leading-relaxed overflow-x-auto m-0">{FIRST_MODEL_GUIDE.initialOutput}</pre>
+        <pre tabindex="0" role="region" aria-label="Initial model solver output" class="rounded-lg bg-slate-900 text-emerald-300 p-4 text-xs font-mono leading-relaxed overflow-x-auto m-0">{FIRST_MODEL_GUIDE.initialOutput}</pre>
       </section>
 
       <!-- Step 4: Suggested edit -->
@@ -126,7 +126,7 @@ const ver = latestRelease?.data.version ?? FIRST_MODEL_GUIDE.version;
           </div>
           <div>
             <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Result after re-running</div>
-            <pre class="rounded-lg bg-slate-900 text-emerald-300 p-4 text-xs font-mono leading-relaxed overflow-x-auto m-0">{FIRST_MODEL_GUIDE.editedOutput}</pre>
+            <pre tabindex="0" role="region" aria-label="Updated model solver output" class="rounded-lg bg-slate-900 text-emerald-300 p-4 text-xs font-mono leading-relaxed overflow-x-auto m-0">{FIRST_MODEL_GUIDE.editedOutput}</pre>
             <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">
               The two configurations with <code>dual</code> and no <code>extraDisplay</code> are eliminated, leaving <strong>6 valid instances</strong>.
             </p>
