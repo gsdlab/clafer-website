@@ -14,12 +14,14 @@ import { url } from '../../utils/url';
 import FeatureModelDiagram from '../../components/diagrams/FeatureModelDiagram.astro';
 import MetaModelDiagram from '../../components/diagrams/MetaModelDiagram.astro';
 import ClassObjectDiagram from '../../components/diagrams/ClassObjectDiagram.astro';
+import ObjectModelDiagram from '../../components/diagrams/ObjectModelDiagram.astro';
 import TemporalDiagram from '../../components/diagrams/TemporalDiagram.astro';
 import OptimizationDiagram from '../../components/diagrams/OptimizationDiagram.astro';
 
 const claferLang = { ...claferGrammar, name: 'clafer' };
 const fmExample = EXAMPLES.find((e) => e.id === 'feature')!;
 const archExample = EXAMPLES.find((e) => e.id === 'structure')!;
+const objectExample = EXAMPLES.find((e) => e.id === 'object')!;
 const temporalExample = EXAMPLES.find((e) => e.id === 'temporal')!;
 const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
 ---
@@ -162,6 +164,39 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
             <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Visualization (UML notation)</div>
             <div class="rounded-lg border border-slate-200 bg-white p-5 flex items-center justify-center">
               <ClassObjectDiagram />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Object Model: one concrete configuration of the architecture -->
+      <section id="object-model" class="pt-10 scroll-mt-24">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 class="text-xl font-bold text-slate-950">
+            Object Model
+            <a href="#object-model" class="ml-1.5 text-slate-600 hover:text-[#126B8A] font-normal text-base" aria-label="Link to Object Model section">#</a>
+          </h2>
+          <a href={url(objectExample.downloadPath)} download={objectExample.fileName} class="text-xs font-mono text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2">
+            Download {objectExample.fileName}
+          </a>
+        </div>
+        <p class="text-sm text-slate-600 mt-1 mb-5">
+          A class model defines types and possible relationships; an object model shows concrete instances.
+          Reusing the types above, this configuration fixes one <code>ECU1</code> with exactly one display.
+          Both have <code>version = 3</code>, and the display's <code>server</code> points back to its containing ECU.
+          The underlined boxes show the resulting objects.
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Clafer model</div>
+            <div class="rounded-lg border border-slate-200 bg-slate-50 p-1 text-xs overflow-x-auto hero-code">
+              <Code code={objectExample.fullCode} lang={claferLang} theme="github-light" />
+            </div>
+          </div>
+          <div>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">One solved instance (UML notation)</div>
+            <div class="rounded-lg border border-slate-200 bg-white p-5 flex items-center justify-center">
+              <ObjectModelDiagram />
             </div>
           </div>
         </div>

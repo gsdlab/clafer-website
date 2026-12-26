@@ -1,5 +1,6 @@
 import telematicsFeatureRaw from '../examples/telematics-feature.cfr?raw';
 import telematicsArchitectureRaw from '../examples/telematics-architecture.cfr?raw';
+import telematicsObjectRaw from '../examples/telematics-object.cfr?raw';
 import telematicsPlaRaw from '../examples/Telematics_PLA.cfr?raw';
 import coffeeMachineRaw from '../examples/CoffeeMachine.cfr?raw';
 import bikeRealRaw from '../examples/BikeReal.cfr?raw';
@@ -11,7 +12,7 @@ const IDE_EXAMPLES_BASE =
   'https://wiselab.uwaterloo.ca/claferide/?claferFileURL=https://wiselab.uwaterloo.ca/claferide/Examples/';
 
 export interface ClaferExample {
-  id: 'feature' | 'structure' | 'temporal' | 'z3';
+  id: 'feature' | 'structure' | 'object' | 'temporal' | 'z3';
   label: string;
   fileName: string;
   downloadPath: string;
@@ -36,6 +37,7 @@ export interface ClaferExample {
 export const RAW_EXAMPLE_FILES: Record<string, string> = {
   'telematics-feature.cfr': telematicsFeatureRaw.trimEnd() + '\n',
   'telematics-architecture.cfr': telematicsArchitectureRaw.trimEnd() + '\n',
+  'telematics-object.cfr': telematicsObjectRaw.trimEnd() + '\n',
   'Telematics_PLA.cfr': telematicsPlaRaw.trimEnd() + '\n',
   'CoffeeMachine.cfr': coffeeMachineRaw.trimEnd() + '\n',
   'BikeReal.cfr': bikeRealRaw.trimEnd() + '\n',
@@ -67,7 +69,7 @@ Generated 8 instance(s) within the scope`,
   },
   {
     id: 'structure',
-    label: 'Class & Meta',
+    label: 'Class Model',
     fileName: 'telematics-architecture.cfr',
     downloadPath: '/examples/telematics-architecture.cfr',
     isExcerpt: false,
@@ -98,6 +100,27 @@ ECU1
     version$2 -> 3
   version -> 3
 Generated 6 instance(s) within the scope`,
+  },
+  {
+    id: 'object',
+    label: 'Object Model',
+    fileName: 'telematics-object.cfr',
+    downloadPath: '/examples/telematics-object.cfr',
+    isExcerpt: false,
+    fullCode: telematicsObjectRaw.trim(),
+    heroCode: telematicsObjectRaw.trim().replace(/\n\s*\n/g, '\n'),
+    ideFileName: 'Telematics_PLA.cfr',
+    ideHref: `${IDE_EXAMPLES_BASE}Telematics_PLA.cfr`,
+    ideLinkLabel: 'Open Telematics_PLA.cfr in Clafer IDE ↗',
+    notation: 'UML Object Diagram',
+    backend: 'Choco4',
+    verifiedCommand: 'clafersg --file telematics-object.cfr --prettify --n 5',
+    verifiedOutput: `ECU1
+  plaECU__display
+    server -> ECU1
+    version$1 -> 3
+  version -> 3
+Generated 1 instance(s) within the scope`,
   },
   {
     id: 'temporal',
