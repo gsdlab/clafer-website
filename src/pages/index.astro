@@ -38,18 +38,18 @@ const jsonLd = {
 
 <BaseLayout title="Clafer" activeNav="home" jsonLd={jsonLd}>
   <!-- Hero -->
-  <section class="border-b border-slate-200 px-4 sm:px-6 py-12 sm:py-16">
+  <section class="border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-12 sm:py-16">
     <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
       <div class="lg:col-span-6 space-y-5 lg:pt-4">
-        <h1 class="text-3xl sm:text-4xl lg:text-[2.5rem] font-extrabold tracking-tight text-slate-950 leading-[1.15]">
-          Lightweight modeling for <span class="text-[#126B8A]">structure, variability, and behavior</span>.
+        <h1 class="text-3xl sm:text-4xl lg:text-[2.5rem] font-extrabold tracking-tight text-slate-950 dark:text-slate-50 leading-[1.15]">
+          Lightweight modeling for <span class="text-[#126B8A] dark:text-[#4db8d8]">structure, variability, and behavior</span>.
         </h1>
 
-        <p class="text-base text-slate-600 leading-relaxed max-w-xl">
+        <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
           Clafer unifies class models, feature models, and temporal specifications in one concise notation—with automated reasoning and multi-objective optimization via{' '}
-          <strong class="font-semibold text-slate-800">Choco4</strong>,{' '}
-          <strong class="font-semibold text-slate-800">Alloy</strong>, and{' '}
-          <strong class="font-semibold text-slate-800">Z3</strong>.
+          <strong class="font-semibold text-slate-800 dark:text-slate-200">Choco4</strong>,{' '}
+          <strong class="font-semibold text-slate-800 dark:text-slate-200">Alloy</strong>, and{' '}
+          <strong class="font-semibold text-slate-800 dark:text-slate-200">Z3</strong>.
         </p>
 
         <div class="space-y-3 pt-1">
@@ -58,14 +58,14 @@ const jsonLd = {
               href="https://wiselab.uwaterloo.ca/claferide/"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#126B8A] hover:bg-[#0E5670] transition"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#126B8A] hover:bg-[#0E5670] dark:hover:bg-[#157a9c] transition"
             >
               <span>Launch Clafer IDE</span>
               <span aria-hidden="true">↗</span>
             </a>
             <a
               href={url('/install/')}
-              class="inline-flex items-center px-3.5 py-2.5 rounded-lg text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50 hover:text-slate-950 transition"
+              class="inline-flex items-center px-3.5 py-2.5 rounded-lg text-sm font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-950 dark:hover:text-white transition"
             >
               Install
             </a>
@@ -73,7 +73,7 @@ const jsonLd = {
           <div class="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
             <a
               href={url('/first-model/')}
-              class="inline-flex min-h-6 items-center font-medium text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2"
+              class="inline-flex min-h-6 items-center font-medium text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white underline decoration-slate-400 dark:decoration-slate-500 underline-offset-2"
             >
               First-model guide →
             </a>
@@ -81,7 +81,7 @@ const jsonLd = {
               href="https://github.com/gsdlab/clafer/blob/master/doc/CheatSheet.md"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-6 items-center gap-1 font-medium text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2"
+              class="inline-flex min-h-6 items-center gap-1 font-medium text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white underline decoration-slate-400 dark:decoration-slate-500 underline-offset-2"
             >
               <span>Cheat Sheet</span>
               <span aria-hidden="true">↗</span>
@@ -90,7 +90,7 @@ const jsonLd = {
               href="https://github.com/gsdlab/clafer-skills"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-6 items-center gap-1 font-medium text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2"
+              class="inline-flex min-h-6 items-center gap-1 font-medium text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white underline decoration-slate-400 dark:decoration-slate-500 underline-offset-2"
             >
               <span>AI Agent Skills</span>
               <span aria-hidden="true">↗</span>
@@ -106,42 +106,42 @@ const jsonLd = {
   </section>
 
   <!-- Online Tools (Hairline-divided, zero box clutter) -->
-  <section class="bg-[#F9FAFB] border-b border-slate-200 px-4 sm:px-6 py-10">
+  <section class="bg-[#F9FAFB] dark:bg-slate-900/50 border-b border-slate-200 dark:border-slate-800 px-4 sm:px-6 py-10">
     <div class="max-w-6xl mx-auto">
-      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-4">Online Tools</h2>
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">Online Tools</h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 border-y border-slate-200">
+      <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800">
         {ONLINE_APPS.map((tool, i) => (
           <a
             href={tool.href}
             target="_blank"
             rel="noopener noreferrer"
             class:list={[
-              'group block py-5 hover:bg-white/75 transition',
+              'group block py-5 hover:bg-white/75 dark:hover:bg-slate-800/40 transition',
               i === 0 ? 'md:pr-7' : i === 2 ? 'md:pl-7' : 'md:px-7',
             ]}
           >
             <div class="flex items-center justify-between gap-2">
-              <span class="text-base font-bold text-slate-950 group-hover:text-[#126B8A] transition">
+              <span class="text-base font-bold text-slate-950 dark:text-slate-50 group-hover:text-[#126B8A] dark:group-hover:text-[#4db8d8] transition">
                 {tool.name}
               </span>
-              <span class="text-xs font-mono font-medium text-slate-600 group-hover:text-[#126B8A] transition">Open ↗</span>
+              <span class="text-xs font-mono font-medium text-slate-600 dark:text-slate-400 group-hover:text-[#126B8A] dark:group-hover:text-[#4db8d8] transition">Open ↗</span>
             </div>
-            <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">{tool.description}</p>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">{tool.description}</p>
           </a>
         ))}
       </div>
 
-      <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-600">
-        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500">Wikis &amp; Examples:</span>
+      <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-slate-600 dark:text-slate-400">
+        <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Wikis &amp; Examples:</span>
         {ONLINE_WIKIS_AND_CASES.map((item, idx) => (
           <>
-            {idx > 0 && <span class="text-slate-300" aria-hidden="true">·</span>}
+            {idx > 0 && <span class="text-slate-300 dark:text-slate-700" aria-hidden="true">·</span>}
             <a
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              class="font-medium text-slate-800 hover:text-[#126B8A] underline decoration-slate-400/70 underline-offset-2 transition"
+              class="font-medium text-slate-800 dark:text-slate-200 hover:text-[#126B8A] dark:hover:text-[#4db8d8] underline decoration-slate-400/70 dark:decoration-slate-500/70 underline-offset-2 transition"
             >
               {item.name} ↗
             </a>
@@ -156,34 +156,34 @@ const jsonLd = {
     <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
       <!-- News Stream -->
       <div class="lg:col-span-8 order-2 lg:order-1">
-        <div class="flex items-baseline justify-between pb-3 border-b border-slate-200">
-          <h2 class="text-lg font-bold text-slate-950">Latest News</h2>
-          <a href={url('/releases/')} class="text-sm font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">
+        <div class="flex items-baseline justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+          <h2 class="text-lg font-bold text-slate-950 dark:text-slate-50">Latest News</h2>
+          <a href={url('/releases/')} class="text-sm font-medium text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">
             All news →
           </a>
         </div>
 
-        <div class="divide-y divide-slate-200">
+        <div class="divide-y divide-slate-200 dark:divide-slate-800">
           {latestNews.map((post) => (
             <article class="py-6 first:pt-5">
               <a href={url(post.data.legacyPath)} class="group block">
                 <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1.5">
                   <div class="flex items-baseline gap-2.5 min-w-0">
                     {post.data.version && (
-                      <span class="font-mono text-xs font-bold text-[#147293] shrink-0">
+                      <span class="font-mono text-xs font-bold text-[#147293] dark:text-[#4db8d8] shrink-0">
                         v{post.data.version}
                       </span>
                     )}
-                    <h3 class="text-base font-bold text-slate-950 group-hover:text-[#147293] transition leading-snug">
+                    <h3 class="text-base font-bold text-slate-950 dark:text-slate-50 group-hover:text-[#147293] dark:group-hover:text-[#4db8d8] transition leading-snug">
                       {post.data.shortTitle ?? post.data.title}
                     </h3>
                   </div>
-                  <time datetime={post.data.date.toISOString().slice(0, 10)} class="text-xs text-slate-500 shrink-0">
+                  <time datetime={post.data.date.toISOString().slice(0, 10)} class="text-xs text-slate-500 dark:text-slate-400 shrink-0">
                     {formatDate(post.data.date)}
                   </time>
                 </div>
-                <p class="text-sm text-slate-600 leading-relaxed">{post.data.summary}</p>
-                <div class="mt-2.5 text-xs font-semibold text-[#147293] group-hover:underline">
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{post.data.summary}</p>
+                <div class="mt-2.5 text-xs font-semibold text-[#147293] dark:text-[#4db8d8] group-hover:underline">
                   Read more →
                 </div>
               </a>
@@ -194,39 +194,39 @@ const jsonLd = {
 
       <!-- Curated Next Steps (early on mobile, right rail on desktop) -->
       <aside class="lg:col-span-4 order-1 lg:order-2">
-        <div class="pb-3 border-b border-slate-200">
-          <h2 class="text-lg font-bold text-slate-950">Get Started</h2>
+        <div class="pb-3 border-b border-slate-200 dark:border-slate-800">
+          <h2 class="text-lg font-bold text-slate-950 dark:text-slate-50">Get Started</h2>
         </div>
 
-        <div class="divide-y divide-slate-200">
+        <div class="divide-y divide-slate-200 dark:divide-slate-800">
           <div class="py-5">
-            <h3 class="text-sm font-bold text-slate-950">Run your first model</h3>
-            <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+            <h3 class="text-sm font-bold text-slate-950 dark:text-slate-50">Run your first model</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
               Follow a 2-minute walkthrough: write an 8-line model, run it in Clafer IDE or locally, and test a constraint.
             </p>
-            <a href={url('/first-model/')} class="inline-block mt-2 text-xs font-semibold text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">
+            <a href={url('/first-model/')} class="inline-block mt-2 text-xs font-semibold text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">
               Your first model →
             </a>
           </div>
 
           <div class="py-5">
-            <h3 class="text-sm font-bold text-slate-950">Install locally</h3>
-            <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+            <h3 class="text-sm font-bold text-slate-950 dark:text-slate-50">Install locally</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
               Download the standalone Java bundle with Choco4, Alloy, and Z3 built in, plus VS Code, Sublime Text, and agent skills.
             </p>
-            <a href={url('/install/')} class="inline-block mt-2 text-xs font-semibold text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">
+            <a href={url('/install/')} class="inline-block mt-2 text-xs font-semibold text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">
               Installation &amp; tools →
             </a>
           </div>
 
           <div class="py-5">
-            <h3 class="text-sm font-bold text-slate-950">Learn &amp; verify</h3>
-            <p class="text-sm text-slate-600 mt-1 leading-relaxed">
+            <h3 class="text-sm font-bold text-slate-950 dark:text-slate-50">Learn &amp; verify</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
               Browse the syntax cheat sheet, guided examples, backend guides, academic papers, and Lean-verified semantics.
             </p>
             <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold">
-              <a href={url('/documentation/')} class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Documentation →</a>
-              <a href={url('/publications/')} class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Publications →</a>
+              <a href={url('/documentation/')} class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Documentation →</a>
+              <a href={url('/publications/')} class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Publications →</a>
             </div>
           </div>
         </div>

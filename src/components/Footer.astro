@@ -3,8 +3,8 @@ import { GITHUB_ORG_URL } from '../data/site';
 import { url } from '../utils/url';
 ---
 
-<footer class="border-t border-slate-200 bg-slate-50/70">
-  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-600">
+<footer class="border-t border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/60">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-slate-600 dark:text-slate-400">
     <div class="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4">
       <a href={url('/')} class="shrink-0" aria-label="Clafer home">
         <img
@@ -12,24 +12,24 @@ import { url } from '../utils/url';
           alt="Clafer"
           width="84"
           height="22"
-          class="h-5 w-auto block opacity-90"
+          class="h-5 w-auto block opacity-90 dark:brightness-110"
         />
       </a>
       <p class="leading-relaxed">
         Developed at{' '}
-        <a href="https://uwaterloo.ca/wise-lab" target="_blank" rel="noopener noreferrer" class="text-slate-800 hover:text-[#147293] underline decoration-slate-300 underline-offset-2">WISE Lab</a>{' '}
+        <a href="https://uwaterloo.ca/wise-lab" target="_blank" rel="noopener noreferrer" class="text-slate-800 dark:text-slate-200 hover:text-[#147293] dark:hover:text-[#4db8d8] underline decoration-slate-300 dark:decoration-slate-600 underline-offset-2">WISE Lab</a>{' '}
         (University of Waterloo) and the{' '}
-        <a href="https://www.itu.dk" target="_blank" rel="noopener noreferrer" class="text-slate-800 hover:text-[#147293] underline decoration-slate-300 underline-offset-2">MODELS Group</a>{' '}
+        <a href="https://www.itu.dk" target="_blank" rel="noopener noreferrer" class="text-slate-800 dark:text-slate-200 hover:text-[#147293] dark:hover:text-[#4db8d8] underline decoration-slate-300 dark:decoration-slate-600 underline-offset-2">MODELS Group</a>{' '}
         (IT University of Copenhagen).
       </p>
     </div>
 
-    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 shrink-0 text-slate-600">
-      <a href={GITHUB_ORG_URL} target="_blank" rel="noopener noreferrer" class="hover:text-slate-950 transition">GitHub</a>
-      <a href={url('/publications/')} class="hover:text-slate-950 transition">Publications</a>
-      <a href={url('/people/')} class="hover:text-slate-950 transition">People</a>
-      <a href={url('/rss.xml')} class="hover:text-slate-950 transition">RSS</a>
-      <a href={url('/llms.txt')} class="hover:text-slate-950 transition font-mono">llms.txt</a>
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-2 shrink-0 text-slate-600 dark:text-slate-400">
+      <a href={GITHUB_ORG_URL} target="_blank" rel="noopener noreferrer" class="hover:text-slate-950 dark:hover:text-slate-100 transition">GitHub</a>
+      <a href={url('/publications/')} class="hover:text-slate-950 dark:hover:text-slate-100 transition">Publications</a>
+      <a href={url('/people/')} class="hover:text-slate-950 dark:hover:text-slate-100 transition">People</a>
+      <a href={url('/rss.xml')} class="hover:text-slate-950 dark:hover:text-slate-100 transition">RSS</a>
+      <a href={url('/llms.txt')} class="hover:text-slate-950 dark:hover:text-slate-100 transition font-mono">llms.txt</a>
     </div>
   </div>
 </footer>

@@ -9,69 +9,69 @@ import { url } from '../../utils/url';
   activeNav="learn"
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
-    <div class="text-xs font-semibold uppercase tracking-wider text-[#126B8A] mb-2">Learn</div>
-    <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 mb-3">Documentation</h1>
-    <p class="text-base text-slate-600 leading-relaxed max-w-2xl mb-10">
+    <div class="text-xs font-semibold uppercase tracking-wider text-[#126B8A] dark:text-[#4db8d8] mb-2">Learn</div>
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 dark:text-slate-50 mb-3">Documentation</h1>
+    <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mb-10">
       Language references, solver guides, interactive tutorials, and formal semantics. New to Clafer? Start with{' '}
-      <a href={url('/first-model/')} class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Your First Model</a>.
+      <a href={url('/first-model/')} class="text-[#126B8A] dark:text-[#4db8d8] font-medium underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Your First Model</a>.
       Academic papers and theses are listed separately under{' '}
-      <a href={url('/publications/')} class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Publications</a>.
+      <a href={url('/publications/')} class="text-[#126B8A] dark:text-[#4db8d8] font-medium underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Publications</a>.
     </p>
 
     <div class="space-y-10">
       <!-- Language Reference -->
       <section id="language-reference" class="scroll-mt-24">
-        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 pb-2 border-b border-slate-200 mb-1">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 pb-2 border-b border-slate-200 dark:border-slate-800 mb-1">
           Language Reference
-          <a href="#language-reference" class="ml-1.5 text-slate-600 hover:text-[#126B8A] font-normal" aria-label="Link to Language Reference section">#</a>
+          <a href="#language-reference" class="ml-1.5 text-slate-600 dark:text-slate-400 hover:text-[#126B8A] dark:hover:text-[#4db8d8] font-normal" aria-label="Link to Language Reference section">#</a>
         </h2>
-        <dl class="divide-y divide-slate-200 text-sm">
+        <dl class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-            <dt class="font-semibold text-slate-950">
-              <a href="https://github.com/gsdlab/clafer/blob/master/doc/CheatSheet.md" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+            <dt class="font-semibold text-slate-950 dark:text-slate-50">
+              <a href="https://github.com/gsdlab/clafer/blob/master/doc/CheatSheet.md" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                 Clafer Cheat Sheet ↗
               </a>
             </dt>
-            <dd class="sm:col-span-2 text-slate-600">
+            <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
               Complete language commentary with syntax, typing, constraints, and temporal operators.
             </dd>
           </div>
 
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-            <dt class="font-semibold text-slate-950">
-              <a href="https://github.com/gsdlab/clafer/blob/master/doc/CheatSheet.md#backend-compatibility" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+            <dt class="font-semibold text-slate-950 dark:text-slate-50">
+              <a href="https://github.com/gsdlab/clafer/blob/master/doc/CheatSheet.md#backend-compatibility" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                 Backend Compatibility Matrix ↗
               </a>
             </dt>
-            <dd class="sm:col-span-2 text-slate-600">
+            <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
               Feature-by-feature comparison of what Choco4, Alloy, and Z3 solve.
             </dd>
           </div>
 
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-            <dt class="font-semibold text-slate-950">
-              <a href="https://github.com/gsdlab/clafer/blob/master/src/clafer.cf" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+            <dt class="font-semibold text-slate-950 dark:text-slate-50">
+              <a href="https://github.com/gsdlab/clafer/blob/master/src/clafer.cf" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                 Clafer Grammar (.cf) ↗
               </a>
             </dt>
-            <dd class="sm:col-span-2 text-slate-600">
-              Labeled BNF grammar compatible with <a href="https://hackage.haskell.org/package/BNFC" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">BNFC</a>, alongside the generated
-              <a href="https://github.com/gsdlab/clafer/raw/master/doc/clafer.pdf" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">syntax reference PDF ↗</a>.
+            <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
+              Labeled BNF grammar compatible with <a href="https://hackage.haskell.org/package/BNFC" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">BNFC</a>, alongside the generated
+              <a href="https://github.com/gsdlab/clafer/raw/master/doc/clafer.pdf" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">syntax reference PDF ↗</a>.
             </dd>
           </div>
 
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-            <dt class="font-semibold text-slate-950">
-              <a href="https://github.com/gsdlab/clafer/blob/master/doc/initial-value.md" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+            <dt class="font-semibold text-slate-950 dark:text-slate-50">
+              <a href="https://github.com/gsdlab/clafer/blob/master/doc/initial-value.md" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                 Language Design Notes ↗
               </a>
             </dt>
-            <dd class="sm:col-span-2 text-slate-600">
+            <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
               Detailed specifications for
-              <a href="https://github.com/gsdlab/clafer/blob/master/doc/initial-value.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">initial values</a>,
-              <a href="https://github.com/gsdlab/clafer/blob/master/doc/rich-and-core-explicit.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">rich and core explicit models</a>,
-              <a href="https://github.com/gsdlab/clafer/blob/master/doc/static-semantics-errata.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">static errata</a>, and
-              <a href="https://github.com/gsdlab/clafer/blob/master/doc/temporal-semantics-errata.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">temporal errata</a>.
+              <a href="https://github.com/gsdlab/clafer/blob/master/doc/initial-value.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">initial values</a>,
+              <a href="https://github.com/gsdlab/clafer/blob/master/doc/rich-and-core-explicit.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">rich and core explicit models</a>,
+              <a href="https://github.com/gsdlab/clafer/blob/master/doc/static-semantics-errata.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">static errata</a>, and
+              <a href="https://github.com/gsdlab/clafer/blob/master/doc/temporal-semantics-errata.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">temporal errata</a>.
             </dd>
           </div>
         </dl>
@@ -79,40 +79,40 @@ import { url } from '../../utils/url';
 
       <!-- Tutorials & Learning -->
       <section id="tutorials" class="scroll-mt-24">
-        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 pb-2 border-b border-slate-200 mb-1">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 pb-2 border-b border-slate-200 dark:border-slate-800 mb-1">
           Interactive Tutorials &amp; Learning
-          <a href="#tutorials" class="ml-1.5 text-slate-600 hover:text-[#126B8A] font-normal" aria-label="Link to Interactive Tutorials section">#</a>
+          <a href="#tutorials" class="ml-1.5 text-slate-600 dark:text-slate-400 hover:text-[#126B8A] dark:hover:text-[#4db8d8] font-normal" aria-label="Link to Interactive Tutorials section">#</a>
         </h2>
-        <dl class="divide-y divide-slate-200 text-sm">
+        <dl class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-            <dt class="font-semibold text-slate-950">
-              <a href="https://wiselab.uwaterloo.ca/modelwiki/" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+            <dt class="font-semibold text-slate-950 dark:text-slate-50">
+              <a href="https://wiselab.uwaterloo.ca/modelwiki/" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                 Clafer Model Wiki ↗
               </a>
             </dt>
-            <dd class="sm:col-span-2 text-slate-600">
+            <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
               Concept modeling tutorials, feature modeling guidelines, graph reachability, modeling patterns, and usage scenarios.
             </dd>
           </div>
 
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-            <dt class="font-semibold text-slate-950">
-              <a href="https://wiselab.uwaterloo.ca/railwaywiki/" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+            <dt class="font-semibold text-slate-950 dark:text-slate-50">
+              <a href="https://wiselab.uwaterloo.ca/railwaywiki/" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                 Train Station Layout (Railway Wiki) ↗
               </a>
             </dt>
-            <dd class="sm:col-span-2 text-slate-600">
+            <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
               Three-layer variability domain engineering case study in executable Clafer.
             </dd>
           </div>
 
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-            <dt class="font-semibold text-slate-950">
-              <a href="https://wiselab.uwaterloo.ca/trafficlightswiki/" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+            <dt class="font-semibold text-slate-950 dark:text-slate-50">
+              <a href="https://wiselab.uwaterloo.ca/trafficlightswiki/" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                 Traffic Lights Domain Tutorial ↗
               </a>
             </dt>
-            <dd class="sm:col-span-2 text-slate-600">
+            <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
               Step-by-step domain and behavioral modeling tutorial.
             </dd>
           </div>
@@ -121,51 +121,51 @@ import { url } from '../../utils/url';
 
       <!-- Solvers & Toolchain Guides -->
       <section id="solvers-and-toolchains" class="scroll-mt-24">
-        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 pb-2 border-b border-slate-200 mb-1">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 pb-2 border-b border-slate-200 dark:border-slate-800 mb-1">
           Solvers &amp; Toolchain Guides
-          <a href="#solvers-and-toolchains" class="ml-1.5 text-slate-600 hover:text-[#126B8A] font-normal" aria-label="Link to Solvers and Toolchain Guides section">#</a>
+          <a href="#solvers-and-toolchains" class="ml-1.5 text-slate-600 dark:text-slate-400 hover:text-[#126B8A] dark:hover:text-[#4db8d8] font-normal" aria-label="Link to Solvers and Toolchain Guides section">#</a>
         </h2>
-        <dl class="divide-y divide-slate-200 text-sm">
+        <dl class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-            <dt class="font-semibold text-slate-950">
-              <a href="https://github.com/gsdlab/chocosolver/blob/master/z3/README.md" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+            <dt class="font-semibold text-slate-950 dark:text-slate-50">
+              <a href="https://github.com/gsdlab/chocosolver/blob/master/z3/README.md" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                 Z3 Backend Guide ↗
               </a>
             </dt>
-            <dd class="sm:col-span-2 text-slate-600">
+            <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
               Using <code>clafersg --backend z3</code> for unbounded integers, exact reals and decimals, IEEE 754 doubles, strings, and temporal optimization.
             </dd>
           </div>
 
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-            <dt class="font-semibold text-slate-950">
-              <a href="https://github.com/gsdlab/chocosolver/blob/master/MIGRATING_TO_JAVA.md" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+            <dt class="font-semibold text-slate-950 dark:text-slate-50">
+              <a href="https://github.com/gsdlab/chocosolver/blob/master/MIGRATING_TO_JAVA.md" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                 Migrating to the Java Toolchain ↗
               </a>
             </dt>
-            <dd class="sm:col-span-2 text-slate-600">
+            <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
               Transitioning from the legacy Haskell compiler + Alloy/Choco pipeline to the unified Java <code>claferc</code> and <code>clafersg</code> toolchain.
             </dd>
           </div>
 
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-            <dt class="font-semibold text-slate-950">
-              <a href="https://github.com/gsdlab/chocosolver/blob/master/solver/src/test/benchmark/backends/README.md" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+            <dt class="font-semibold text-slate-950 dark:text-slate-50">
+              <a href="https://github.com/gsdlab/chocosolver/blob/master/solver/src/test/benchmark/backends/README.md" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                 Backend Benchmarks ↗
               </a>
             </dt>
-            <dd class="sm:col-span-2 text-slate-600">
+            <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
               Performance comparisons across Z3, Choco4, and Alloy backends on structural, arithmetic, optimization, and temporal workloads.
             </dd>
           </div>
 
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-            <dt class="font-semibold text-slate-950">
-              <a href="https://gsdlab.github.io/chocosolver/" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+            <dt class="font-semibold text-slate-950 dark:text-slate-50">
+              <a href="https://gsdlab.github.io/chocosolver/" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                 Java API (Javadoc) ↗
               </a>
             </dt>
-            <dd class="sm:col-span-2 text-slate-600">
+            <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
               API documentation for embedding the Java compiler and solver backends programmatically.
             </dd>
           </div>
@@ -174,31 +174,31 @@ import { url } from '../../utils/url';
 
       <!-- Formal Verification -->
       <section id="formal-verification" class="scroll-mt-24">
-        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 pb-2 border-b border-slate-200 mb-1">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 pb-2 border-b border-slate-200 dark:border-slate-800 mb-1">
           Formal Semantics &amp; Verification
-          <a href="#formal-verification" class="ml-1.5 text-slate-600 hover:text-[#126B8A] font-normal" aria-label="Link to Formal Verification section">#</a>
+          <a href="#formal-verification" class="ml-1.5 text-slate-600 dark:text-slate-400 hover:text-[#126B8A] dark:hover:text-[#4db8d8] font-normal" aria-label="Link to Formal Verification section">#</a>
         </h2>
-        <dl class="divide-y divide-slate-200 text-sm">
+        <dl class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-            <dt class="font-semibold text-slate-950">
-              <a href="https://github.com/gsdlab/clafer-semantics" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+            <dt class="font-semibold text-slate-950 dark:text-slate-50">
+              <a href="https://github.com/gsdlab/clafer-semantics" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                 Clafer Semantics (Lean 4 / Bend 2) ↗
               </a>
             </dt>
-            <dd class="sm:col-span-2 text-slate-600">
+            <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
               Machine-checked structural and behavioral semantics with
-              <a href="https://github.com/gsdlab/clafer-semantics/blob/main/docs/structure-and-behavior.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">structure &amp; behavior notes</a> and
-              <a href="https://github.com/gsdlab/clafer-semantics/blob/main/docs/proved-properties.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">proved properties</a>.
+              <a href="https://github.com/gsdlab/clafer-semantics/blob/main/docs/structure-and-behavior.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">structure &amp; behavior notes</a> and
+              <a href="https://github.com/gsdlab/clafer-semantics/blob/main/docs/proved-properties.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">proved properties</a>.
             </dd>
           </div>
 
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-            <dt class="font-semibold text-slate-950">
-              <a href="https://github.com/gsdlab/clafer-compiler-lean" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+            <dt class="font-semibold text-slate-950 dark:text-slate-50">
+              <a href="https://github.com/gsdlab/clafer-compiler-lean" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                 Verified Compiler (Lean 4) ↗
               </a>
             </dt>
-            <dd class="sm:col-span-2 text-slate-600">
+            <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
               Structural Clafer-to-Alloy compiler in Lean 4 with machine-checked semantics preservation proofs.
             </dd>
           </div>

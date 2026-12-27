@@ -32,6 +32,48 @@ const canonicalUrl = new URL(canonicalPath ? url(canonicalPath) : Astro.url.path
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      (() => {
+        const key = 'clafer-theme';
+        const root = document.documentElement;
+        const mql = window.matchMedia('(prefers-color-scheme: dark)');
+
+        function readMode() {
+          try {
+            const v = localStorage.getItem(key);
+            return v === 'light' || v === 'dark' ? v : 'system';
+          } catch {
+            return 'system';
+          }
+        }
+
+        function apply(mode) {
+          const resolved = mode === 'system' ? (mql.matches ? 'dark' : 'light') : mode;
+          root.dataset.themeMode = mode;
+          root.dataset.theme = resolved;
+          return resolved;
+        }
+
+        apply(readMode());
+
+        // Keep theme synced when following system or updated in another tab
+        mql.addEventListener('change', () => {
+          if (root.dataset.themeMode === 'system') {
+            apply('system');
+            document.dispatchEvent(new CustomEvent('clafer-theme-change', { detail: { mode: 'system' } }));
+          }
+        });
+
+        window.addEventListener('storage', (e) => {
+          if (e.key !== key) return;
+          const mode = readMode();
+          apply(mode);
+          document.dispatchEvent(new CustomEvent('clafer-theme-change', { detail: { mode } }));
+        });
+      })();
+    </script>
+    <noscript><style>[data-theme-toggle]{display:none!important}</style></noscript>
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
@@ -64,7 +106,7 @@ const canonicalUrl = new URL(canonicalPath ? url(canonicalPath) : Astro.url.path
       <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     )}
   </head>
-  <body class="min-h-screen flex flex-col bg-white text-slate-900">
+  <body class="min-h-screen flex flex-col bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <Header activeNav={activeNav} />
     <main id="main-content" tabindex="-1" class="flex-1 focus:outline-none">

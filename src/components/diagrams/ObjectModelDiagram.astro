@@ -28,11 +28,12 @@ const positions = Object.fromEntries(objects.map((object, i) => [object.name, {
   class={className}
 >
   <style>
-    .object-box { fill: #ffffff; stroke: #0f172a; stroke-width: 1.5; }
-    .object-link { stroke: #0f172a; stroke-width: 1.4; }
+    .object-box { fill: var(--diagram-box-fill, #ffffff); stroke: var(--diagram-stroke, #0f172a); stroke-width: 1.5; }
+    .object-link { stroke: var(--diagram-stroke, #0f172a); stroke-width: 1.4; }
+    .object-diamond { fill: var(--diagram-stroke, #0f172a); }
     .object-label, .object-value, .object-role {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      fill: #0f172a;
+      fill: var(--diagram-text, #0f172a);
     }
     .object-label { font-size: 14px; font-weight: 600; text-anchor: middle; text-decoration: underline; }
     .object-value { font-size: 13px; text-anchor: middle; }
@@ -61,7 +62,7 @@ const positions = Object.fromEntries(objects.map((object, i) => [object.name, {
     const bottom = positions[object.name].y;
     return (
       <g>
-        <polygon points={`110,${top} 105,${top + 7} 110,${top + 14} 115,${top + 7}`} fill="#0f172a" />
+        <polygon points={`110,${top} 105,${top + 7} 110,${top + 14} 115,${top + 7}`} class="object-diamond" />
         <line x1="110" y1={top + 14} x2="110" y2={bottom} class="object-link" />
         <polyline points={`105,${top + 21} 110,${top + 14} 115,${top + 21}`} class="object-link" />
         <polyline points={`105,${bottom - 7} 110,${bottom} 115,${bottom - 7}`} class="object-link" />

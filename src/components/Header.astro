@@ -1,6 +1,7 @@
 ---
 import { ONLINE_APPS, ONLINE_WIKIS_AND_CASES, GITHUB_ORG_URL } from '../data/site';
 import { url } from '../utils/url';
+import ThemeToggle from './ThemeToggle.astro';
 
 interface Props {
   activeNav?: 'home' | 'learn' | 'install' | 'releases' | 'people';
@@ -37,7 +38,7 @@ const learnItems = [
 ];
 ---
 
-<header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+<header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-950/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
     <!-- Left: Logo + Desktop Nav -->
     <div class="flex items-center gap-7 min-w-0">
@@ -47,30 +48,30 @@ const learnItems = [
           alt="Clafer"
           width="114"
           height="30"
-          class="h-7 w-auto block"
+          class="h-7 w-auto block dark:brightness-110"
         />
       </a>
 
-      <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-700" aria-label="Primary">
+      <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-700 dark:text-slate-300" aria-label="Primary">
         <!-- Online Tools Disclosure (works natively without JS via <details>) -->
         <details class="relative group" data-nav-disclosure="tools">
           <summary
-            class="nav-summary px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-950 transition inline-flex items-center gap-1 cursor-pointer select-none"
+            class="nav-summary px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-950 dark:hover:bg-slate-800 dark:hover:text-white transition inline-flex items-center gap-1 cursor-pointer select-none"
             aria-controls="nav-panel-tools"
           >
             <span>Online Tools</span>
-            <svg class="w-3.5 h-3.5 text-slate-600 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <svg class="w-3.5 h-3.5 text-slate-600 dark:text-slate-400 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
             </svg>
           </summary>
 
           <div
             id="nav-panel-tools"
-            class="absolute left-0 top-full mt-2 w-[540px] max-w-[92vw] max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl p-4 z-50"
+            class="absolute left-0 top-full mt-2 w-[540px] max-w-[92vw] max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl p-4 z-50"
           >
             <div class="grid grid-cols-2 gap-5">
               <div>
-                <div class="text-xs font-semibold uppercase tracking-wider text-slate-600 px-2 mb-2">
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 px-2 mb-2">
                   Web Applications
                 </div>
                 <div class="space-y-1">
@@ -79,22 +80,22 @@ const learnItems = [
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="block p-2 rounded-lg hover:bg-slate-50 transition group/item"
+                      class="block p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/70 transition group/item"
                     >
                       <div class="flex items-center justify-between gap-2">
-                        <span class="text-sm font-semibold text-slate-900 group-hover/item:text-[#126B8A] underline decoration-slate-300 underline-offset-2">
+                        <span class="text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover/item:text-[#126B8A] dark:group-hover/item:text-[#4db8d8] underline decoration-slate-300 dark:decoration-slate-600 underline-offset-2">
                           {item.name}
                         </span>
-                        <span class="text-xs text-slate-600 group-hover/item:text-[#126B8A]" aria-hidden="true">↗</span>
+                        <span class="text-xs text-slate-600 dark:text-slate-400 group-hover/item:text-[#126B8A] dark:group-hover/item:text-[#4db8d8]" aria-hidden="true">↗</span>
                       </div>
-                      <p class="text-xs text-slate-600 mt-0.5 leading-snug">{item.description}</p>
+                      <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5 leading-snug">{item.description}</p>
                     </a>
                   ))}
                 </div>
               </div>
 
               <div>
-                <div class="text-xs font-semibold uppercase tracking-wider text-slate-600 px-2 mb-2">
+                <div class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 px-2 mb-2">
                   Wikis &amp; Case Studies
                 </div>
                 <div class="space-y-1">
@@ -103,15 +104,15 @@ const learnItems = [
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="block p-2 rounded-lg hover:bg-slate-50 transition group/item"
+                      class="block p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/70 transition group/item"
                     >
                       <div class="flex items-center justify-between gap-2">
-                        <span class="text-sm font-semibold text-slate-900 group-hover/item:text-[#126B8A] underline decoration-slate-300 underline-offset-2">
+                        <span class="text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover/item:text-[#126B8A] dark:group-hover/item:text-[#4db8d8] underline decoration-slate-300 dark:decoration-slate-600 underline-offset-2">
                           {item.name}
                         </span>
-                        <span class="text-xs text-slate-600 group-hover/item:text-[#126B8A]" aria-hidden="true">↗</span>
+                        <span class="text-xs text-slate-600 dark:text-slate-400 group-hover/item:text-[#126B8A] dark:group-hover/item:text-[#4db8d8]" aria-hidden="true">↗</span>
                       </div>
-                      <p class="text-xs text-slate-600 mt-0.5 leading-snug">{item.description}</p>
+                      <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5 leading-snug">{item.description}</p>
                     </a>
                   ))}
                 </div>
@@ -124,31 +125,31 @@ const learnItems = [
         <details class="relative group" data-nav-disclosure="learn">
           <summary
             class:list={[
-              'nav-summary px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-950 transition inline-flex items-center gap-1 cursor-pointer select-none',
-              activeNav === 'learn' && 'text-slate-950 font-semibold',
+              'nav-summary px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-950 dark:hover:bg-slate-800 dark:hover:text-white transition inline-flex items-center gap-1 cursor-pointer select-none',
+              activeNav === 'learn' && 'text-slate-950 dark:text-white font-semibold',
             ]}
             aria-controls="nav-panel-learn"
           >
             <span>Learn</span>
-            <svg class="w-3.5 h-3.5 text-slate-600 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <svg class="w-3.5 h-3.5 text-slate-600 dark:text-slate-400 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
             </svg>
           </summary>
 
           <div
             id="nav-panel-learn"
-            class="absolute left-0 top-full mt-2 w-80 max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-xl p-3 z-50"
+            class="absolute left-0 top-full mt-2 w-80 max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-xl p-3 z-50"
           >
             <div class="space-y-1">
               {learnItems.map((item) => (
                 <a
                   href={item.href}
-                  class="block p-2 rounded-lg hover:bg-slate-50 transition group/item"
+                  class="block p-2 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/70 transition group/item"
                 >
-                  <div class="text-sm font-semibold text-slate-900 group-hover/item:text-[#126B8A] underline decoration-slate-300 underline-offset-2">
+                  <div class="text-sm font-semibold text-slate-900 dark:text-slate-100 group-hover/item:text-[#126B8A] dark:group-hover/item:text-[#4db8d8] underline decoration-slate-300 dark:decoration-slate-600 underline-offset-2">
                     {item.label}
                   </div>
-                  <p class="text-xs text-slate-600 mt-0.5 leading-snug">{item.desc}</p>
+                  <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5 leading-snug">{item.desc}</p>
                 </a>
               ))}
             </div>
@@ -159,8 +160,8 @@ const learnItems = [
           href={url('/install/')}
           aria-current={activeNav === 'install' ? 'page' : undefined}
           class:list={[
-            'px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-950 transition',
-            activeNav === 'install' && 'text-slate-950 font-semibold',
+            'px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-950 dark:hover:bg-slate-800 dark:hover:text-white transition',
+            activeNav === 'install' && 'text-slate-950 dark:text-white font-semibold',
           ]}
         >
           Install
@@ -170,8 +171,8 @@ const learnItems = [
           href={url('/releases/')}
           aria-current={activeNav === 'releases' ? 'page' : undefined}
           class:list={[
-            'px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-950 transition',
-            activeNav === 'releases' && 'text-slate-950 font-semibold',
+            'px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-950 dark:hover:bg-slate-800 dark:hover:text-white transition',
+            activeNav === 'releases' && 'text-slate-950 dark:text-white font-semibold',
           ]}
         >
           Releases
@@ -181,8 +182,8 @@ const learnItems = [
           href={url('/people/')}
           aria-current={activeNav === 'people' ? 'page' : undefined}
           class:list={[
-            'px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-950 transition',
-            activeNav === 'people' && 'text-slate-950 font-semibold',
+            'px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-950 dark:hover:bg-slate-800 dark:hover:text-white transition',
+            activeNav === 'people' && 'text-slate-950 dark:text-white font-semibold',
           ]}
         >
           People
@@ -190,14 +191,16 @@ const learnItems = [
       </nav>
     </div>
 
-    <!-- Right: GitHub + Primary CTA + Mobile Disclosure Menu -->
+    <!-- Right: Theme Toggle + GitHub + Primary CTA + Mobile Disclosure Menu -->
     <div class="flex items-center gap-2 shrink-0">
+      <ThemeToggle variant="icon" class="hidden sm:inline-flex" />
+
       <a
         href={GITHUB_ORG_URL}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Clafer on GitHub"
-        class="hidden md:inline-flex p-2 rounded-lg text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition"
+        class="hidden md:inline-flex p-2 rounded-lg text-slate-700 hover:text-slate-950 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800 transition"
       >
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
@@ -208,7 +211,7 @@ const learnItems = [
         href="https://wiselab.uwaterloo.ca/claferide/"
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-white bg-[#126B8A] hover:bg-[#0E5670] transition"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold text-white bg-[#126B8A] hover:bg-[#0E5670] dark:hover:bg-[#157a9c] transition"
       >
         <span>Try Clafer IDE</span>
         <span aria-hidden="true">↗</span>
@@ -217,7 +220,7 @@ const learnItems = [
       <!-- Mobile Navigation Disclosure (works natively without JS via <details>) -->
       <details class="md:hidden" data-nav-disclosure="mobile">
         <summary
-          class="nav-summary p-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-100 cursor-pointer list-none"
+          class="nav-summary p-2 rounded-lg border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer list-none"
           aria-label="Toggle navigation menu"
           aria-controls="mobileMenuPanel"
         >
@@ -229,35 +232,40 @@ const learnItems = [
         <nav
           id="mobileMenuPanel"
           aria-label="Mobile navigation"
-          class="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-slate-200 bg-white shadow-lg px-4 py-5 space-y-5 text-sm z-50"
+          class="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-lg px-4 py-5 space-y-5 text-sm z-50"
         >
+          <div class="sm:hidden" data-theme-toggle>
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Theme</div>
+            <ThemeToggle variant="labeled" />
+          </div>
+
           <div>
-            <div class="text-xs font-semibold uppercase tracking-wider text-slate-600 mb-2">Online Tools</div>
-            <div class="divide-y divide-slate-100 border-y border-slate-100">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Online Tools</div>
+            <div class="divide-y divide-slate-100 dark:divide-slate-800 border-y border-slate-100 dark:border-slate-800">
               {[...ONLINE_APPS, ...ONLINE_WIKIS_AND_CASES].map((item) => (
                 <a
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="flex items-center justify-between py-2.5 text-slate-900 hover:text-[#126B8A]"
+                  class="flex items-center justify-between py-2.5 text-slate-900 dark:text-slate-100 hover:text-[#126B8A] dark:hover:text-[#4db8d8]"
                 >
-                  <span class="font-medium underline decoration-slate-300 underline-offset-2">{item.name}</span>
-                  <span class="text-xs text-slate-600" aria-hidden="true">↗</span>
+                  <span class="font-medium underline decoration-slate-300 dark:decoration-slate-600 underline-offset-2">{item.name}</span>
+                  <span class="text-xs text-slate-600 dark:text-slate-400" aria-hidden="true">↗</span>
                 </a>
               ))}
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-y-2.5 gap-x-4 font-medium text-slate-900">
-            <a href={url('/first-model/')} class="py-1 underline decoration-slate-300 underline-offset-2 hover:text-[#126B8A]">Your First Model</a>
-            <a href={url('/about/')} class="py-1 underline decoration-slate-300 underline-offset-2 hover:text-[#126B8A]">About Clafer</a>
-            <a href={url('/examples/')} class="py-1 underline decoration-slate-300 underline-offset-2 hover:text-[#126B8A]">Examples</a>
-            <a href={url('/documentation/')} class="py-1 underline decoration-slate-300 underline-offset-2 hover:text-[#126B8A]">Documentation</a>
-            <a href={url('/publications/')} class="py-1 underline decoration-slate-300 underline-offset-2 hover:text-[#126B8A]">Publications</a>
-            <a href={url('/install/')} class="py-1 underline decoration-slate-300 underline-offset-2 hover:text-[#126B8A]">Install</a>
-            <a href={url('/releases/')} class="py-1 underline decoration-slate-300 underline-offset-2 hover:text-[#126B8A]">Releases</a>
-            <a href={url('/people/')} class="py-1 underline decoration-slate-300 underline-offset-2 hover:text-[#126B8A]">People</a>
-            <a href={GITHUB_ORG_URL} target="_blank" rel="noopener noreferrer" class="py-1 underline decoration-slate-300 underline-offset-2 hover:text-[#126B8A]">GitHub ↗</a>
+          <div class="grid grid-cols-2 gap-y-2.5 gap-x-4 font-medium text-slate-900 dark:text-slate-100">
+            <a href={url('/first-model/')} class="py-1 underline decoration-slate-300 dark:decoration-slate-600 underline-offset-2 hover:text-[#126B8A] dark:hover:text-[#4db8d8]">Your First Model</a>
+            <a href={url('/about/')} class="py-1 underline decoration-slate-300 dark:decoration-slate-600 underline-offset-2 hover:text-[#126B8A] dark:hover:text-[#4db8d8]">About Clafer</a>
+            <a href={url('/examples/')} class="py-1 underline decoration-slate-300 dark:decoration-slate-600 underline-offset-2 hover:text-[#126B8A] dark:hover:text-[#4db8d8]">Examples</a>
+            <a href={url('/documentation/')} class="py-1 underline decoration-slate-300 dark:decoration-slate-600 underline-offset-2 hover:text-[#126B8A] dark:hover:text-[#4db8d8]">Documentation</a>
+            <a href={url('/publications/')} class="py-1 underline decoration-slate-300 dark:decoration-slate-600 underline-offset-2 hover:text-[#126B8A] dark:hover:text-[#4db8d8]">Publications</a>
+            <a href={url('/install/')} class="py-1 underline decoration-slate-300 dark:decoration-slate-600 underline-offset-2 hover:text-[#126B8A] dark:hover:text-[#4db8d8]">Install</a>
+            <a href={url('/releases/')} class="py-1 underline decoration-slate-300 dark:decoration-slate-600 underline-offset-2 hover:text-[#126B8A] dark:hover:text-[#4db8d8]">Releases</a>
+            <a href={url('/people/')} class="py-1 underline decoration-slate-300 dark:decoration-slate-600 underline-offset-2 hover:text-[#126B8A] dark:hover:text-[#4db8d8]">People</a>
+            <a href={GITHUB_ORG_URL} target="_blank" rel="noopener noreferrer" class="py-1 underline decoration-slate-300 dark:decoration-slate-600 underline-offset-2 hover:text-[#126B8A] dark:hover:text-[#4db8d8]">GitHub ↗</a>
           </div>
         </nav>
       </details>
@@ -267,6 +275,40 @@ const learnItems = [
 
 <script is:inline>
   (() => {
+    const key = 'clafer-theme';
+    const root = document.documentElement;
+    const mql = window.matchMedia('(prefers-color-scheme: dark)');
+    const themeBtns = Array.from(document.querySelectorAll('[data-theme-option]'));
+
+    function syncThemeButtons(mode) {
+      themeBtns.forEach((btn) => {
+        btn.setAttribute('aria-pressed', String(btn.getAttribute('data-theme-option') === mode));
+      });
+    }
+
+    function setThemeMode(mode) {
+      const normalized = mode === 'light' || mode === 'dark' ? mode : 'system';
+      try {
+        if (normalized === 'system') localStorage.removeItem(key);
+        else localStorage.setItem(key, normalized);
+      } catch {}
+      root.dataset.themeMode = normalized;
+      root.dataset.theme = normalized === 'system' ? (mql.matches ? 'dark' : 'light') : normalized;
+      syncThemeButtons(normalized);
+    }
+
+    syncThemeButtons(root.dataset.themeMode || 'system');
+
+    themeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setThemeMode(btn.getAttribute('data-theme-option'));
+      });
+    });
+
+    document.addEventListener('clafer-theme-change', (e) => {
+      syncThemeButtons(e.detail?.mode || root.dataset.themeMode || 'system');
+    });
+
     const disclosures = Array.from(document.querySelectorAll('details[data-nav-disclosure]'));
 
     function closeDisclosure(details, restoreFocus) {

@@ -5,16 +5,16 @@ import { url } from '../utils/url';
 
 <BaseLayout title="Page Not Found" noindex>
   <div class="max-w-xl mx-auto px-4 sm:px-6 py-24 text-center">
-    <div class="font-mono text-sm font-semibold text-[#147293] mb-2">404</div>
-    <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 mb-3">Page not found</h1>
-    <p class="text-sm text-slate-600 mb-8">
+    <div class="font-mono text-sm font-semibold text-[#147293] dark:text-[#4db8d8] mb-2">404</div>
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 dark:text-slate-50 mb-3">Page not found</h1>
+    <p class="text-sm text-slate-600 dark:text-slate-400 mb-8">
       The page you are looking for may have moved or no longer exists.
     </p>
     <div class="flex flex-wrap items-center justify-center gap-3">
-      <a href={url('/')} class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#126B8A] hover:bg-[#0E5670] transition">
+      <a href={url('/')} class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-[#126B8A] hover:bg-[#0E5670] dark:hover:bg-[#157a9c] transition">
         Go home
       </a>
-      <a href={url('/releases/')} class="px-4 py-2 rounded-lg text-sm font-semibold border border-slate-300 text-slate-700 hover:bg-slate-50 transition">
+      <a href={url('/releases/')} class="px-4 py-2 rounded-lg text-sm font-semibold border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
         Browse releases
       </a>
     </div>

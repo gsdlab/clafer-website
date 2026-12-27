@@ -103,34 +103,34 @@ const thirdParty: Person[] = [
   activeNav="people"
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
-    <div class="text-xs font-semibold uppercase tracking-wider text-[#147293] mb-2">Team</div>
-    <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 mb-3">People</h1>
-    <p class="text-base text-slate-600 leading-relaxed max-w-2xl mb-10">
+    <div class="text-xs font-semibold uppercase tracking-wider text-[#147293] dark:text-[#4db8d8] mb-2">Team</div>
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 dark:text-slate-50 mb-3">People</h1>
+    <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mb-10">
       Clafer was created and is developed through an ongoing collaboration between the University of Waterloo and the IT University of Copenhagen.
     </p>
 
     <div class="space-y-12">
       <!-- Waterloo -->
       <section>
-        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 pb-2 border-b border-slate-200 mb-1">
-          <a href="https://uwaterloo.ca/wise-lab" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">WISE Lab</a>{' '}
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 pb-2 border-b border-slate-200 dark:border-slate-800 mb-1">
+          <a href="https://uwaterloo.ca/wise-lab" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">WISE Lab</a>{' '}
           (formerly{' '}
-          <a href="https://gsd.uwaterloo.ca/" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">GSD Lab</a>)
+          <a href="https://gsd.uwaterloo.ca/" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">GSD Lab</a>)
           — University of Waterloo
         </h2>
-        <dl class="divide-y divide-slate-200 text-sm">
+        <dl class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
           {waterlooPeople.map((p) => (
             <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-              <dt class="font-semibold text-slate-950">
+              <dt class="font-semibold text-slate-950 dark:text-slate-50">
                 {p.href ? (
-                  <a href={p.href} target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+                  <a href={p.href} target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                     {p.name}
                   </a>
                 ) : (
                   p.name
                 )}
               </dt>
-              <dd class="sm:col-span-2 text-slate-600">{p.role}</dd>
+              <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">{p.role}</dd>
             </div>
           ))}
         </dl>
@@ -138,23 +138,23 @@ const thirdParty: Person[] = [
 
       <!-- ITU Copenhagen -->
       <section>
-        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 pb-2 border-b border-slate-200 mb-1">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 pb-2 border-b border-slate-200 dark:border-slate-800 mb-1">
           MODELS Group —{' '}
-          <a href="https://www.itu.dk/" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">IT University of Copenhagen</a>
+          <a href="https://www.itu.dk/" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">IT University of Copenhagen</a>
         </h2>
-        <dl class="divide-y divide-slate-200 text-sm">
+        <dl class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
           {ituPeople.map((p) => (
             <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-              <dt class="font-semibold text-slate-950">
+              <dt class="font-semibold text-slate-950 dark:text-slate-50">
                 {p.href ? (
-                  <a href={p.href} target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+                  <a href={p.href} target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                     {p.name}
                   </a>
                 ) : (
                   p.name
                 )}
               </dt>
-              <dd class="sm:col-span-2 text-slate-600">{p.role}</dd>
+              <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">{p.role}</dd>
             </div>
           ))}
         </dl>
@@ -162,32 +162,32 @@ const thirdParty: Person[] = [
 
       <!-- Third-Party Contributors -->
       <section>
-        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 pb-2 border-b border-slate-200 mb-1">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 pb-2 border-b border-slate-200 dark:border-slate-800 mb-1">
           Third-Party Contributors
         </h2>
-        <dl class="divide-y divide-slate-200 text-sm">
+        <dl class="divide-y divide-slate-200 dark:divide-slate-800 text-sm">
           {thirdParty.map((p) => (
             <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-              <dt class="font-semibold text-slate-950">
-                <a href={p.href} target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+              <dt class="font-semibold text-slate-950 dark:text-slate-50">
+                <a href={p.href} target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                   {p.name}
                 </a>
               </dt>
-              <dd class="sm:col-span-2 text-slate-600">{p.role}</dd>
+              <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">{p.role}</dd>
             </div>
           ))}
         </dl>
       </section>
 
       <!-- Acknowledgements -->
-      <section class="pt-2 border-t border-slate-200 text-sm text-slate-600">
-        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-2">Acknowledgements</h2>
+      <section class="pt-2 border-t border-slate-200 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-400">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Acknowledgements</h2>
         <p class="leading-relaxed">
           We would like to thank{' '}
-          <a href="https://gsd.uwaterloo.ca/j25ross.html" target="_blank" rel="noopener noreferrer" class="text-slate-900 hover:text-[#147293] underline decoration-slate-300 underline-offset-2">Jordan Ross</a>,{' '}
-          <a href="https://gsd.uwaterloo.ca/lpassos.html" target="_blank" rel="noopener noreferrer" class="text-slate-900 hover:text-[#147293] underline decoration-slate-300 underline-offset-2">Leonardo Passos</a>,{' '}
-          <a href="https://gsd.uwaterloo.ca/mnovakovic.html" target="_blank" rel="noopener noreferrer" class="text-slate-900 hover:text-[#147293] underline decoration-slate-300 underline-offset-2">Marko Novakovic</a>, and{' '}
-          <a href="https://gsd.uwaterloo.ca/dzayan.html" target="_blank" rel="noopener noreferrer" class="text-slate-900 hover:text-[#147293] underline decoration-slate-300 underline-offset-2">Dina Zayan</a>{' '}
+          <a href="https://gsd.uwaterloo.ca/j25ross.html" target="_blank" rel="noopener noreferrer" class="text-slate-900 dark:text-slate-100 hover:text-[#147293] dark:hover:text-[#4db8d8] underline decoration-slate-300 dark:decoration-slate-600 underline-offset-2">Jordan Ross</a>,{' '}
+          <a href="https://gsd.uwaterloo.ca/lpassos.html" target="_blank" rel="noopener noreferrer" class="text-slate-900 dark:text-slate-100 hover:text-[#147293] dark:hover:text-[#4db8d8] underline decoration-slate-300 dark:decoration-slate-600 underline-offset-2">Leonardo Passos</a>,{' '}
+          <a href="https://gsd.uwaterloo.ca/mnovakovic.html" target="_blank" rel="noopener noreferrer" class="text-slate-900 dark:text-slate-100 hover:text-[#147293] dark:hover:text-[#4db8d8] underline decoration-slate-300 dark:decoration-slate-600 underline-offset-2">Marko Novakovic</a>, and{' '}
+          <a href="https://gsd.uwaterloo.ca/dzayan.html" target="_blank" rel="noopener noreferrer" class="text-slate-900 dark:text-slate-100 hover:text-[#147293] dark:hover:text-[#4db8d8] underline decoration-slate-300 dark:decoration-slate-600 underline-offset-2">Dina Zayan</a>{' '}
           for their contributions to Clafer language design and development.
         </p>
       </section>

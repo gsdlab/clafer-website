@@ -1,6 +1,6 @@
 ---
 import { Code } from 'astro:components';
-import { claferLang } from '../../grammars/clafer';
+import { claferLang, claferCodeThemes } from '../../grammars/clafer';
 import CopyableCode from '../../components/CopyableCode.astro';
 import DiagramPreview from '../../components/DiagramPreview.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -16,39 +16,39 @@ import { url } from '../../utils/url';
   activeNav="learn"
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
-    <div class="text-xs font-semibold uppercase tracking-wider text-[#126B8A] mb-2">Quickstart</div>
-    <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 mb-3">Your First Model</h1>
-    <p class="text-base text-slate-600 leading-relaxed max-w-2xl mb-8">
+    <div class="text-xs font-semibold uppercase tracking-wider text-[#126B8A] dark:text-[#4db8d8] mb-2">Quickstart</div>
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 dark:text-slate-50 mb-3">Your First Model</h1>
+    <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mb-8">
       Go from zero to a solved Clafer model in two minutes—either in your browser or with the local Java CLI bundle.
     </p>
 
     <!-- Intended question -->
-    <div class="border-l-2 border-[#126B8A] pl-4 py-1 mb-10 text-base text-slate-700">
-      <strong class="text-slate-950">Question we're answering:</strong> {FIRST_MODEL_GUIDE.question}
+    <div class="border-l-2 border-[#126B8A] dark:border-[#4db8d8] pl-4 py-1 mb-10 text-base text-slate-700 dark:text-slate-300">
+      <strong class="text-slate-950 dark:text-slate-50">Question we're answering:</strong> {FIRST_MODEL_GUIDE.question}
     </div>
 
     <div class="space-y-12">
       <!-- Step 1: The model -->
       <section id="model" class="scroll-mt-24">
-        <h2 class="text-xl font-bold text-slate-950 mb-2">1. Write a small feature model</h2>
-        <p class="text-base text-slate-600 mb-5 leading-relaxed">
+        <h2 class="text-xl font-bold text-slate-950 dark:text-slate-50 mb-2">1. Write a small feature model</h2>
+        <p class="text-base text-slate-600 dark:text-slate-400 mb-5 leading-relaxed">
           Save or{' '}
-          <a href={url(FIRST_MODEL_GUIDE.downloadPath)} download={FIRST_MODEL_GUIDE.fileName} class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">download</a>{' '}
+          <a href={url(FIRST_MODEL_GUIDE.downloadPath)} download={FIRST_MODEL_GUIDE.fileName} class="text-[#126B8A] dark:text-[#4db8d8] font-medium underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">download</a>{' '}
           the following 8-line model as <code>{FIRST_MODEL_GUIDE.fileName}</code> (or paste it into{' '}
-          <a href="https://wiselab.uwaterloo.ca/claferide/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer IDE ↗</a>).
+          <a href="https://wiselab.uwaterloo.ca/claferide/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] font-medium underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Clafer IDE ↗</a>).
           Indented children belong to their parent; <code>xor</code> selects exactly one child, and <code>?</code> marks an optional feature.
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
           <div>
             <CopyableCode label="Initial model" buttonLabel="Copy model">
-              <div class="rounded-lg border border-slate-200 overflow-hidden hero-code">
-                <Code code={FIRST_MODEL_GUIDE.initialCode} lang={claferLang} theme="github-light" />
+              <div class="rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden hero-code">
+                <Code code={FIRST_MODEL_GUIDE.initialCode} lang={claferLang} themes={claferCodeThemes} />
               </div>
             </CopyableCode>
           </div>
           <div>
-            <div class="min-h-8 flex items-center text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Equivalent FODA diagram</div>
+            <div class="min-h-8 flex items-center text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Equivalent FODA diagram</div>
             <DiagramPreview label="Feature model diagram">
               <FeatureModelDiagram />
             </DiagramPreview>
@@ -58,44 +58,44 @@ import { url } from '../../utils/url';
 
       <!-- Step 2: Run it -->
       <section id="run" class="scroll-mt-24">
-        <h2 class="text-xl font-bold text-slate-950 mb-2">2. Run it in the browser or locally</h2>
+        <h2 class="text-xl font-bold text-slate-950 dark:text-slate-50 mb-2">2. Run it in the browser or locally</h2>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-4 items-start">
           <!-- Browser -->
-          <div class="min-w-0 rounded-xl border border-slate-200 p-6 flex flex-col gap-4">
-            <h3 class="text-base font-semibold text-[#126B8A]">In your browser</h3>
-            <ol class="list-decimal pl-5 space-y-2.5 text-base text-slate-700 leading-relaxed">
+          <div class="min-w-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-6 flex flex-col gap-4">
+            <h3 class="text-base font-semibold text-[#126B8A] dark:text-[#4db8d8]">In your browser</h3>
+            <ol class="list-decimal pl-5 space-y-2.5 text-base text-slate-700 dark:text-slate-300 leading-relaxed">
               <li>
                 Open{' '}
-                <a href="https://wiselab.uwaterloo.ca/claferide/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer IDE ↗</a>.
+                <a href="https://wiselab.uwaterloo.ca/claferide/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] font-medium underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Clafer IDE ↗</a>.
               </li>
-              <li>Paste the model above into the editor and click <strong>Compile</strong>.</li>
-              <li>Click <strong>Next</strong> in the Instance Generator pane to step through all valid configurations.</li>
+              <li>Paste the model above into the editor and click <strong class="dark:text-slate-100">Compile</strong>.</li>
+              <li>Click <strong class="dark:text-slate-100">Next</strong> in the Instance Generator pane to step through all valid configurations.</li>
             </ol>
           </div>
 
           <!-- Local CLI -->
-          <div class="min-w-0 rounded-xl border border-slate-200 p-6 flex flex-col gap-4">
-            <h3 class="text-base font-semibold text-[#126B8A]">On your computer</h3>
-            <p class="text-base text-slate-600 leading-relaxed">
-              Requires <strong>Java 21 or newer</strong>.
+          <div class="min-w-0 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 p-6 flex flex-col gap-4">
+            <h3 class="text-base font-semibold text-[#126B8A] dark:text-[#4db8d8]">On your computer</h3>
+            <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+              Requires <strong class="dark:text-slate-200">Java 21 or newer</strong>.
             </p>
-            <p class="text-base text-slate-600 leading-relaxed">
+            <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
               Download the unified Java bundle from{' '}
-              <a href={BINARY_DISTRIBUTIONS_URL} target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Binary Distributions ↗</a>{' '}
-              (see <a href={url('/install/')} class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Install</a>).
+              <a href={BINARY_DISTRIBUTIONS_URL} target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Binary Distributions ↗</a>{' '}
+              (see <a href={url('/install/')} class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Install</a>).
             </p>
             <CopyableCode label="Run the model" buttonLabel="Copy commands">
-              <pre tabindex="0" role="region" aria-label="Local toolchain commands" class="rounded-lg bg-slate-900 text-slate-100 p-4 text-sm font-mono leading-relaxed overflow-x-auto m-0">{FIRST_MODEL_GUIDE.localCommands}</pre>
+              <pre tabindex="0" role="region" aria-label="Local toolchain commands" class="rounded-lg bg-slate-900 dark:bg-[#0a0f1d] dark:border dark:border-slate-800 text-slate-100 p-4 text-sm font-mono leading-relaxed overflow-x-auto m-0">{FIRST_MODEL_GUIDE.localCommands}</pre>
             </CopyableCode>
-            <details class="border-t border-slate-200 pt-4 text-base text-slate-600 leading-relaxed">
-              <summary class="cursor-pointer font-medium text-slate-700">Compatibility &amp; older tools</summary>
+            <details class="border-t border-slate-200 dark:border-slate-800 pt-4 text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+              <summary class="cursor-pointer font-medium text-slate-700 dark:text-slate-300">Compatibility &amp; older tools</summary>
               <div class="mt-3 space-y-3">
                 <p>The bundle includes Choco4, Alloy, and Z3. On Linux, Z3 requires glibc 2.38 or newer; this example uses Choco.</p>
                 <p>The Haskell tools (<code>clafer</code> / <code>claferIG</code>) are maintained separately on Hackage.</p>
                 <div class="flex flex-wrap gap-x-4 gap-y-2">
-                  <a href="https://github.com/gsdlab/chocosolver#readme" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline underline-offset-2">Toolchain reference ↗</a>
-                  <a href="https://github.com/gsdlab/chocosolver/blob/master/MIGRATING_TO_JAVA.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline underline-offset-2">Migrating to Java ↗</a>
+                  <a href="https://github.com/gsdlab/chocosolver#readme" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Toolchain reference ↗</a>
+                  <a href="https://github.com/gsdlab/chocosolver/blob/master/MIGRATING_TO_JAVA.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Migrating to Java ↗</a>
                 </div>
               </div>
             </details>
@@ -105,56 +105,56 @@ import { url } from '../../utils/url';
 
       <!-- Step 3: Expected output -->
       <section id="result" class="scroll-mt-24">
-        <h2 class="text-xl font-bold text-slate-950 mb-2">3. Inspect the expected result</h2>
-        <p class="text-base text-slate-600 mb-4 leading-relaxed">
-          Two binary <code>xor</code> choices and one optional feature yield 2 × 2 × 2 = <strong>8 valid configurations</strong>.
+        <h2 class="text-xl font-bold text-slate-950 dark:text-slate-50 mb-2">3. Inspect the expected result</h2>
+        <p class="text-base text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
+          Two binary <code>xor</code> choices and one optional feature yield 2 × 2 × 2 = <strong class="dark:text-slate-200">8 valid configurations</strong>.
         </p>
-        <pre tabindex="0" role="region" aria-label="Initial model solver output" class="rounded-lg bg-slate-900 text-emerald-300 p-4 text-sm font-mono leading-relaxed overflow-x-auto m-0">{FIRST_MODEL_GUIDE.initialOutput}</pre>
+        <pre tabindex="0" role="region" aria-label="Initial model solver output" class="rounded-lg bg-slate-900 dark:bg-[#0a0f1d] dark:border dark:border-slate-800 text-emerald-300 p-4 text-sm font-mono leading-relaxed overflow-x-auto m-0">{FIRST_MODEL_GUIDE.initialOutput}</pre>
       </section>
 
       <!-- Step 4: Suggested edit -->
       <section id="edit" class="scroll-mt-24">
-        <h2 class="text-xl font-bold text-slate-950 mb-2">4. Try one edit: add a cross-tree constraint</h2>
-        <p class="text-base text-slate-600 mb-4 leading-relaxed">
+        <h2 class="text-xl font-bold text-slate-950 dark:text-slate-50 mb-2">4. Try one edit: add a cross-tree constraint</h2>
+        <p class="text-base text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">
           {FIRST_MODEL_GUIDE.editDescription}
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
           <div>
             <CopyableCode label="Updated model" buttonLabel="Copy model">
-              <div class="rounded-lg border border-slate-200 overflow-hidden hero-code">
-                <Code code={FIRST_MODEL_GUIDE.editedCode} lang={claferLang} theme="github-light" />
+              <div class="rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden hero-code">
+                <Code code={FIRST_MODEL_GUIDE.editedCode} lang={claferLang} themes={claferCodeThemes} />
               </div>
             </CopyableCode>
           </div>
           <div>
-            <div class="min-h-8 flex items-center text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Result after re-running</div>
-            <pre tabindex="0" role="region" aria-label="Updated model solver output" class="rounded-lg bg-slate-900 text-emerald-300 p-4 text-sm font-mono leading-relaxed overflow-x-auto m-0">{FIRST_MODEL_GUIDE.editedOutput}</pre>
-            <p class="text-base text-slate-600 mt-2.5 leading-relaxed">
-              The two configurations with <code>dual</code> and no <code>extraDisplay</code> are eliminated, leaving <strong>6 valid instances</strong>.
+            <div class="min-h-8 flex items-center text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Result after re-running</div>
+            <pre tabindex="0" role="region" aria-label="Updated model solver output" class="rounded-lg bg-slate-900 dark:bg-[#0a0f1d] dark:border dark:border-slate-800 text-emerald-300 p-4 text-sm font-mono leading-relaxed overflow-x-auto m-0">{FIRST_MODEL_GUIDE.editedOutput}</pre>
+            <p class="text-base text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
+              The two configurations with <code>dual</code> and no <code>extraDisplay</code> are eliminated, leaving <strong class="dark:text-slate-200">6 valid instances</strong>.
             </p>
           </div>
         </div>
       </section>
 
       <!-- Next steps -->
-      <section id="next-steps" class="pt-6 border-t border-slate-200 scroll-mt-24">
-        <h2 class="text-base font-bold text-slate-950 mb-3">Where to go next</h2>
-        <ul class="space-y-2 text-base text-slate-700 list-disc pl-5">
+      <section id="next-steps" class="pt-6 border-t border-slate-200 dark:border-slate-800 scroll-mt-24">
+        <h2 class="text-base font-bold text-slate-950 dark:text-slate-50 mb-3">Where to go next</h2>
+        <ul class="space-y-2 text-base text-slate-700 dark:text-slate-300 list-disc pl-5">
           <li>
-            Explore <a href={url('/examples/#meta-model')} class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Meta-Models</a>,{' '}
-            <a href={url('/examples/#temporal-modeling')} class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Temporal Modeling</a>, and{' '}
-            <a href={url('/examples/#optimization-z3')} class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Z3 Exact-Real Optimization</a>.
+            Explore <a href={url('/examples/#meta-model')} class="text-[#126B8A] dark:text-[#4db8d8] font-medium underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Meta-Models</a>,{' '}
+            <a href={url('/examples/#temporal-modeling')} class="text-[#126B8A] dark:text-[#4db8d8] font-medium underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Temporal Modeling</a>, and{' '}
+            <a href={url('/examples/#optimization-z3')} class="text-[#126B8A] dark:text-[#4db8d8] font-medium underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Z3 Exact-Real Optimization</a>.
           </li>
           <li>
             Keep the{' '}
-            <a href="https://github.com/gsdlab/clafer/blob/master/doc/CheatSheet.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer Cheat Sheet ↗</a>{' '}
-            and <a href={url('/documentation/#solvers-and-toolchains')} class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Solver &amp; Toolchain Guides</a> handy.
+            <a href="https://github.com/gsdlab/clafer/blob/master/doc/CheatSheet.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] font-medium underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Clafer Cheat Sheet ↗</a>{' '}
+            and <a href={url('/documentation/#solvers-and-toolchains')} class="text-[#126B8A] dark:text-[#4db8d8] font-medium underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Solver &amp; Toolchain Guides</a> handy.
           </li>
           <li>
             Set up local editor tooling (VS Code, Sublime Text) or{' '}
-            <a href="https://github.com/gsdlab/clafer-skills" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">AI Agent Skills ↗</a>{' '}
-            via the <a href={url('/install/')} class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Install</a> page.
+            <a href="https://github.com/gsdlab/clafer-skills" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] font-medium underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">AI Agent Skills ↗</a>{' '}
+            via the <a href={url('/install/')} class="text-[#126B8A] dark:text-[#4db8d8] font-medium underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Install</a> page.
           </li>
         </ul>
       </section>

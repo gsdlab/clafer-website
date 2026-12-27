@@ -52,31 +52,31 @@ const jsonLd = {
 
 <BaseLayout title={post.data.title} description={post.data.summary} activeNav="releases" jsonLd={jsonLd} canonicalPath={post.data.legacyPath}>
   <article class="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-    <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 mb-4">
-      <a href={url('/releases/')} class="hover:text-[#147293] font-medium">← Releases</a>
+    <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-4">
+      <a href={url('/releases/')} class="hover:text-[#147293] dark:hover:text-[#4db8d8] font-medium">← Releases</a>
       {post.data.version && (
         <>
           <span aria-hidden="true">/</span>
-          <span class="px-2 py-0.5 rounded font-mono font-semibold bg-[#eef7fb] text-[#147293]">
+          <span class="px-2 py-0.5 rounded font-mono font-semibold bg-[#eef7fb] text-[#147293] dark:bg-[#0c2d3d] dark:text-[#7cd0e8]">
             v{post.data.version}
           </span>
         </>
       )}
     </div>
 
-    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 leading-tight">
+    <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-slate-50 leading-tight">
       {post.data.title}
     </h1>
 
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500 mt-3 pb-6 border-b border-slate-200">
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-slate-500 dark:text-slate-400 mt-3 pb-6 border-b border-slate-200 dark:border-slate-800">
       <span>
         By{' '}
         {post.data.authorUrl ? (
-          <a href={post.data.authorUrl} target="_blank" rel="noopener noreferrer" class="text-slate-800 hover:text-[#147293] font-medium">
+          <a href={post.data.authorUrl} target="_blank" rel="noopener noreferrer" class="text-slate-800 dark:text-slate-200 hover:text-[#147293] dark:hover:text-[#4db8d8] font-medium">
             {post.data.author}
           </a>
         ) : (
-          <strong class="font-medium text-slate-800">{post.data.author}</strong>
+          <strong class="font-medium text-slate-800 dark:text-slate-200">{post.data.author}</strong>
         )}
       </span>
       <span aria-hidden="true">·</span>
@@ -85,17 +85,17 @@ const jsonLd = {
       </time>
     </div>
 
-    <div class="prose prose-slate max-w-none mt-8">
+    <div class="prose prose-slate dark:prose-invert max-w-none mt-8">
       <Content />
     </div>
 
     <!-- Previous / Next Navigation -->
-    <nav class="mt-12 pt-6 border-t border-slate-200 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm" aria-label="Adjacent posts">
+    <nav class="mt-12 pt-6 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm" aria-label="Adjacent posts">
       <div>
         {olderPost && (
           <a href={url(olderPost.data.legacyPath)} class="group block">
-            <div class="text-xs text-slate-500 mb-0.5">← Older</div>
-            <div class="font-semibold text-slate-900 group-hover:text-[#147293] transition leading-snug">
+            <div class="text-xs text-slate-500 dark:text-slate-400 mb-0.5">← Older</div>
+            <div class="font-semibold text-slate-900 dark:text-slate-100 group-hover:text-[#147293] dark:group-hover:text-[#4db8d8] transition leading-snug">
               {olderPost.data.title}
             </div>
           </a>
@@ -104,8 +104,8 @@ const jsonLd = {
       <div class="sm:text-right">
         {newerPost && (
           <a href={url(newerPost.data.legacyPath)} class="group block">
-            <div class="text-xs text-slate-500 mb-0.5">Newer →</div>
-            <div class="font-semibold text-slate-900 group-hover:text-[#147293] transition leading-snug">
+            <div class="text-xs text-slate-500 dark:text-slate-400 mb-0.5">Newer →</div>
+            <div class="font-semibold text-slate-900 dark:text-slate-100 group-hover:text-[#147293] dark:group-hover:text-[#4db8d8] transition leading-snug">
               {newerPost.data.title}
             </div>
           </a>

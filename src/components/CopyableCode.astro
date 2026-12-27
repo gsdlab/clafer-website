@@ -8,13 +8,13 @@ const { label, buttonLabel = 'Copy code' } = Astro.props;
 
 <div class="min-w-0" data-copy-block>
   <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 mb-2">
-    <div class="text-xs font-semibold uppercase tracking-wider text-slate-500">{label}</div>
+    <div class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">{label}</div>
     <button
       type="button"
       hidden
       data-copy-button
       aria-label={`${buttonLabel}: ${label}`}
-      class="hidden min-h-8 min-w-20 px-2 py-1 rounded border border-slate-300 bg-white text-sm font-medium text-slate-700 hover:bg-slate-50 hover:text-slate-950 cursor-pointer"
+      class="hidden min-h-8 min-w-20 px-2 py-1 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-950 dark:hover:text-white cursor-pointer"
     >{buttonLabel}</button>
   </div>
   <div data-copy-content><slot /></div>
@@ -56,7 +56,7 @@ const { label, buttonLabel = 'Copy code' } = Astro.props;
         range.selectNodeContents(code);
         selection?.removeAllRanges();
         selection?.addRange(range);
-        status.className = 'mt-2 text-sm text-slate-700';
+        status.className = 'mt-2 text-sm text-slate-700 dark:text-slate-300';
         status.textContent = 'Couldn’t copy automatically. Select the code and use your device’s Copy action.';
       } finally {
         copying = false;

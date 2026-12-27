@@ -14,16 +14,16 @@ const { class: className = 'w-full h-auto max-w-[440px]' } = Astro.props;
   class={className}
 >
   <style>
-    .foda-box { fill: #ffffff; stroke: #0f172a; stroke-width: 1.5; }
-    .foda-edge { stroke: #0f172a; stroke-width: 1.4; }
-    .foda-arc { fill: none; stroke: #0f172a; stroke-width: 1.4; }
-    .foda-mand { fill: #0f172a; stroke: #0f172a; stroke-width: 1.4; }
-    .foda-opt { fill: #ffffff; stroke: #0f172a; stroke-width: 1.5; }
+    .foda-box { fill: var(--diagram-box-fill, #ffffff); stroke: var(--diagram-stroke, #0f172a); stroke-width: 1.5; }
+    .foda-edge { stroke: var(--diagram-stroke, #0f172a); stroke-width: 1.4; }
+    .foda-arc { fill: none; stroke: var(--diagram-stroke, #0f172a); stroke-width: 1.4; }
+    .foda-mand { fill: var(--diagram-stroke, #0f172a); stroke: var(--diagram-stroke, #0f172a); stroke-width: 1.4; }
+    .foda-opt { fill: var(--diagram-bg, #ffffff); stroke: var(--diagram-stroke, #0f172a); stroke-width: 1.5; }
     .foda-text {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 13.5px;
       font-weight: 500;
-      fill: #0f172a;
+      fill: var(--diagram-text, #0f172a);
       text-anchor: middle;
     }
   </style>

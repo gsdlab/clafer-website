@@ -1,6 +1,6 @@
 ---
 import { Code } from 'astro:components';
-import { claferLang } from '../../grammars/clafer';
+import { claferLang, claferCodeThemes } from '../../grammars/clafer';
 import CopyableCode from '../../components/CopyableCode.astro';
 import DiagramPreview from '../../components/DiagramPreview.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -32,56 +32,56 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
   activeNav="learn"
 >
   <div class="max-w-5xl mx-auto px-4 sm:px-6 py-12">
-    <div class="text-xs font-semibold uppercase tracking-wider text-[#126B8A] mb-2">Learn</div>
-    <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 mb-3">Examples</h1>
-    <p class="text-base text-slate-600 leading-relaxed max-w-2xl mb-6">
+    <div class="text-xs font-semibold uppercase tracking-wider text-[#126B8A] dark:text-[#4db8d8] mb-2">Learn</div>
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 dark:text-slate-50 mb-3">Examples</h1>
+    <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mb-6">
       Clafer expresses feature models, meta-models, class and object diagrams, temporal state machines, and optimization problems in one notation.
       Looking for a step-by-step walkthrough? Start with{' '}
-      <a href={url('/first-model/')} class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Your First Model</a>.
+      <a href={url('/first-model/')} class="text-[#126B8A] dark:text-[#4db8d8] font-medium underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Your First Model</a>.
       Download the models below to try them yourself, or explore examples in{' '}
-      <a href="https://wiselab.uwaterloo.ca/claferide/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer IDE ↗</a>,
+      <a href="https://wiselab.uwaterloo.ca/claferide/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] font-medium underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Clafer IDE ↗</a>,
       and larger models live on the{' '}
-      <a href="https://wiselab.uwaterloo.ca/modelwiki/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer Model Wiki ↗</a>.
+      <a href="https://wiselab.uwaterloo.ca/modelwiki/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] font-medium underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Clafer Model Wiki ↗</a>.
     </p>
 
-    <nav class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-slate-700 pb-6 border-b border-slate-200 mb-10" aria-label="Example sections">
+    <nav class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-medium text-slate-700 dark:text-slate-300 pb-6 border-b border-slate-200 dark:border-slate-800 mb-10" aria-label="Example sections">
       {EXAMPLE_ANCHORS.map((a) => (
-        <a href={`#${a.id}`} class="underline decoration-slate-300 underline-offset-2 hover:text-[#126B8A]">{a.label}</a>
+        <a href={`#${a.id}`} class="underline decoration-slate-300 dark:decoration-slate-600 underline-offset-2 hover:text-[#126B8A] dark:hover:text-[#4db8d8]">{a.label}</a>
       ))}
     </nav>
 
-    <div class="space-y-12 divide-y divide-slate-200">
+    <div class="space-y-12 divide-y divide-slate-200 dark:divide-slate-800">
       <!-- 1. Feature Model -->
       <section id="feature-model" class="pt-0 scroll-mt-24">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 class="text-xl font-bold text-slate-950">
+          <h2 class="text-xl font-bold text-slate-950 dark:text-slate-50">
             Feature Model
-            <a href="#feature-model" class="ml-1.5 text-slate-600 hover:text-[#126B8A] font-normal text-base" aria-label="Link to Feature Model section">#</a>
+            <a href="#feature-model" class="ml-1.5 text-slate-600 dark:text-slate-400 hover:text-[#126B8A] dark:hover:text-[#4db8d8] font-normal text-base" aria-label="Link to Feature Model section">#</a>
           </h2>
           <div class="flex flex-wrap items-center gap-4 text-xs">
-            <a href={url(fmExample.downloadPath)} download={fmExample.fileName} class="font-mono text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2">
+            <a href={url(fmExample.downloadPath)} download={fmExample.fileName} class="font-mono text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white underline decoration-slate-400 dark:decoration-slate-500 underline-offset-2">
               Download {fmExample.fileName}
             </a>
-            <a href={fmExample.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">
+            <a href={fmExample.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">
               {fmExample.ideLinkLabel}
             </a>
           </div>
         </div>
-        <p class="text-base text-slate-600 leading-relaxed mt-2 mb-5">
-          <a href="https://en.wikipedia.org/wiki/Feature_model" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Feature models</a>{' '}
+        <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed mt-2 mb-5">
+          <a href="https://en.wikipedia.org/wiki/Feature_model" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Feature models</a>{' '}
           express families of products in software product lines, capturing mandatory features (filled circles), optional features (hollow circles), and alternative groups (unfilled arcs for <code>xor</code>).
-          This complete standalone model has <strong>8 valid configurations</strong> (the hosted <code>Telematics_PLA.cfr</code> adds architecture constraints narrowing it to 1).
+          This complete standalone model has <strong class="dark:text-slate-200">8 valid configurations</strong> (the hosted <code>Telematics_PLA.cfr</code> adds architecture constraints narrowing it to 1).
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
           <div>
             <CopyableCode label="Feature model">
-              <div class="rounded-lg border border-slate-200 overflow-hidden hero-code">
-                <Code code={fmExample.fullCode} lang={claferLang} theme="github-light" />
+              <div class="rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden hero-code">
+                <Code code={fmExample.fullCode} lang={claferLang} themes={claferCodeThemes} />
               </div>
             </CopyableCode>
           </div>
           <div>
-            <div class="min-h-8 flex items-center text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Visualization (FODA notation)</div>
+            <div class="min-h-8 flex items-center text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Visualization (FODA notation)</div>
             <DiagramPreview label="Feature model diagram">
               <FeatureModelDiagram />
             </DiagramPreview>
@@ -92,34 +92,34 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
       <!-- 2. Meta-Model -->
       <section id="meta-model" class="pt-10 scroll-mt-24">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 class="text-xl font-bold text-slate-950">
+          <h2 class="text-xl font-bold text-slate-950 dark:text-slate-50">
             Meta-Model
-            <a href="#meta-model" class="ml-1.5 text-slate-600 hover:text-[#126B8A] font-normal text-base" aria-label="Link to Meta-Model section">#</a>
+            <a href="#meta-model" class="ml-1.5 text-slate-600 dark:text-slate-400 hover:text-[#126B8A] dark:hover:text-[#4db8d8] font-normal text-base" aria-label="Link to Meta-Model section">#</a>
           </h2>
           <div class="flex flex-wrap items-center gap-4 text-xs">
-            <a href={url(archExample.downloadPath)} download={archExample.fileName} class="font-mono text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2">
+            <a href={url(archExample.downloadPath)} download={archExample.fileName} class="font-mono text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white underline decoration-slate-400 dark:decoration-slate-500 underline-offset-2">
               Download {archExample.fileName}
             </a>
-            <a href={archExample.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">
+            <a href={archExample.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">
               {archExample.ideLinkLabel}
             </a>
           </div>
         </div>
-        <p class="text-base text-slate-600 leading-relaxed mt-2 mb-5">
-          <a href="https://en.wikipedia.org/wiki/Metamodeling" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Meta-models</a>{' '}
+        <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed mt-2 mb-5">
+          <a href="https://en.wikipedia.org/wiki/Metamodeling" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Meta-models</a>{' '}
           define abstract concepts (italicized class names), typed attributes, inheritance (hollow generalization triangle), reified references (contained association classes with <code>parent</code> and <code>dref</code>), and invariants.
           Because abstract clafers are templates, instantiate them (as in the next section and <code>{archExample.fileName}</code>) to generate concrete objects.
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
           <div>
             <CopyableCode label="Meta-model excerpt">
-              <div class="rounded-lg border border-slate-200 overflow-hidden hero-code">
-                <Code code={METAMODEL_SNIPPET} lang={claferLang} theme="github-light" />
+              <div class="rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden hero-code">
+                <Code code={METAMODEL_SNIPPET} lang={claferLang} themes={claferCodeThemes} />
               </div>
             </CopyableCode>
           </div>
           <div>
-            <div class="min-h-8 flex items-center text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Visualization (UML notation)</div>
+            <div class="min-h-8 flex items-center text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Visualization (UML notation)</div>
             <DiagramPreview label="Meta-model diagram">
               <MetaModelDiagram />
             </DiagramPreview>
@@ -130,42 +130,42 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
       <!-- 3. Class Diagrams & Constraints -->
       <section id="class-and-object-diagrams" class="pt-10 scroll-mt-24">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 class="text-xl font-bold text-slate-950">
+          <h2 class="text-xl font-bold text-slate-950 dark:text-slate-50">
             Class Diagrams &amp; Constraints
-            <a href="#class-and-object-diagrams" class="ml-1.5 text-slate-600 hover:text-[#126B8A] font-normal text-base" aria-label="Link to Class Diagrams section">#</a>
+            <a href="#class-and-object-diagrams" class="ml-1.5 text-slate-600 dark:text-slate-400 hover:text-[#126B8A] dark:hover:text-[#4db8d8] font-normal text-base" aria-label="Link to Class Diagrams section">#</a>
           </h2>
           <div class="flex flex-wrap items-center gap-4 text-xs">
-            <a href={url('/examples/Telematics_PLA.cfr')} download="Telematics_PLA.cfr" class="font-mono text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2">
+            <a href={url('/examples/Telematics_PLA.cfr')} download="Telematics_PLA.cfr" class="font-mono text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white underline decoration-slate-400 dark:decoration-slate-500 underline-offset-2">
               Download Telematics_PLA.cfr
             </a>
-            <a href={archExample.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">
+            <a href={archExample.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">
               {archExample.ideLinkLabel}
             </a>
           </div>
         </div>
-        <p class="text-base text-slate-600 leading-relaxed mt-2 mb-5">
+        <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed mt-2 mb-5">
           Refine abstract types via inheritance and composition (filled black diamond for contained <code>plaDisplay : display 1..2</code> with <code>parent</code> and <code>[ server = parent ]</code>), specialize concrete components (<code>ECU1</code>, optional <code>ECU2</code> with reified reference <code>master -&gt; ECU1</code>), and restrict configurations with constraints.
-          Combining the meta-model above with these concrete classes in <code>{archExample.fileName}</code> yields <strong>6 valid instances</strong> (all with <code>version = 3</code>); the full <code>Telematics_PLA.cfr</code> adds product-line constraints and sets <code>comp.version = 1</code> to select a single architecture.
+          Combining the meta-model above with these concrete classes in <code>{archExample.fileName}</code> yields <strong class="dark:text-slate-200">6 valid instances</strong> (all with <code>version = 3</code>); the full <code>Telematics_PLA.cfr</code> adds product-line constraints and sets <code>comp.version = 1</code> to select a single architecture.
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
           <div class="space-y-4">
             <div>
               <CopyableCode label="Class model excerpt">
-                <div class="rounded-lg border border-slate-200 overflow-hidden hero-code">
-                  <Code code={CLASS_OBJECT_SNIPPET} lang={claferLang} theme="github-light" />
+                <div class="rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden hero-code">
+                  <Code code={CLASS_OBJECT_SNIPPET} lang={claferLang} themes={claferCodeThemes} />
                 </div>
               </CopyableCode>
             </div>
             <div>
               <CopyableCode label="Additional constraints">
-                <div class="rounded-lg border border-slate-200 overflow-hidden hero-code">
-                  <Code code={CONSTRAINTS_SNIPPET} lang={claferLang} theme="github-light" />
+                <div class="rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden hero-code">
+                  <Code code={CONSTRAINTS_SNIPPET} lang={claferLang} themes={claferCodeThemes} />
                 </div>
               </CopyableCode>
             </div>
           </div>
           <div>
-            <div class="min-h-8 flex items-center text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Visualization (UML notation)</div>
+            <div class="min-h-8 flex items-center text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Visualization (UML notation)</div>
             <DiagramPreview label="Class diagram">
               <ClassDiagram />
             </DiagramPreview>
@@ -176,15 +176,15 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
       <!-- Object Model: one concrete configuration of the architecture -->
       <section id="object-model" class="pt-10 scroll-mt-24">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 class="text-xl font-bold text-slate-950">
+          <h2 class="text-xl font-bold text-slate-950 dark:text-slate-50">
             Object Model
-            <a href="#object-model" class="ml-1.5 text-slate-600 hover:text-[#126B8A] font-normal text-base" aria-label="Link to Object Model section">#</a>
+            <a href="#object-model" class="ml-1.5 text-slate-600 dark:text-slate-400 hover:text-[#126B8A] dark:hover:text-[#4db8d8] font-normal text-base" aria-label="Link to Object Model section">#</a>
           </h2>
-          <a href={url(objectExample.downloadPath)} download={objectExample.fileName} class="text-xs font-mono text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2">
+          <a href={url(objectExample.downloadPath)} download={objectExample.fileName} class="text-xs font-mono text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white underline decoration-slate-400 dark:decoration-slate-500 underline-offset-2">
             Download {objectExample.fileName}
           </a>
         </div>
-        <p class="text-base text-slate-600 leading-relaxed mt-2 mb-5">
+        <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed mt-2 mb-5">
           This model selects one ECU with one display. The diagram names their instances <code>e1</code> and <code>d1</code>;
           <code>s1</code> is an instance of the display's <code>server</code> reference.
           Each label reads <code>instance name : clafer</code>.
@@ -194,13 +194,13 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
           <div>
             <CopyableCode label="Object model">
-              <div class="rounded-lg border border-slate-200 overflow-hidden hero-code">
-                <Code code={objectExample.fullCode} lang={claferLang} theme="github-light" />
+              <div class="rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden hero-code">
+                <Code code={objectExample.fullCode} lang={claferLang} themes={claferCodeThemes} />
               </div>
             </CopyableCode>
           </div>
           <div>
-            <div class="min-h-8 flex items-center text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Object diagram</div>
+            <div class="min-h-8 flex items-center text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Object diagram</div>
             <DiagramPreview label="Object diagram">
               <ObjectModelDiagram />
             </DiagramPreview>
@@ -211,45 +211,45 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
       <!-- 4. Temporal State Machine -->
       <section id="temporal-modeling" class="pt-10 scroll-mt-24">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 class="text-xl font-bold text-slate-950">
+          <h2 class="text-xl font-bold text-slate-950 dark:text-slate-50">
             Behavioral &amp; Temporal Modeling
-            <a href="#temporal-modeling" class="ml-1.5 text-slate-600 hover:text-[#126B8A] font-normal text-base" aria-label="Link to Behavioral and Temporal Modeling section">#</a>
+            <a href="#temporal-modeling" class="ml-1.5 text-slate-600 dark:text-slate-400 hover:text-[#126B8A] dark:hover:text-[#4db8d8] font-normal text-base" aria-label="Link to Behavioral and Temporal Modeling section">#</a>
           </h2>
           <div class="flex flex-wrap items-center gap-4 text-xs">
-            <a href={url(temporalExample.downloadPath)} download={temporalExample.fileName} class="font-mono text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2">
+            <a href={url(temporalExample.downloadPath)} download={temporalExample.fileName} class="font-mono text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white underline decoration-slate-400 dark:decoration-slate-500 underline-offset-2">
               Download {temporalExample.fileName}
             </a>
-            <a href={temporalExample.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">
+            <a href={temporalExample.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">
               {temporalExample.ideLinkLabel}
             </a>
           </div>
         </div>
-        <p class="text-base text-slate-600 leading-relaxed mt-2 mb-5">
+        <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed mt-2 mb-5">
           Combine guarded transitions (<code>--&gt;</code> next step, <code>--&gt;&gt;</code> multi-step), past- and future-time LTL assertions, and Dwyer's specification patterns—verified over execution traces with Alloy or Z3.
           The excerpt below highlights the machine transitions; the complete downloadable <code>{temporalExample.fileName}</code> declares <code>temperature</code>, heating/cooling rules, assertions, and an initial scenario.
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
           <div class="space-y-3">
             <CopyableCode label="State machine excerpt">
-              <div class="rounded-lg border border-slate-200 overflow-hidden hero-code">
-                <Code code={temporalExample.heroCode} lang={claferLang} theme="github-light" />
+              <div class="rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden hero-code">
+                <Code code={temporalExample.heroCode} lang={claferLang} themes={claferCodeThemes} />
               </div>
             </CopyableCode>
-            <details class="border border-slate-200 rounded-lg px-4 py-2.5 text-sm">
-              <summary class="cursor-pointer font-semibold text-slate-700 hover:text-slate-950">
+            <details class="border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-2.5 text-sm">
+              <summary class="cursor-pointer font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">
                 View complete runnable {temporalExample.fileName}
               </summary>
               <div class="mt-3">
                 <CopyableCode label="Coffee machine model" buttonLabel="Copy model">
-                  <div class="overflow-hidden hero-code rounded border border-slate-200">
-                    <Code code={temporalExample.fullCode} lang={claferLang} theme="github-light" />
+                  <div class="overflow-hidden hero-code rounded border border-slate-200 dark:border-slate-800">
+                    <Code code={temporalExample.fullCode} lang={claferLang} themes={claferCodeThemes} />
                   </div>
                 </CopyableCode>
               </div>
             </details>
           </div>
           <div>
-            <div class="min-h-8 flex items-center text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Visualization (UML state machine)</div>
+            <div class="min-h-8 flex items-center text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Visualization (UML state machine)</div>
             <DiagramPreview label="State machine diagram">
               <TemporalDiagram />
             </DiagramPreview>
@@ -260,45 +260,45 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
       <!-- 5. Multi-Objective Optimization & Exact Reals (Z3) -->
       <section id="optimization-z3" class="pt-10 scroll-mt-24">
         <div class="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 class="text-xl font-bold text-slate-950">
+          <h2 class="text-xl font-bold text-slate-950 dark:text-slate-50">
             Exact Reals &amp; Optimization (Z3)
-            <a href="#optimization-z3" class="ml-1.5 text-slate-600 hover:text-[#126B8A] font-normal text-base" aria-label="Link to Exact Reals and Optimization section">#</a>
+            <a href="#optimization-z3" class="ml-1.5 text-slate-600 dark:text-slate-400 hover:text-[#126B8A] dark:hover:text-[#4db8d8] font-normal text-base" aria-label="Link to Exact Reals and Optimization section">#</a>
           </h2>
           <div class="flex flex-wrap items-center gap-4 text-xs">
-            <a href={url(z3Example.downloadPath)} download={z3Example.fileName} class="font-mono text-slate-700 hover:text-slate-950 underline decoration-slate-400 underline-offset-2">
+            <a href={url(z3Example.downloadPath)} download={z3Example.fileName} class="font-mono text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white underline decoration-slate-400 dark:decoration-slate-500 underline-offset-2">
               Download {z3Example.fileName}
             </a>
-            <a href={z3Example.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">
+            <a href={z3Example.ideHref} target="_blank" rel="noopener noreferrer" class="font-medium text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">
               {z3Example.ideLinkLabel}
             </a>
           </div>
         </div>
-        <p class="text-base text-slate-600 leading-relaxed mt-2 mb-5">
+        <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed mt-2 mb-5">
           Solve exact rational and real-valued constraints and prove optimality across competing quality attributes with <code>clafersg --backend z3</code>.
           The excerpt below summarizes the bike model; expand or download <code>{z3Example.fileName}</code> for the complete standalone model including <code>abstract Feature</code>, <code>weightPerFeature</code>, and instance <code>aBike : Bike</code>.
         </p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
           <div class="space-y-3">
             <CopyableCode label="Optimization excerpt">
-              <div class="rounded-lg border border-slate-200 overflow-hidden hero-code">
-                <Code code={z3Example.heroCode} lang={claferLang} theme="github-light" />
+              <div class="rounded-lg border border-slate-200 dark:border-slate-800 overflow-hidden hero-code">
+                <Code code={z3Example.heroCode} lang={claferLang} themes={claferCodeThemes} />
               </div>
             </CopyableCode>
-            <details class="border border-slate-200 rounded-lg px-4 py-2.5 text-sm">
-              <summary class="cursor-pointer font-semibold text-slate-700 hover:text-slate-950">
+            <details class="border border-slate-200 dark:border-slate-800 rounded-lg px-4 py-2.5 text-sm">
+              <summary class="cursor-pointer font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white">
                 View complete runnable {z3Example.fileName}
               </summary>
               <div class="mt-3">
                 <CopyableCode label="Bike model" buttonLabel="Copy model">
-                  <div class="overflow-hidden hero-code rounded border border-slate-200">
-                    <Code code={z3Example.fullCode} lang={claferLang} theme="github-light" />
+                  <div class="overflow-hidden hero-code rounded border border-slate-200 dark:border-slate-800">
+                    <Code code={z3Example.fullCode} lang={claferLang} themes={claferCodeThemes} />
                   </div>
                 </CopyableCode>
               </div>
             </details>
           </div>
           <div>
-            <div class="min-h-8 flex items-center text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Feasible region &amp; proven optimum</div>
+            <div class="min-h-8 flex items-center text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Feasible region &amp; proven optimum</div>
             <DiagramPreview label="Optimization plot">
               <OptimizationDiagram />
             </DiagramPreview>
@@ -308,42 +308,42 @@ const z3Example = EXAMPLES.find((e) => e.id === 'z3')!;
 
       <!-- Larger Collections -->
       <section id="collections" class="pt-10 scroll-mt-24">
-        <h2 class="text-xl font-bold text-slate-950 mb-4">
+        <h2 class="text-xl font-bold text-slate-950 dark:text-slate-50 mb-4">
           Larger Collections &amp; Case Studies
-          <a href="#collections" class="ml-1.5 text-slate-600 hover:text-[#126B8A] font-normal text-base" aria-label="Link to Larger Collections section">#</a>
+          <a href="#collections" class="ml-1.5 text-slate-600 dark:text-slate-400 hover:text-[#126B8A] dark:hover:text-[#4db8d8] font-normal text-base" aria-label="Link to Larger Collections section">#</a>
         </h2>
-        <div class="divide-y divide-slate-200 border-y border-slate-200 text-sm">
+        <div class="divide-y divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800 text-sm">
           <div class="py-3.5">
-            <a href="https://wiselab.uwaterloo.ca/modelwiki/" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-950 hover:text-[#147293]">
+            <a href="https://wiselab.uwaterloo.ca/modelwiki/" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-950 dark:text-slate-50 hover:text-[#147293] dark:hover:text-[#4db8d8]">
               Clafer Model Wiki ↗
             </a>
-            <span class="text-slate-600"> — Executable library of domain, variability, optimization, and behavioral models.</span>
+            <span class="text-slate-600 dark:text-slate-400"> — Executable library of domain, variability, optimization, and behavioral models.</span>
           </div>
           <div class="py-3.5">
-            <a href="https://github.com/gsdlab/ClaferCaseStudies" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-950 hover:text-[#147293]">
+            <a href="https://github.com/gsdlab/ClaferCaseStudies" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-950 dark:text-slate-50 hover:text-[#147293] dark:hover:text-[#4db8d8]">
               Clafer Case Studies ↗
             </a>
-            <span class="text-slate-600"> — Published automotive E/E architecture models (Power Window, Door Locks, AADL) and SAT/SMT by Example encodings verified across Choco, Z3, and Alloy.</span>
+            <span class="text-slate-600 dark:text-slate-400"> — Published automotive E/E architecture models (Power Window, Door Locks, AADL) and SAT/SMT by Example encodings verified across Choco, Z3, and Alloy.</span>
           </div>
           <div class="py-3.5">
-            <a href="https://wiselab.uwaterloo.ca/railwaywiki/" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-950 hover:text-[#147293]">
+            <a href="https://wiselab.uwaterloo.ca/railwaywiki/" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-950 dark:text-slate-50 hover:text-[#147293] dark:hover:text-[#4db8d8]">
               Railway Wiki ↗
             </a>
-            <span class="text-slate-600"> &amp; </span>
-            <a href="https://wiselab.uwaterloo.ca/trafficlightswiki/" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-950 hover:text-[#147293]">
+            <span class="text-slate-600 dark:text-slate-400"> &amp; </span>
+            <a href="https://wiselab.uwaterloo.ca/trafficlightswiki/" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-950 dark:text-slate-50 hover:text-[#147293] dark:hover:text-[#4db8d8]">
               Traffic Lights Wiki ↗
             </a>
-            <span class="text-slate-600"> — Guided, executable domain modeling tutorials.</span>
+            <span class="text-slate-600 dark:text-slate-400"> — Guided, executable domain modeling tutorials.</span>
           </div>
           <div class="py-3.5">
-            <a href="https://github.com/gsdlab/clafer/tree/master/test/positive" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-950 hover:text-[#147293]">
+            <a href="https://github.com/gsdlab/clafer/tree/master/test/positive" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-950 dark:text-slate-50 hover:text-[#147293] dark:hover:text-[#4db8d8]">
               Clafer Test Suite ↗
             </a>
-            <span class="text-slate-600"> &amp; </span>
-            <a href="https://github.com/gsdlab/claferIG/tree/master/test/positive" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-950 hover:text-[#147293]">
+            <span class="text-slate-600 dark:text-slate-400"> &amp; </span>
+            <a href="https://github.com/gsdlab/claferIG/tree/master/test/positive" target="_blank" rel="noopener noreferrer" class="font-semibold text-slate-950 dark:text-slate-50 hover:text-[#147293] dark:hover:text-[#4db8d8]">
               Clafer IG Test Suite ↗
             </a>
-            <span class="text-slate-600"> — Language coverage and solver regression models.</span>
+            <span class="text-slate-600 dark:text-slate-400"> — Language coverage and solver regression models.</span>
           </div>
         </div>
       </section>

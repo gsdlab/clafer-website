@@ -22,22 +22,22 @@ const years = Array.from(byYear.keys()).sort((a, b) => Number(b) - Number(a));
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
     <div class="flex flex-wrap items-baseline justify-between gap-4 mb-3">
       <div>
-        <div class="text-xs font-semibold uppercase tracking-wider text-[#147293] mb-2">Changelog</div>
-        <h1 class="text-3xl font-extrabold tracking-tight text-slate-950">Releases &amp; News</h1>
+        <div class="text-xs font-semibold uppercase tracking-wider text-[#147293] dark:text-[#4db8d8] mb-2">Changelog</div>
+        <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 dark:text-slate-50">Releases &amp; News</h1>
       </div>
-      <a href={url('/rss.xml')} class="text-xs font-medium text-slate-700 underline decoration-slate-400 underline-offset-2 hover:text-[#126B8A] transition">
+      <a href={url('/rss.xml')} class="text-xs font-medium text-slate-700 dark:text-slate-300 underline decoration-slate-400 dark:decoration-slate-500 underline-offset-2 hover:text-[#126B8A] dark:hover:text-[#4db8d8] transition">
         RSS Feed ↗
       </a>
     </div>
-    <p class="text-base text-slate-600 leading-relaxed max-w-2xl mb-6">
+    <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mb-6">
       Every release announcement and project update since 2012.
     </p>
 
     <!-- Year jump bar -->
-    <nav class="flex flex-wrap gap-x-4 gap-y-2 text-xs font-mono text-slate-700 pb-6 border-b border-slate-200 mb-10" aria-label="Jump to year">
+    <nav class="flex flex-wrap gap-x-4 gap-y-2 text-xs font-mono text-slate-700 dark:text-slate-300 pb-6 border-b border-slate-200 dark:border-slate-800 mb-10" aria-label="Jump to year">
       {years.map((y) => (
-        <a href={`#year-${y}`} class="underline decoration-slate-300 underline-offset-2 hover:text-[#126B8A] transition">
-          {y} <span class="text-slate-600">({byYear.get(y)!.length})</span>
+        <a href={`#year-${y}`} class="underline decoration-slate-300 dark:decoration-slate-600 underline-offset-2 hover:text-[#126B8A] dark:hover:text-[#4db8d8] transition">
+          {y} <span class="text-slate-600 dark:text-slate-400">({byYear.get(y)!.length})</span>
         </a>
       ))}
     </nav>
@@ -45,29 +45,29 @@ const years = Array.from(byYear.keys()).sort((a, b) => Number(b) - Number(a));
     <div class="space-y-12">
       {years.map((y) => (
         <section id={`year-${y}`}>
-          <h2 class="text-sm font-mono font-bold uppercase tracking-wider text-slate-500 pb-2 border-b border-slate-200">
+          <h2 class="text-sm font-mono font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 pb-2 border-b border-slate-200 dark:border-slate-800">
             {y}
           </h2>
-          <div class="divide-y divide-slate-200">
+          <div class="divide-y divide-slate-200 dark:divide-slate-800">
             {byYear.get(y)!.map((post) => (
               <article class="py-4">
                 <a href={url(post.data.legacyPath)} class="group block">
                   <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4">
                     <div class="flex items-baseline gap-2.5 min-w-0">
                       {post.data.version && (
-                        <span class="font-mono text-xs font-bold text-[#147293] shrink-0">
+                        <span class="font-mono text-xs font-bold text-[#147293] dark:text-[#4db8d8] shrink-0">
                           v{post.data.version}
                         </span>
                       )}
-                      <h3 class="text-base font-semibold text-slate-950 group-hover:text-[#147293] transition leading-snug">
+                      <h3 class="text-base font-semibold text-slate-950 dark:text-slate-50 group-hover:text-[#147293] dark:group-hover:text-[#4db8d8] transition leading-snug">
                         {post.data.title}
                       </h3>
                     </div>
-                    <time datetime={post.data.date.toISOString().slice(0, 10)} class="text-xs text-slate-500 shrink-0">
+                    <time datetime={post.data.date.toISOString().slice(0, 10)} class="text-xs text-slate-500 dark:text-slate-400 shrink-0">
                       {formatDate(post.data.date)}
                     </time>
                   </div>
-                  <p class="text-sm text-slate-600 mt-1 leading-relaxed">{post.data.summary}</p>
+                  <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">{post.data.summary}</p>
                 </a>
               </article>
             ))}

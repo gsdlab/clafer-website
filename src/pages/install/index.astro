@@ -14,38 +14,38 @@ const ver = latestRelease?.data.version ?? '0.6.1';
   activeNav="install"
 >
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
-    <div class="text-xs font-semibold uppercase tracking-wider text-[#126B8A] mb-2">Toolchain</div>
-    <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 mb-3">Install &amp; Tools</h1>
-    <p class="text-base text-slate-600 leading-relaxed max-w-2xl mb-10">
+    <div class="text-xs font-semibold uppercase tracking-wider text-[#126B8A] dark:text-[#4db8d8] mb-2">Toolchain</div>
+    <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 dark:text-slate-50 mb-3">Install &amp; Tools</h1>
+    <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl mb-10">
       Run Clafer in your browser with zero setup, or install the standalone Java bundle locally for command-line solving and editor integration.
-      New to Clafer? Follow the <a href={url('/first-model/')} class="text-[#126B8A] font-medium underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Your First Model guide →</a>.
+      New to Clafer? Follow the <a href={url('/first-model/')} class="text-[#126B8A] dark:text-[#4db8d8] font-medium underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Your First Model guide →</a>.
     </p>
 
     <div class="space-y-12">
       <!-- Primary Download: Java Bundle -->
       <section>
-        <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-slate-200 mb-5">
-          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500">Command-Line Toolchain (Recommended)</h2>
+        <div class="flex flex-wrap items-baseline justify-between gap-2 pb-2 border-b border-slate-200 dark:border-slate-800 mb-5">
+          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Command-Line Toolchain (Recommended)</h2>
           {latestRelease && (
-            <a href={url(latestRelease.data.legacyPath)} class="text-xs font-medium text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">
+            <a href={url(latestRelease.data.legacyPath)} class="text-xs font-medium text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">
               Release notes for v{ver} →
             </a>
           )}
         </div>
 
-        <div class="border border-slate-200 rounded-xl p-6 bg-slate-50/60">
+        <div class="border border-slate-200 dark:border-slate-800 rounded-xl p-6 bg-slate-50/60 dark:bg-slate-900/60">
           <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
             <div class="space-y-2 max-w-xl">
               <div class="flex flex-wrap items-center gap-2.5">
-                <h3 class="text-lg font-bold text-slate-950">Clafer Java Tools Bundle</h3>
-                <span class="px-2 py-0.5 rounded font-mono text-xs font-semibold bg-[#eef7fb] text-[#147293]">
+                <h3 class="text-lg font-bold text-slate-950 dark:text-slate-50">Clafer Java Tools Bundle</h3>
+                <span class="px-2 py-0.5 rounded font-mono text-xs font-semibold bg-[#eef7fb] text-[#147293] dark:bg-[#0c2d3d] dark:text-[#7cd0e8]">
                   v{ver}
                 </span>
               </div>
-              <p class="text-base text-slate-600 leading-relaxed">
+              <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed">
                 Single cross-platform package for Linux, macOS, and Windows containing the Java compiler
                 (<code>claferc</code>), solution generator (<code>clafersg</code>), language server (<code>clafer-ls</code>),
-                and all three solver backends: <strong>Choco4</strong>, <strong>Alloy</strong>, and <strong>Z3</strong>.
+                and all three solver backends: <strong class="dark:text-slate-200">Choco4</strong>, <strong class="dark:text-slate-200">Alloy</strong>, and <strong class="dark:text-slate-200">Z3</strong>.
                 Requires Java 21 or newer. On Linux, Z3 requires glibc 2.38 or newer.
               </p>
             </div>
@@ -54,7 +54,7 @@ const ver = latestRelease?.data.version ?? '0.6.1';
                 href={BINARY_DISTRIBUTIONS_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#126B8A] hover:bg-[#0E5670] transition"
+                class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#126B8A] hover:bg-[#0E5670] dark:hover:bg-[#157a9c] transition"
               >
                 <span>Download Binaries</span>
                 <span aria-hidden="true">↗</span>
@@ -62,23 +62,23 @@ const ver = latestRelease?.data.version ?? '0.6.1';
             </div>
           </div>
 
-          <div class="mt-5 pt-5 border-t border-slate-200 space-y-5 text-base text-slate-600 leading-relaxed">
+          <div class="mt-5 pt-5 border-t border-slate-200 dark:border-slate-800 space-y-5 text-base text-slate-600 dark:text-slate-400 leading-relaxed">
             <p>After installing the bundle, check that the solver is available:</p>
             <CopyableCode label="Check your installation" buttonLabel="Copy command">
-              <pre tabindex="0" role="region" aria-label="Installation check command" class="rounded-lg bg-slate-900 text-slate-100 p-4 text-sm font-mono leading-relaxed overflow-x-auto m-0">clafersg --version</pre>
+              <pre tabindex="0" role="region" aria-label="Installation check command" class="rounded-lg bg-slate-900 dark:bg-[#0a0f1d] dark:border dark:border-slate-800 text-slate-100 p-4 text-sm font-mono leading-relaxed overflow-x-auto m-0">clafersg --version</pre>
             </CopyableCode>
-            <p>Then <a href={url('/first-model/')} class="text-[#126B8A] underline underline-offset-2">run your first model →</a>.</p>
-            <details class="border-t border-slate-200 pt-4">
-              <summary class="cursor-pointer font-medium text-slate-700">Migration &amp; older tools</summary>
+            <p>Then <a href={url('/first-model/')} class="text-[#126B8A] dark:text-[#4db8d8] underline underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">run your first model →</a>.</p>
+            <details class="border-t border-slate-200 dark:border-slate-800 pt-4">
+              <summary class="cursor-pointer font-medium text-slate-700 dark:text-slate-300">Migration &amp; older tools</summary>
               <div class="mt-3 space-y-3">
                 <p>
                   The Haskell reference tools (<code>clafer</code>, <code>claferIG</code>, and <code>claferwiki</code>) are released separately as Linux x86_64 bundles on the{' '}
-                  <a href={BINARY_DISTRIBUTIONS_URL} target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline underline-offset-2">distributions page ↗</a> and on Hackage.
+                  <a href={BINARY_DISTRIBUTIONS_URL} target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">distributions page ↗</a> and on Hackage.
                 </p>
                 <div class="flex flex-wrap gap-x-4 gap-y-2">
-                  <a href="https://github.com/gsdlab/chocosolver#readme" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline underline-offset-2">Toolchain reference ↗</a>
-                  <a href="https://github.com/gsdlab/chocosolver/blob/master/MIGRATING_TO_JAVA.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline underline-offset-2">Migrating to Java ↗</a>
-                  <a href="https://github.com/gsdlab/chocosolver/blob/master/z3/README.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline underline-offset-2">Z3 guide ↗</a>
+                  <a href="https://github.com/gsdlab/chocosolver#readme" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Toolchain reference ↗</a>
+                  <a href="https://github.com/gsdlab/chocosolver/blob/master/MIGRATING_TO_JAVA.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Migrating to Java ↗</a>
+                  <a href="https://github.com/gsdlab/chocosolver/blob/master/z3/README.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Z3 guide ↗</a>
                 </div>
               </div>
             </details>
@@ -88,39 +88,39 @@ const ver = latestRelease?.data.version ?? '0.6.1';
 
       <!-- Editors & AI Agent Skills -->
       <section>
-        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 pb-2 border-b border-slate-200 mb-1">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 pb-2 border-b border-slate-200 dark:border-slate-800 mb-1">
           Editors &amp; Agent Skills
         </h2>
-        <dl class="divide-y divide-slate-200 text-base leading-relaxed">
+        <dl class="divide-y divide-slate-200 dark:divide-slate-800 text-base leading-relaxed">
           <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-            <dt class="font-semibold text-slate-950">
-              <a href="https://github.com/gsdlab/clafer-vscode" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+            <dt class="font-semibold text-slate-950 dark:text-slate-50">
+              <a href="https://github.com/gsdlab/clafer-vscode" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                 Clafer for VS Code ↗
               </a>
             </dt>
-            <dd class="sm:col-span-2 text-slate-600">
+            <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
               Syntax highlighting, diagnostics, language server integration, and solver execution in Visual Studio Code.
             </dd>
           </div>
 
           <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-            <dt class="font-semibold text-slate-950">
-              <a href="https://github.com/gsdlab/ClaferToolsST" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+            <dt class="font-semibold text-slate-950 dark:text-slate-50">
+              <a href="https://github.com/gsdlab/ClaferToolsST" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                 Clafer Tools for Sublime Text ↗
               </a>
             </dt>
-            <dd class="sm:col-span-2 text-slate-600">
+            <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
               Compiler and instance generator integration for Sublime Text.
             </dd>
           </div>
 
           <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-            <dt class="font-semibold text-slate-950">
-              <a href="https://github.com/gsdlab/clafer-skills" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+            <dt class="font-semibold text-slate-950 dark:text-slate-50">
+              <a href="https://github.com/gsdlab/clafer-skills" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                 Clafer Agent Skills ↗
               </a>
             </dt>
-            <dd class="sm:col-span-2 text-slate-600">
+            <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
               Structured skills for writing, checking, and debugging Clafer models with AI coding agents.
             </dd>
           </div>
@@ -129,18 +129,18 @@ const ver = latestRelease?.data.version ?? '0.6.1';
 
       <!-- Online Tools -->
       <section>
-        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 pb-2 border-b border-slate-200 mb-1">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 pb-2 border-b border-slate-200 dark:border-slate-800 mb-1">
           Online Tools (No Install)
         </h2>
-        <dl class="divide-y divide-slate-200 text-base leading-relaxed">
+        <dl class="divide-y divide-slate-200 dark:divide-slate-800 text-base leading-relaxed">
           {[...ONLINE_APPS, ...ONLINE_WIKIS_AND_CASES.slice(0, 3)].map((tool) => (
             <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-              <dt class="font-semibold text-slate-950">
-                <a href={tool.href} target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+              <dt class="font-semibold text-slate-950 dark:text-slate-50">
+                <a href={tool.href} target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                   {tool.name} ↗
                 </a>
               </dt>
-              <dd class="sm:col-span-2 text-slate-600">{tool.description}</dd>
+              <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">{tool.description}</dd>
             </div>
           ))}
         </dl>
@@ -148,87 +148,87 @@ const ver = latestRelease?.data.version ?? '0.6.1';
 
       <!-- Source Repositories -->
       <section>
-        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 pb-2 border-b border-slate-200 mb-1">
+        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 pb-2 border-b border-slate-200 dark:border-slate-800 mb-1">
           Source Code Repositories
         </h2>
-        <dl class="divide-y divide-slate-200 text-base leading-relaxed">
+        <dl class="divide-y divide-slate-200 dark:divide-slate-800 text-base leading-relaxed">
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-            <dt class="font-semibold text-slate-950">
-              <a href="https://github.com/gsdlab/chocosolver" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+            <dt class="font-semibold text-slate-950 dark:text-slate-50">
+              <a href="https://github.com/gsdlab/chocosolver" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                 Java Compiler &amp; Solver ↗
               </a>
             </dt>
-            <dd class="sm:col-span-2 text-slate-600">
+            <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
               End-to-end Java implementation of <code>claferc</code> and <code>clafersg</code> with Choco4, Alloy, and Z3 backends.
             </dd>
           </div>
 
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-            <dt class="font-semibold text-slate-950">
-              <a href="https://github.com/gsdlab/clafer" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+            <dt class="font-semibold text-slate-950 dark:text-slate-50">
+              <a href="https://github.com/gsdlab/clafer" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                 Clafer Compiler (Haskell) ↗
               </a>
             </dt>
-            <dd class="sm:col-span-2 text-slate-600">
+            <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
               Reference compiler implementation in Haskell; compiles to Alloy, XML, HTML, graphs, and desugared Clafer.
             </dd>
           </div>
 
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-            <dt class="font-semibold text-slate-950">
-              <a href="https://github.com/gsdlab/claferIG" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+            <dt class="font-semibold text-slate-950 dark:text-slate-50">
+              <a href="https://github.com/gsdlab/claferIG" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                 Clafer Instance Generator ↗
               </a>
             </dt>
-            <dd class="sm:col-span-2 text-slate-600">
+            <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
               Interactive Alloy-based instance generator with counterexample and unsat-core inspection.
             </dd>
           </div>
 
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-            <dt class="font-semibold text-slate-950">
-              <a href="https://github.com/gsdlab/claferwiki" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+            <dt class="font-semibold text-slate-950 dark:text-slate-50">
+              <a href="https://github.com/gsdlab/claferwiki" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                 Clafer Wiki ↗
               </a>
             </dt>
-            <dd class="sm:col-span-2 text-slate-600">
+            <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
               Executable wiki engine combining natural-language documentation with checked Clafer models (wiki data in
-              <a href="https://github.com/gsdlab/clafermodelwikidata" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">model</a>,
-              <a href="https://github.com/gsdlab/railwaywikidata" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">railway</a>, and
-              <a href="https://github.com/gsdlab/trafficlightswikidata" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">traffic lights</a> repos).
+              <a href="https://github.com/gsdlab/clafermodelwikidata" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">model</a>,
+              <a href="https://github.com/gsdlab/railwaywikidata" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">railway</a>, and
+              <a href="https://github.com/gsdlab/trafficlightswikidata" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">traffic lights</a> repos).
             </dd>
           </div>
 
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-            <dt class="font-semibold text-slate-950">
+            <dt class="font-semibold text-slate-950 dark:text-slate-50">
               Web Tools Platform
             </dt>
-            <dd class="sm:col-span-2 text-slate-600">
-              <a href="https://github.com/gsdlab/ClaferIDE" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer IDE</a>,
-              <a href="https://github.com/gsdlab/ClaferConfigurator" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer Configurator</a>,
-              <a href="https://github.com/gsdlab/ClaferMooVisualizer" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer MOO Visualizer</a>, and the shared
-              <a href="https://github.com/gsdlab/ClaferToolsUICommonPlatform" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">UI Common Platform</a>.
+            <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
+              <a href="https://github.com/gsdlab/ClaferIDE" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Clafer IDE</a>,
+              <a href="https://github.com/gsdlab/ClaferConfigurator" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Clafer Configurator</a>,
+              <a href="https://github.com/gsdlab/ClaferMooVisualizer" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Clafer MOO Visualizer</a>, and the shared
+              <a href="https://github.com/gsdlab/ClaferToolsUICommonPlatform" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">UI Common Platform</a>.
             </dd>
           </div>
 
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-            <dt class="font-semibold text-slate-950">
-              <a href="https://github.com/gsdlab/ClaferCaseStudies" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293]">
+            <dt class="font-semibold text-slate-950 dark:text-slate-50">
+              <a href="https://github.com/gsdlab/ClaferCaseStudies" target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
                 Clafer Case Studies ↗
               </a>
             </dt>
-            <dd class="sm:col-span-2 text-slate-600">
+            <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
               Published automotive architecture studies and SAT/SMT by Example models verified across solvers.
             </dd>
           </div>
 
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
-            <dt class="font-semibold text-slate-950">
+            <dt class="font-semibold text-slate-950 dark:text-slate-50">
               Formal Verification (Lean 4)
             </dt>
-            <dd class="sm:col-span-2 text-slate-600">
-              <a href="https://github.com/gsdlab/clafer-semantics" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer Semantics</a> (Lean 4 &amp; Bend 2) and
-              <a href="https://github.com/gsdlab/clafer-compiler-lean" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Verified Clafer-to-Alloy Compiler</a>.
+            <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
+              <a href="https://github.com/gsdlab/clafer-semantics" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Clafer Semantics</a> (Lean 4 &amp; Bend 2) and
+              <a href="https://github.com/gsdlab/clafer-compiler-lean" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Verified Clafer-to-Alloy Compiler</a>.
             </dd>
           </div>
         </dl>
@@ -236,29 +236,29 @@ const ver = latestRelease?.data.version ?? '0.6.1';
 
       <!-- Collapsible Legacy / Deprecated -->
       <section>
-        <details class="border border-slate-200 rounded-lg px-5 py-3.5 text-sm">
-          <summary class="cursor-pointer font-semibold text-slate-700 hover:text-slate-950 select-none">
+        <details class="border border-slate-200 dark:border-slate-800 rounded-lg px-5 py-3.5 text-sm">
+          <summary class="cursor-pointer font-semibold text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white select-none">
             Legacy &amp; Deprecated Software (archive)
           </summary>
-          <ul class="mt-4 space-y-2.5 text-slate-600 list-disc pl-5">
+          <ul class="mt-4 space-y-2.5 text-slate-600 dark:text-slate-400 list-disc pl-5">
             <li>
-              <a href="https://github.com/gsdlab/claferMPS" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Clafer MPS</a>
+              <a href="https://github.com/gsdlab/claferMPS" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Clafer MPS</a>
               — Clafer and Architecture DSL implementation in JetBrains MPS.
             </li>
             <li>
-              <a href="https://gsd.uwaterloo.ca/clafer-tools-binary-distributions.html" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Historical Binary Distributions (up to 0.5.0, 2018)</a>
+              <a href="https://gsd.uwaterloo.ca/clafer-tools-binary-distributions.html" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Historical Binary Distributions (up to 0.5.0, 2018)</a>
               — Archived builds hosted on the legacy GSD Lab server.
             </li>
             <li>
-              <a href="https://github.com/gsdlab/ClaferChocoIG" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">ClaferChocoIG</a>
+              <a href="https://github.com/gsdlab/ClaferChocoIG" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">ClaferChocoIG</a>
               — Command-line Choco 3 instance generator (merged into <code>chocosolver</code>).
             </li>
             <li>
-              <a href="https://github.com/gsdlab/claferMooStandalone" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">Mooloy Multi-Objective Optimizer</a>
+              <a href="https://github.com/gsdlab/claferMooStandalone" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Mooloy Multi-Objective Optimizer</a>
               — Alloy-based exact multi-objective optimizer for attributed feature models.
             </li>
             <li>
-              <a href="https://github.com/gsdlab/ClaferSMT" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] underline decoration-[#126B8A]/50 underline-offset-2 hover:text-[#0E5670]">ClaferSMT</a>
+              <a href="https://github.com/gsdlab/ClaferSMT" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">ClaferSMT</a>
               — Earlier Python/SMT-Lib Z3 backend (last release 0.3.6.1; superseded by native Z3 in <code>clafersg</code>).
             </li>
           </ul>
