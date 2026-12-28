@@ -56,7 +56,7 @@ export const EXAMPLES: ClaferExample[] = [
     ideHref: `${IDE_EXAMPLES_BASE}Telematics_PLA.cfr`,
     ideLinkLabel: 'Open Telematics_PLA.cfr in Clafer IDE ↗',
     notation: 'FODA Feature Model',
-    backend: 'Choco4',
+    backend: 'Choco',
     verifiedCommand: 'clafersg --file telematics-feature.cfr --n 10',
     verifiedOutput: `Solving with Choco (static model)...
 === Instance 1 of 8 ===
@@ -90,7 +90,7 @@ ECU2 : plaECU ?
     ideHref: `${IDE_EXAMPLES_BASE}Telematics_PLA.cfr`,
     ideLinkLabel: 'Open Telematics_PLA.cfr in Clafer IDE ↗',
     notation: 'UML Class Diagram',
-    backend: 'Choco4',
+    backend: 'Choco',
     verifiedCommand: 'clafersg --file telematics-architecture.cfr --prettify --n 10',
     verifiedOutput: `Solving with Choco (static model)...
 === Instance 1 of 6 ===
@@ -113,7 +113,7 @@ Generated 6 instance(s) within the scope`,
     ideHref: `${IDE_EXAMPLES_BASE}Telematics_PLA.cfr`,
     ideLinkLabel: 'Open Telematics_PLA.cfr in Clafer IDE ↗',
     notation: 'UML Object Diagram',
-    backend: 'Choco4',
+    backend: 'Choco',
     verifiedCommand: 'clafersg --file telematics-object.cfr --prettify --n 5',
     verifiedOutput: `ECU1
   plaDisplay

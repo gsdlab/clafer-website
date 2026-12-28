@@ -13,7 +13,7 @@ export async function GET(context: APIContext) {
   const lines = [
     '# Clafer',
     '',
-    '> Clafer (class, feature, reference) is an open-source lightweight modeling language unifying class models, feature models, and temporal specifications, with automated solving via Choco4, Alloy, and Z3.',
+    '> Clafer (class, feature, reference) is an open-source lightweight modeling language unifying class models, feature models, and temporal specifications, with automated solving via Choco, Alloy, and Z3.',
     '',
     `Current release: v${ver}. For an overview digest with verified standalone .cfr models for agents, see [llms-full.txt](${abs('/llms-full.txt')}).`,
     '',
