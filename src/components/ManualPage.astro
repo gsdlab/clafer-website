@@ -1,0 +1,341 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import VersionSwitcher from './VersionSwitcher.astro';
+import {
+  getDefaultManualVersion,
+  docsIndexRoutePath,
+  manualRoutePath,
+  type ManualVersionConfig,
+} from '../data/manuals';
+import { url } from '../utils/url';
+
+interface Props {
+  entry: CollectionEntry<'manuals'>;
+  versionConfig: ManualVersionConfig;
+  isVersionedRoute: boolean;
+}
+
+const { entry, versionConfig, isVersionedRoute } = Astro.props;
+const { Content, headings } = await render(entry);
+const data = entry.data;
+
+const routeVersion = isVersionedRoute ? versionConfig.version : undefined;
+const indexHref = url(docsIndexRoutePath(routeVersion));
+const manualHref = (slug: string) => url(manualRoutePath(slug, routeVersion));
+
+const defaultVersion = getDefaultManualVersion();
+const latestHasSlug = defaultVersion.manuals.some((m) => m.slug === data.manualSlug);
+const latestTargetHref = url(
+  latestHasSlug ? manualRoutePath(data.manualSlug) : docsIndexRoutePath()
+);
+
+// Unversioned latest pages and archived older-version pages are self-canonical.
+// The versioned permalink of the current latest release canonicalizes to the unversioned latest URL.
+const canonicalPath = data.isLatest
+  ? manualRoutePath(data.manualSlug)
+  : manualRoutePath(data.manualSlug, versionConfig.version);
+
+const siteOrigin = Astro.site ?? new URL('https://clafer.org');
+const canonicalUrl = new URL(url(canonicalPath), siteOrigin).toString();
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: data.title,
+  description: data.description,
+  version: data.version,
+  datePublished: data.released,
+  url: canonicalUrl,
+  publisher: {
+    '@type': 'Organization',
+    name: 'Clafer Project (WISE Lab & MODELS Group)',
+    url: new URL(url('/'), siteOrigin).toString(),
+  },
+};
+
+const languageManuals = versionConfig.manuals.filter((m) => m.section === 'language-reference');
+const solverManuals = versionConfig.manuals.filter((m) => m.section === 'solvers-and-toolchains');
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+
+const orderedManuals = [...languageManuals, ...solverManuals];
+const currentIdx = orderedManuals.findIndex((m) => m.slug === data.manualSlug);
+const prevManual = currentIdx > 0 ? orderedManuals[currentIdx - 1] : null;
+const nextManual = currentIdx >= 0 && currentIdx < orderedManuals.length - 1 ? orderedManuals[currentIdx + 1] : null;
+
+const pageTitle = isVersionedRoute ? `${data.title} (v${data.version})` : data.title;
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={data.description}
+  activeNav="learn"
+  jsonLd={jsonLd}
+  canonicalPath={canonicalPath}
+>
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
+    <!-- Top bar: Breadcrumb + Version switcher -->
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-200 dark:border-slate-800 mb-6">
+      <nav class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400" aria-label="Breadcrumb">
+        <a href={indexHref} class="hover:text-[#126B8A] dark:hover:text-[#4db8d8] font-medium">Documentation</a>
+        <span aria-hidden="true">/</span>
+        <span class="font-mono text-slate-700 dark:text-slate-300">v{data.version}</span>
+        <span aria-hidden="true">/</span>
+        <span class="text-slate-900 dark:text-slate-100 font-medium">{data.shortTitle}</span>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <VersionSwitcher currentVersion={versionConfig} currentSlug={data.manualSlug} />
+        <a
+          href={data.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-[#126B8A] dark:hover:text-[#4db8d8]"
+        >
+          <span>Source ({data.tag})</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+
+    {!data.isLatest && (
+      <div class="mb-6 rounded-lg border border-amber-300/80 dark:border-amber-700/60 bg-amber-50 dark:bg-amber-950/30 px-4 py-3 text-sm text-amber-950 dark:text-amber-100 flex flex-wrap items-center justify-between gap-2">
+        <span>
+          You are viewing documentation for Clafer <strong class="font-mono">v{data.version}</strong>.
+        </span>
+        <a
+          href={latestTargetHref}
+          class="font-semibold text-[#126B8A] dark:text-[#7cd0e8] underline underline-offset-2"
+        >
+          Switch to latest stable (v{defaultVersion.version}) →
+        </a>
+      </div>
+    )}
+
+    <!-- Mobile Manuals Drawer -->
+    <details class="lg:hidden mb-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 px-3.5 py-2.5 text-sm">
+      <summary class="font-semibold text-slate-900 dark:text-slate-100 cursor-pointer select-none">
+        Manuals in v{data.version}
+      </summary>
+      <div class="mt-3 space-y-3 pb-1">
+        {languageManuals.length > 0 && (
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+              Language Reference
+            </div>
+            <ul class="space-y-1">
+              {languageManuals.map((m) => (
+                <li>
+                  <a
+                    href={manualHref(m.slug)}
+                    aria-current={m.slug === data.manualSlug ? 'page' : undefined}
+                    class:list={[
+                      'block py-1 px-2 rounded text-xs',
+                      m.slug === data.manualSlug
+                        ? 'bg-[#eef7fb] dark:bg-[#0c2d3d] text-[#126B8A] dark:text-[#7cd0e8] font-semibold'
+                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800',
+                    ]}
+                  >
+                    {m.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {solverManuals.length > 0 && (
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">
+              Solvers &amp; Toolchain
+            </div>
+            <ul class="space-y-1">
+              {solverManuals.map((m) => (
+                <li>
+                  <a
+                    href={manualHref(m.slug)}
+                    aria-current={m.slug === data.manualSlug ? 'page' : undefined}
+                    class:list={[
+                      'block py-1 px-2 rounded text-xs',
+                      m.slug === data.manualSlug
+                        ? 'bg-[#eef7fb] dark:bg-[#0c2d3d] text-[#126B8A] dark:text-[#7cd0e8] font-semibold'
+                        : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800',
+                    ]}
+                  >
+                    {m.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+    </details>
+
+    <div class="lg:flex lg:items-start lg:gap-10">
+      <!-- Left Sidebar: Manuals in this version -->
+      <aside class="hidden lg:block lg:w-56 shrink-0 sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pr-2" aria-label="Manuals navigation">
+        <nav class="space-y-6 text-sm">
+          {languageManuals.length > 0 && (
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 px-2">
+                Language Reference
+              </div>
+              <ul class="space-y-0.5">
+                {languageManuals.map((m) => (
+                  <li>
+                    <a
+                      href={manualHref(m.slug)}
+                      aria-current={m.slug === data.manualSlug ? 'page' : undefined}
+                      class:list={[
+                        'block px-2 py-1.5 rounded-md text-[13px] leading-snug transition',
+                        m.slug === data.manualSlug
+                          ? 'bg-[#eef7fb] dark:bg-[#0c2d3d] text-[#126B8A] dark:text-[#7cd0e8] font-semibold'
+                          : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-950 dark:hover:text-white',
+                      ]}
+                    >
+                      {m.shortTitle}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          {solverManuals.length > 0 && (
+            <div>
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2 px-2">
+                Solvers &amp; Toolchain
+              </div>
+              <ul class="space-y-0.5">
+                {solverManuals.map((m) => (
+                  <li>
+                    <a
+                      href={manualHref(m.slug)}
+                      aria-current={m.slug === data.manualSlug ? 'page' : undefined}
+                      class:list={[
+                        'block px-2 py-1.5 rounded-md text-[13px] leading-snug transition',
+                        m.slug === data.manualSlug
+                          ? 'bg-[#eef7fb] dark:bg-[#0c2d3d] text-[#126B8A] dark:text-[#7cd0e8] font-semibold'
+                          : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 hover:text-slate-950 dark:hover:text-white',
+                      ]}
+                    >
+                      {m.shortTitle}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div class="pt-4 border-t border-slate-200 dark:border-slate-800 px-2">
+            <a
+              href={indexHref}
+              class="text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-[#126B8A] dark:hover:text-[#4db8d8]"
+            >
+              ← All v{data.version} docs
+            </a>
+          </div>
+        </nav>
+      </aside>
+
+      <!-- Main Manual Article -->
+      <article class="min-w-0 flex-1 max-w-3xl">
+        <header class="pb-6 border-b border-slate-200 dark:border-slate-800 mb-8">
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-950 dark:text-slate-50 leading-tight">
+            {data.title}
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed mt-2.5">
+            {data.description}
+          </p>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500 dark:text-slate-400 mt-3">
+            <span>
+              Release <strong class="font-mono font-semibold text-slate-700 dark:text-slate-200">v{data.version}</strong>
+            </span>
+            <span aria-hidden="true">·</span>
+            <span>
+              Source:{' '}
+              <a
+                href={data.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-mono text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]"
+              >
+                {data.repo}@{data.tag}:{data.sourcePath} ↗
+              </a>
+            </span>
+          </div>
+        </header>
+
+        {tocHeadings.length > 0 && (
+          <details class="xl:hidden mb-8 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 px-3.5 py-2.5 text-sm">
+            <summary class="font-semibold text-slate-900 dark:text-slate-100 cursor-pointer select-none">
+              On this page
+            </summary>
+            <ul class="mt-2.5 space-y-1 text-xs">
+              {tocHeadings.map((h) => (
+                <li class={h.depth === 3 ? 'pl-3' : ''}>
+                  <a
+                    href={`#${h.slug}`}
+                    class="block py-0.5 text-slate-600 dark:text-slate-400 hover:text-[#126B8A] dark:hover:text-[#4db8d8]"
+                  >
+                    {h.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </details>
+        )}
+
+        <div class="prose prose-slate dark:prose-invert max-w-none prose-manual">
+          <Content />
+        </div>
+
+        <nav class="mt-12 pt-6 border-t border-slate-200 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm" aria-label="Adjacent manuals">
+          <div>
+            {prevManual && (
+              <a href={manualHref(prevManual.slug)} class="group block">
+                <div class="text-xs text-slate-500 dark:text-slate-400 mb-0.5">← Previous</div>
+                <div class="font-semibold text-slate-900 dark:text-slate-100 group-hover:text-[#126B8A] dark:group-hover:text-[#4db8d8] transition">
+                  {prevManual.title}
+                </div>
+              </a>
+            )}
+          </div>
+          <div class="sm:text-right">
+            {nextManual && (
+              <a href={manualHref(nextManual.slug)} class="group block">
+                <div class="text-xs text-slate-500 dark:text-slate-400 mb-0.5">Next →</div>
+                <div class="font-semibold text-slate-900 dark:text-slate-100 group-hover:text-[#126B8A] dark:group-hover:text-[#4db8d8] transition">
+                  {nextManual.title}
+                </div>
+              </a>
+            )}
+          </div>
+        </nav>
+      </article>
+
+      <!-- Right Sidebar: On this page TOC -->
+      {tocHeadings.length > 0 && (
+        <aside class="hidden xl:block xl:w-56 shrink-0 sticky top-24 max-h-[calc(100dvh-7rem)] overflow-y-auto pl-2" aria-label="On this page">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">
+            On this page
+          </div>
+          <ul class="space-y-1 text-xs border-l border-slate-200 dark:border-slate-800">
+            {tocHeadings.map((h) => (
+              <li>
+                <a
+                  href={`#${h.slug}`}
+                  class:list={[
+                    'block py-0.5 leading-snug text-slate-600 dark:text-slate-400 hover:text-[#126B8A] dark:hover:text-[#4db8d8] transition',
+                    h.depth === 3 ? 'pl-5' : 'pl-3 font-medium text-slate-700 dark:text-slate-300',
+                  ]}
+                >
+                  {h.text}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+    </div>
+  </div>
+</BaseLayout>

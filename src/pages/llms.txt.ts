@@ -1,6 +1,7 @@
 import type { APIContext } from 'astro';
 import { BINARY_DISTRIBUTIONS_URL, ONLINE_APPS, ONLINE_WIKIS_AND_CASES } from '../data/site';
 import { DOC_ANCHORS, EXAMPLE_ANCHORS } from '../data/firstModel';
+import { getDefaultManualVersion, manualRoutePath } from '../data/manuals';
 import { getLatestRelease, getSortedPosts, url } from '../utils/url';
 
 export async function GET(context: APIContext) {
@@ -9,6 +10,7 @@ export async function GET(context: APIContext) {
   const posts = await getSortedPosts();
   const latest = await getLatestRelease();
   const ver = latest?.data.version ?? '0.6.1';
+  const defaultManuals = getDefaultManualVersion();
 
   const lines = [
     '# Clafer',
@@ -20,8 +22,8 @@ export async function GET(context: APIContext) {
     '## For AI Agents',
     '',
     '- [Clafer Agent Skills](https://github.com/gsdlab/clafer-skills): Ready-to-use modeling, checking, and debugging skills for AI coding agents.',
-    '- [Clafer Cheat Sheet](https://github.com/gsdlab/clafer/blob/master/doc/CheatSheet.md): Complete language syntax, type system, temporal operators, and backend compatibility matrix.',
-    '- [Z3 Backend Guide](https://github.com/gsdlab/chocosolver/blob/master/z3/README.md): Solving exact reals, doubles, unbounded integers, strings, and temporal optimization with Z3.',
+    `- [Clafer Cheat Sheet (v${defaultManuals.version})](${abs(manualRoutePath('cheat-sheet'))}): Complete language syntax, type system, temporal operators, and backend compatibility matrix.`,
+    `- [Z3 Backend Guide (v${defaultManuals.version})](${abs(manualRoutePath('z3'))}): Solving exact reals, doubles, unbounded integers, strings, and temporal optimization with Z3.`,
     '- [Agent Overview Digest (llms-full.txt)](' + abs('/llms-full.txt') + '): Verified standalone .cfr examples, CLI workflow, and solver selection summary.',
     '',
     '## Online Tools',
@@ -36,7 +38,8 @@ export async function GET(context: APIContext) {
     `- [About Clafer](${abs('/about/')}): Core concepts and capabilities of lightweight modeling.`,
     `- [Examples](${abs('/examples/')}): Feature models, meta-models, class/object diagrams, temporal state machines, and Z3 optimization.`,
     ...EXAMPLE_ANCHORS.map((a) => `  - [${a.label}](${abs(`/examples/#${a.id}`)})`),
-    `- [Documentation](${abs('/documentation/')}): Language references, solver guides, tutorials, and formal semantics.`,
+    `- [Documentation](${abs('/documentation/')}): Versioned manuals (v${defaultManuals.version}), language references, solver guides, tutorials, and formal semantics.`,
+    ...defaultManuals.manuals.map((m) => `  - [${m.title}](${abs(manualRoutePath(m.slug))}): ${m.description}`),
     ...DOC_ANCHORS.map((a) => `  - [${a.label}](${abs(`/documentation/#${a.id}`)})`),
     `- [Install & Tools](${abs('/install/')}): Standalone Java bundle (${BINARY_DISTRIBUTIONS_URL}), VS Code & Sublime extensions, agent skills, and repositories.`,
     `- [Publications](${abs('/publications/')}): Academic papers, theses, and Lean 4 formalization artifacts.`,

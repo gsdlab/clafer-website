@@ -31,6 +31,8 @@ jobs:
           cache: npm
       - name: Check dependency locks and pinning
         run: node scripts/check-dependencies.mjs
+      - name: Test versioned manual sync and link rewriting
+        run: node --test scripts/test-sync-manuals.mjs
       - run: npm ci --ignore-scripts
       - name: Verify npm registry signatures
         run: npm audit signatures

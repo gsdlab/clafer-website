@@ -1,0 +1,28 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import ManualPage from '../../../../components/ManualPage.astro';
+import { getManualVersion, type ManualVersionConfig } from '../../../../data/manuals';
+
+export async function getStaticPaths() {
+  const manuals = await getCollection('manuals');
+  return manuals.map((entry) => {
+    const versionConfig = getManualVersion(entry.data.version);
+    if (!versionConfig) {
+      throw new Error(`Manual version "${entry.data.version}" missing from manuals.json`);
+    }
+    return {
+      params: { version: entry.data.version, slug: entry.data.manualSlug },
+      props: { entry, versionConfig },
+    };
+  });
+}
+
+interface Props {
+  entry: CollectionEntry<'manuals'>;
+  versionConfig: ManualVersionConfig;
+}
+
+const { entry, versionConfig } = Astro.props;
+---
+
+<ManualPage entry={entry} versionConfig={versionConfig} isVersionedRoute={true} />

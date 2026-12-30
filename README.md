@@ -47,6 +47,17 @@ Adding a release post automatically updates:
 - The current version badge on `/install/`
 - The `/releases/` archive and `/rss.xml` feed
 
+## Publishing Versioned Manuals for a New Release
+
+Manuals stay in their source repositories (`gsdlab/clafer` and `gsdlab/chocosolver`) as the single source of truth and are fetched at build time by `scripts/sync-manuals.mjs` from immutable commit SHAs pinned in `src/data/manuals.json` (verified by SHA-256).
+
+- The latest stable release is served at unversioned paths (`/documentation/` and `/documentation/<slug>/`), while every published release also has immutable versioned URLs (`/documentation/<version>/` and `/documentation/<version>/<slug>/`).
+- To add a new release (for example `0.6.2` once tagged):
+  1. Add a new version entry to `src/data/manuals.json` (with each repo's release `tag`, 40-char `commit` SHA, and `manuals` list) and set `defaultVersion` to the new release.
+  2. Run `node scripts/sync-manuals.mjs --update-hashes` to fetch the release-tag sources, record their SHA-256 hashes in `src/data/manuals.json`, and verify all internal links and heading anchors.
+  3. Run `npm run check && npm run build && node scripts/check-built-site.mjs`.
+  - For offline development, pass `CLAFER_REPO_DIR=/path/to/clafer CHOCOSOLVER_REPO_DIR=/path/to/chocosolver` to read the pinned commits from local git checkouts instead of GitHub.
+
 ## URL Compatibility
 
 All legacy Blogger URLs from 2012–2026 are preserved so existing links and academic citations do not break:

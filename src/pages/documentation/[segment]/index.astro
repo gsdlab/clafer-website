@@ -1,0 +1,66 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import DocumentationIndex from '../../../components/DocumentationIndex.astro';
+import ManualPage from '../../../components/ManualPage.astro';
+import {
+  MANUALS_MANIFEST,
+  getDefaultManualVersion,
+  type ManualVersionConfig,
+} from '../../../data/manuals';
+
+type PageProps =
+  | {
+      kind: 'manual';
+      entry: CollectionEntry<'manuals'>;
+      versionConfig: ManualVersionConfig;
+    }
+  | {
+      kind: 'version-index';
+      versionConfig: ManualVersionConfig;
+    };
+
+export async function getStaticPaths() {
+  const defaultVersion = getDefaultManualVersion();
+  const latestManuals = await getCollection(
+    'manuals',
+    (entry) => entry.data.version === defaultVersion.version
+  );
+
+  const seen = new Set<string>();
+  const paths: Array<{ params: { segment: string }; props: PageProps }> = [];
+
+  for (const entry of latestManuals) {
+    const segment = entry.data.manualSlug;
+    if (seen.has(segment)) {
+      throw new Error(`Duplicate documentation route segment: ${segment}`);
+    }
+    seen.add(segment);
+    paths.push({
+      params: { segment },
+      props: { kind: 'manual', entry, versionConfig: defaultVersion },
+    });
+  }
+
+  for (const versionConfig of MANUALS_MANIFEST.versions) {
+    const segment = versionConfig.version;
+    if (seen.has(segment)) {
+      throw new Error(`Version "${segment}" collides with a manual slug under /documentation/`);
+    }
+    seen.add(segment);
+    paths.push({
+      params: { segment },
+      props: { kind: 'version-index', versionConfig },
+    });
+  }
+
+  return paths;
+}
+
+const props = Astro.props as PageProps;
+---
+
+{props.kind === 'manual' ? (
+  <ManualPage entry={props.entry} versionConfig={props.versionConfig} isVersionedRoute={false} />
+) : (
+  <DocumentationIndex versionConfig={props.versionConfig} isVersionedRoute={true} />
+)}
