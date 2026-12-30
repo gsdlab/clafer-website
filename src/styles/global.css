@@ -303,6 +303,13 @@ html[data-theme="dark"] .astro-code span {
   padding: 0.625rem 0.75rem;
 }
 
+/* Keep wide reference tables (e.g. backend compatibility matrix) horizontally scrollable */
+.prose-manual table {
+  display: block;
+  overflow-x: auto;
+  max-width: 100%;
+}
+
 /* Hero code showcase pre styling */
 .hero-code pre {
   margin: 0 !important;

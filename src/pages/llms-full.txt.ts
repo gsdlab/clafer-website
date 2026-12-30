@@ -2,6 +2,7 @@ import type { APIContext } from 'astro';
 import { BINARY_DISTRIBUTIONS_URL, ONLINE_APPS, ONLINE_WIKIS_AND_CASES } from '../data/site';
 import { DOC_ANCHORS, EXAMPLE_ANCHORS, FIRST_MODEL_GUIDE } from '../data/firstModel';
 import { EXAMPLES, VERIFIED_CLAFER_BUILD, VERIFIED_CLAFER_VERSION } from '../data/examples';
+import { getDefaultManualVersion, manualRoutePath } from '../data/manuals';
 import { getLatestRelease, getSortedPosts, url } from '../utils/url';
 
 export async function GET(context: APIContext) {
@@ -10,6 +11,7 @@ export async function GET(context: APIContext) {
   const posts = await getSortedPosts();
   const latest = await getLatestRelease();
   const ver = latest?.data.version ?? VERIFIED_CLAFER_VERSION;
+  const defaultManuals = getDefaultManualVersion();
 
   const exampleSections = EXAMPLES.map(
     (ex, idx) => `### ${idx + 1}. ${ex.label} (${ex.fileName})
@@ -37,8 +39,8 @@ Scope: This digest is an overview synchronized with the website's verified examp
 - Website: ${abs('/')}
 - Latest Release: v${ver}
 - Agent Skills Repository: https://github.com/gsdlab/clafer-skills
-- Authoritative Language Cheat Sheet: https://github.com/gsdlab/clafer/blob/master/doc/CheatSheet.md
-- Authoritative Z3 Backend Guide: https://github.com/gsdlab/chocosolver/blob/master/z3/README.md
+- Authoritative Language Cheat Sheet (v${defaultManuals.version}): ${abs(manualRoutePath('cheat-sheet'))}
+- Authoritative Z3 Backend Guide (v${defaultManuals.version}): ${abs(manualRoutePath('z3'))}
 - Binary Distributions (Java 21+ bundle with Choco, Alloy, Z3): ${BINARY_DISTRIBUTIONS_URL}
 - GitHub Organization: https://github.com/gsdlab
 
@@ -98,9 +100,7 @@ ${ONLINE_WIKIS_AND_CASES.map((t) => `- **${t.name}** (${t.href}): ${t.descriptio
 
 ## Key Documentation & Repositories
 
-- Clafer Cheat Sheet & Backend Compatibility: https://github.com/gsdlab/clafer/blob/master/doc/CheatSheet.md
-- Z3 Guide: https://github.com/gsdlab/chocosolver/blob/master/z3/README.md
-- Java Toolchain Migration Guide: https://github.com/gsdlab/chocosolver/blob/master/MIGRATING_TO_JAVA.md
+${defaultManuals.manuals.map((m) => `- ${m.title} (v${defaultManuals.version}): ${abs(manualRoutePath(m.slug))}`).join('\n')}
 - Java Compiler & Solvers (\`chocosolver\`): https://github.com/gsdlab/chocosolver
 - Haskell Reference Compiler (\`clafer\`): https://github.com/gsdlab/clafer
 - VS Code Extension: https://github.com/gsdlab/clafer-vscode

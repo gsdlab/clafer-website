@@ -1,0 +1,89 @@
+---
+import {
+  MANUALS_MANIFEST,
+  docsIndexRoutePath,
+  isLatestManualVersion,
+  manualRoutePath,
+  type ManualVersionConfig,
+} from '../data/manuals';
+import { url } from '../utils/url';
+
+interface Props {
+  currentVersion: ManualVersionConfig;
+  currentSlug?: string;
+}
+
+const { currentVersion, currentSlug } = Astro.props;
+const versions = MANUALS_MANIFEST.versions;
+const isCurrentLatest = isLatestManualVersion(currentVersion.version);
+
+function hrefForVersion(target: ManualVersionConfig): string {
+  const latest = isLatestManualVersion(target.version);
+  if (currentSlug) {
+    const hasSlug = target.manuals.some((m) => m.slug === currentSlug);
+    if (hasSlug) {
+      return url(latest ? manualRoutePath(currentSlug) : manualRoutePath(currentSlug, target.version));
+    }
+  }
+  return url(latest ? docsIndexRoutePath() : docsIndexRoutePath(target.version));
+}
+---
+
+<details class="relative inline-block text-left" data-nav-disclosure="doc-version">
+  <summary
+    class="nav-summary inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-xs font-mono font-semibold text-slate-800 dark:text-slate-200 hover:border-[#126B8A] dark:hover:border-[#4db8d8] cursor-pointer select-none transition"
+    aria-label={`Documentation version ${currentVersion.version}`}
+  >
+    <span>v{currentVersion.version}</span>
+    {isCurrentLatest && (
+      <span class="px-1.5 py-0.5 rounded bg-[#eef7fb] dark:bg-[#0c2d3d] text-[#126B8A] dark:text-[#7cd0e8] font-sans font-semibold text-[10px] uppercase tracking-wider">
+        latest
+      </span>
+    )}
+    <svg class="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+    </svg>
+  </summary>
+
+  <div class="absolute right-0 mt-1.5 w-56 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-lg p-1.5 z-30">
+    <div class="px-2 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+      Release manuals
+    </div>
+    <ul class="space-y-0.5">
+      {versions.map((ver) => {
+        const active = ver.version === currentVersion.version;
+        const latest = isLatestManualVersion(ver.version);
+        const permalink = currentSlug
+          ? url(manualRoutePath(currentSlug, ver.version))
+          : url(docsIndexRoutePath(ver.version));
+        return (
+          <li>
+            <a
+              href={hrefForVersion(ver)}
+              aria-current={active ? 'true' : undefined}
+              class:list={[
+                'flex items-center justify-between gap-2 px-2 py-1.5 rounded text-xs transition',
+                active
+                  ? 'bg-[#eef7fb] dark:bg-[#0c2d3d] text-[#126B8A] dark:text-[#7cd0e8] font-semibold'
+                  : 'text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800',
+              ]}
+            >
+              <span class="font-mono">v{ver.version}</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">
+                {latest ? 'latest stable' : ver.released}
+              </span>
+            </a>
+            {active && latest && (
+              <a
+                href={permalink}
+                class="block px-2 py-1 text-[11px] text-slate-500 dark:text-slate-400 hover:text-[#126B8A] dark:hover:text-[#4db8d8]"
+              >
+                Pinned URL (v{ver.version}) →
+              </a>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</details>

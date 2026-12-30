@@ -19,4 +19,23 @@ const posts = defineCollection({
   }),
 });
 
-export const collections = { posts };
+const manuals = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/manuals' }),
+  schema: z.object({
+    version: z.string(),
+    manualSlug: z.string(),
+    title: z.string(),
+    shortTitle: z.string(),
+    section: z.enum(['language-reference', 'solvers-and-toolchains']),
+    description: z.string(),
+    repo: z.string(),
+    sourcePath: z.string(),
+    tag: z.string(),
+    commit: z.string(),
+    sourceUrl: z.url(),
+    released: z.string(),
+    isLatest: z.boolean(),
+  }),
+});
+
+export const collections = { posts, manuals };

@@ -9,12 +9,15 @@ import { resolve } from 'node:path';
  */
 
 const dist = resolve('dist');
+const manifest = JSON.parse(await readFile(resolve('src/data/manuals.json'), 'utf8'));
+const defaultVersion = manifest.versions.find((v) => v.version === manifest.defaultVersion);
 const curatedPages = [
   'index.html',
   'first-model/index.html',
   'about/index.html',
   'examples/index.html',
   'documentation/index.html',
+  ...(defaultVersion ? defaultVersion.manuals.map((m) => `documentation/${m.slug}/index.html`) : []),
   'install/index.html',
   'publications/index.html',
   'people/index.html',

@@ -1,0 +1,76 @@
+{
+  "defaultVersion": "0.6.1",
+  "versions": [
+    {
+      "version": "0.6.1",
+      "released": "2026-12-22",
+      "releasePostPath": "/2026/12/clafer-tools-and-web-tools-061-released.html",
+      "repos": {
+        "clafer": {
+          "owner": "gsdlab",
+          "repo": "clafer",
+          "tag": "0.6.1",
+          "commit": "2e7ac7ee09ab52b346e1eb5a6537bee598082793"
+        },
+        "chocosolver": {
+          "owner": "gsdlab",
+          "repo": "chocosolver",
+          "tag": "0.6.1",
+          "commit": "7b190027b0eaacedf8be7dddcf60f40c944f94d7"
+        }
+      },
+      "manuals": [
+        {
+          "slug": "cheat-sheet",
+          "title": "Clafer Cheat Sheet",
+          "shortTitle": "Cheat Sheet",
+          "section": "language-reference",
+          "description": "Complete language syntax, typing, constraints, temporal operators, and backend compatibility matrix.",
+          "repo": "clafer",
+          "path": "doc/CheatSheet.md",
+          "sha256": "e7c817571b93161e32da8f29ee23385a46c2e109e1e1ddbae2cc9839202697ce"
+        },
+        {
+          "slug": "z3",
+          "title": "Z3 Backend Guide",
+          "shortTitle": "Z3 Backend",
+          "section": "solvers-and-toolchains",
+          "description": "Using clafersg --backend z3 for unbounded integers, exact reals and decimals, IEEE 754 doubles, native strings, and temporal optimization.",
+          "repo": "chocosolver",
+          "path": "z3/README.md",
+          "sha256": "2e60627535e0473609fd3ada027bc0a06e9eaffda3db3643bf4fa19cae92c795"
+        },
+        {
+          "slug": "migrating-to-java",
+          "title": "Migrating to the Java Toolchain",
+          "shortTitle": "Migration Guide",
+          "section": "solvers-and-toolchains",
+          "description": "Transitioning from the legacy Haskell compiler and Alloy/Choco pipeline to the unified Java claferc and clafersg toolchain.",
+          "repo": "chocosolver",
+          "path": "MIGRATING_TO_JAVA.md",
+          "sha256": "37a412d6d59292b7cd663c11331323bfa2b612440a1414f88861871ca914855e"
+        },
+        {
+          "slug": "cli-compatibility",
+          "title": "Native Compiler CLI Compatibility",
+          "shortTitle": "CLI Compatibility",
+          "section": "solvers-and-toolchains",
+          "description": "Compatibility contract for claferc options, validation, Ecore conversion, formatted help, and experimental layout.",
+          "repo": "chocosolver",
+          "path": "frontend/CLI_COMPATIBILITY.md",
+          "sha256": "c87fc4a7ead218bd448e86fe981e0f2b6979a580f770d947b55d686a7b3cacf6"
+        },
+        {
+          "slug": "temporal-semantics",
+          "title": "Temporal Semantics Checks",
+          "shortTitle": "Temporal Semantics",
+          "section": "solvers-and-toolchains",
+          "description": "Independent nuXmv LTL equivalence verification of Dwyer temporal patterns and past-time operators in the Java frontend.",
+          "repo": "chocosolver",
+          "path": "frontend/TEMPORAL_SEMANTICS.md",
+          "sha256": "8c4ffb091f5c0c9dcc527b72638e1b94ec158b8a3d9f6d451a16ae9fbdd092fb"
+        }
+      ]
+    }
+  ]
+}
