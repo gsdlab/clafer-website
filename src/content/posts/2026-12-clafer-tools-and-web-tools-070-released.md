@@ -125,7 +125,10 @@ Kacper Bąk modeled problems from all 28 chapters of Dennis Yurichev's [SAT/SMT 
 - **[Clafer skills for Claude Code](https://github.com/gsdlab/clafer-skills)**, [release pull request (0.7.0)](https://github.com/gsdlab/clafer-skills/pull/6).
   - how to prove temporal assertions with Z3, and what each result means
 - **Web tools**, release pull requests (0.7.0): [ClaferIDE](https://github.com/gsdlab/ClaferIDE/pull/40), [ClaferConfigurator](https://github.com/gsdlab/ClaferConfigurator/pull/31) and [ClaferMooVisualizer](https://github.com/gsdlab/ClaferMooVisualizer/pull/47).
-  - work with the new instance names, and still read instances saved with earlier versions
+  - run `claferc` and `clafersg` 0.7.0, so models can use the new language constructs, e.g., bitvectors and indexed sequences
+  - ClaferConfigurator and ClaferMooVisualizer treat `real`, `double` and bitvector attributes as numbers in ranges, filters and sorting, and the table shows their exact values, e.g., `1/3`
+  - ClaferConfigurator and ClaferMooVisualizer read the JSON output of `clafersg`, so the new instance names do not affect features and objectives. They still read instances saved with earlier versions; save new ones for upload with `--json`
+  - ClaferMooVisualizer shows the cause when an instance file cannot be read
 
 ## Download
 
