@@ -230,12 +230,12 @@ for col in 0..8
 for br in 0..2
   for bc in 0..2
     [ #r[(3 * br)..(3 * br + 2)].c[(3 * bc)..(3 * bc + 2)].dref = 9 ]`,
-    headline: 'Compile-time grids, slices & templates with zero runtime overhead',
-    why: 'Fixed-length arrays (c[9]), slices, static for loops, and parameterized templates (Grid<9, 9, Cell>) elaborate at compile time into plain static clafers—staying portable across Choco, Z3, and Alloy.',
+    headline: 'Compile-time grids, slices & templates across all three backends',
+    why: 'Fixed-length arrays (c[9]), slices, static for loops, and parameterized templates (Grid<9, 9, Cell>) elaborate at compile time into plain static clafers—eliminating hand-numbered grids while staying portable across Choco, Z3, and Alloy.',
     bars: [
-      { label: 'One-hot Grid<9,9> (38 LOC)', pct: 94, value: '1.07 s Z3 · 1.99 s Choco · 2.39 s Alloy', highlight: true },
-      { label: 'Indexed Row + c[9] (34 LOC)', pct: 100, value: '1.14 s Z3 · 1.75 s Choco', highlight: true },
-      { label: 'Native Z3Py ref', pct: 41, value: '0.47 s total · Python', highlight: false },
+      { label: 'Z3 (34–38 LOC)', pct: 48, value: '1.07–1.14 s', highlight: true },
+      { label: 'Choco (34–38 LOC)', pct: 83, value: '1.75–1.99 s', highlight: true },
+      { label: 'Alloy (Grid<9,9> · 38 LOC)', pct: 100, value: '2.39 s', highlight: false },
     ],
     cli: '$ clafersg --backend z3 --file sudoku/book.cfr -n 1',
   },
