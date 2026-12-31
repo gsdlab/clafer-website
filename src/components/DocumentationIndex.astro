@@ -210,6 +210,20 @@ const title = isVersionedRoute ? `Documentation (v${versionConfig.version})` : '
             </div>
           ))}
 
+          <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
+            <dt class="font-semibold text-slate-950 dark:text-slate-50">
+              <a href={url('/evaluation/backends/')} class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
+                Choosing a Backend &amp; Evaluation
+              </a>
+            </dt>
+            <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
+              Interactive workload picker, capability matrix, matched benchmarks for Choco, Z3, and Alloy, plus the{' '}
+              <a href={url('/evaluation/sat-smt/')} class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">28-chapter SAT/SMT study</a>{' '}
+              and{' '}
+              <a href={url('/evaluation/case-studies/')} class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">real-world case studies</a>.
+            </dd>
+          </div>
+
           {chocoRepo && (
             <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
               <dt class="font-semibold text-slate-950 dark:text-slate-50">

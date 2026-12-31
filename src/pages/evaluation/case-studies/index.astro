@@ -1,0 +1,199 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import EvaluationSubnav from '../../../components/EvaluationSubnav.astro';
+import {
+  EVALUATION_TIMELINE,
+  ICSE_STUDY_METRICS,
+} from '../../../data/evaluation';
+---
+
+<BaseLayout
+  title="Case Studies & Impact"
+  description="Real-world Clafer case studies and adoption: Linux 2.6.32 kernel, automotive E/E architectures, SAE AADL, cloud MOO, ICSE 2014 comprehension study, Lean 4 formalization, and teaching."
+  activeNav="evaluation"
+>
+  <EvaluationSubnav active="case-studies" />
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 space-y-16">
+    <div class="space-y-3">
+      <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 dark:text-slate-50">Case Studies, Human Factors &amp; Teaching</h1>
+      <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-3xl">
+        From the 6,784-feature Linux kernel model that originally stressed Clafer to multi-objective automotive E/E architectures, controlled user studies, mechanized Lean 4 proofs, and university teaching.
+      </p>
+    </div>
+
+    <!-- 4 Real-World Scale Cards with Direct Model Links -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Linux 2.6.32 -->
+      <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 space-y-4">
+        <div class="flex items-baseline justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-950 dark:text-slate-50">Linux 2.6.32 Kconfig</h2>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">6,784 features · 6,058 constraints</div>
+          </div>
+          <span class="text-lg font-extrabold font-mono text-[#126B8A] dark:text-[#4db8d8]">2.90 s</span>
+        </div>
+        <div class="space-y-1.5">
+          <div class="h-3 w-full rounded overflow-hidden flex bg-slate-100 dark:bg-slate-800">
+            <div class="h-full bg-slate-500 dark:bg-slate-400" style="width: 45%" title="Frontend compile: 1.30 s"></div>
+            <div class="h-full bg-[#126B8A] dark:bg-[#0ea5e9]" style="width: 37%" title="Z3 encode: 1.06 s"></div>
+            <div class="h-full bg-[#1D90B8] dark:bg-[#38bdf8]" style="width: 18%" title="Search + JVM startup"></div>
+          </div>
+          <div class="flex flex-wrap gap-x-3 gap-y-1 text-xs text-slate-600 dark:text-slate-400">
+            <span>Compile <strong class="font-mono text-slate-900 dark:text-slate-100">1.30 s</strong></span>
+            <span>Encode <strong class="font-mono text-slate-900 dark:text-slate-100">1.06 s</strong></span>
+            <span>Search <strong class="font-mono text-[#126B8A] dark:text-[#4db8d8]">0.24 s</strong></span>
+            <span>· Choco <strong class="font-mono text-slate-900 dark:text-slate-100">4.94 s</strong></span>
+          </div>
+        </div>
+        <div class="text-sm flex flex-wrap gap-x-4 gap-y-1 pt-1">
+          <a href="https://wiselab.uwaterloo.ca/modelwiki/Linux/model" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Linux Kconfig sample ↗</a>
+          <a href="https://wiselab.uwaterloo.ca/modelwiki/eCos/model" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">eCos CDL sample ↗</a>
+        </div>
+      </div>
+
+      <!-- Automotive E/E -->
+      <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 space-y-4">
+        <div class="flex items-baseline justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-950 dark:text-slate-50">Automotive E/E Architectures</h2>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Power Window (435–600 LOC) · Door Locks (885 LOC)</div>
+          </div>
+          <span class="text-lg font-extrabold font-mono text-[#126B8A] dark:text-[#4db8d8]">3 – 6 s</span>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          SoSyM 2017 Best Paper models optimizing mass, parts cost, warranty cost, and latency across buses, ECUs, and deployments—reproducing all 9 published Driver Power Window Pareto optima in ~3 s.
+        </p>
+        <div class="text-sm flex flex-wrap gap-x-3.5 gap-y-1">
+          <a href="https://github.com/gsdlab/ClaferCaseStudies/blob/master/PlainClafer/Automotive/BodyDomain/PowerWindow/driverPowerWindow.cfr" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">driverPowerWindow.cfr ↗</a>
+          <a href="https://github.com/gsdlab/ClaferCaseStudies/blob/master/PlainClafer/Automotive/BodyDomain/PowerWindow/powerWindow.cfr" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">powerWindow.cfr ↗</a>
+          <a href="https://github.com/gsdlab/ClaferCaseStudies/blob/master/PlainClafer/Automotive/BodyDomain/DoorLocks/doorLocks.cfr" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">doorLocks.cfr ↗</a>
+          <a href="https://github.com/gsdlab/ClaferCaseStudies/tree/master/OtherTools" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">AF3 / OSATE ↗</a>
+        </div>
+      </div>
+
+      <!-- Avionics AADL & Compiler -->
+      <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 space-y-4">
+        <div class="flex items-baseline justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-950 dark:text-slate-50">Avionics AADL &amp; Compiler Speed</h2>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">621-LOC SAE AADL model · Java vs. legacy Haskell</div>
+          </div>
+          <span class="text-lg font-extrabold font-mono text-[#126B8A] dark:text-[#4db8d8]">3 s · 402×</span>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          Synthesizes all 7 optimal AADL architectures in <strong class="text-slate-900 dark:text-slate-100">3 s</strong> on Choco (28.2 s on Z3 under the default per-check budget). Warm Java <code class="bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded font-mono text-xs">claferc</code> compiles 243 models in <strong class="text-slate-900 dark:text-slate-100">0.81 s</strong> total vs. 89.3 s in legacy Haskell (35× median, 402× on AADL).
+        </p>
+        <div class="text-sm flex flex-wrap gap-x-4 gap-y-1">
+          <a href="https://github.com/gsdlab/ClaferCaseStudies/blob/master/PlainClafer/PreviousWork/Other/AADLToClafer/AADL_Complete.cfr" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">AADL_Complete.cfr ↗</a>
+          <a href="https://github.com/gsdlab/chocosolver/blob/master/benchmarking/frontend-speed/results-2026-11-25/summary.md" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Compiler benchmark ↗</a>
+        </div>
+      </div>
+
+      <!-- Cloud & Product Lines -->
+      <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-7 space-y-4">
+        <div class="flex items-baseline justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-slate-950 dark:text-slate-50">Cloud Allocation &amp; Product Lines</h2>
+            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Data center MOO (192 optima) · eShop (291 clafers)</div>
+          </div>
+          <span class="text-lg font-extrabold font-mono text-[#126B8A] dark:text-[#4db8d8]">0.55 – 1.7 s</span>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          Complete Pareto fronts for multi-tier cloud service placement (ISAP: 192 optima in 0.87 s Choco / 1.72 s Z3; WSAP: 86 distinct optima in 0.97 s / 1.57 s) and eShop feature configuration (0.55 s Z3).
+        </p>
+        <div class="text-sm flex flex-wrap gap-x-4 gap-y-1">
+          <a href="https://github.com/gsdlab/ClaferCaseStudies/blob/master/PlainClafer/PreviousWork/Other/CaseStudy2.DataCenterResourceAllocation/optimization_isap.cfr" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">optimization_isap.cfr ↗</a>
+          <a href="https://github.com/gsdlab/ClaferCaseStudies/blob/master/PlainClafer/PreviousWork/Other/CaseStudy2.DataCenterResourceAllocation/optimization_wsap.cfr" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">optimization_wsap.cfr ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ICSE 2014 Human Comprehension Study -->
+    <section class="rounded-xl border border-slate-200 dark:border-slate-800 bg-[#F9FAFB] dark:bg-slate-900/60 p-6 sm:p-8 space-y-5">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="text-lg font-bold text-slate-950 dark:text-slate-50">Controlled Model Comprehension Study (ICSE 2014 · n = 26)</h2>
+        <span class="text-sm text-slate-600 dark:text-slate-400">Example-Driven Modeling: Abstractions + Concrete Instances</span>
+      </div>
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+        {ICSE_STUDY_METRICS.map((m) => (
+          <div class="rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5">
+            <div class="text-2xl font-extrabold font-mono text-[#126B8A] dark:text-[#4db8d8]">{m.value}</div>
+            <div class="text-sm font-semibold text-slate-900 dark:text-slate-100 mt-1.5">{m.label}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <!-- Industry, Research & Teaching 3-Col Hairline Grid -->
+    <section class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800 text-sm">
+      <div class="py-8 md:pr-8 space-y-3">
+        <h2 class="text-base font-bold text-slate-950 dark:text-slate-50">Industry &amp; Standards Models</h2>
+        <ul class="space-y-2.5 text-slate-600 dark:text-slate-400 pl-4 list-disc leading-relaxed">
+          <li>
+            <strong class="text-slate-900 dark:text-slate-100">Automotive:</strong> NECSIS / GM-inspired E/E,{' '}
+            <a href="https://wiselab.uwaterloo.ca/modelwiki/standards/EAST-ADL-device" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">EAST-ADL ↗</a>,{' '}
+            <a href="https://wiselab.uwaterloo.ca/modelwiki/ESC/FMCSA571.126-model" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">FMVSS 126 ESC ↗</a>,{' '}
+            <a href="https://wiselab.uwaterloo.ca/modelwiki/ADAS-FT/Intro" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">ADAS-FT ↗</a>
+          </li>
+          <li>
+            <strong class="text-slate-900 dark:text-slate-100">Enterprise &amp; Finance:</strong>{' '}
+            <a href="https://wiselab.uwaterloo.ca/modelwiki/Scotiabank%20Mortgages" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Scotiabank Mortgages ↗</a>,{' '}
+            <a href="https://wiselab.uwaterloo.ca/modelwiki/Merchandise%20Financial%20Planning" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Oracle MFP ↗</a>,{' '}
+            <a href="https://wiselab.uwaterloo.ca/modelwiki/BMM/model" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">OMG BMM ↗</a>,{' '}
+            <a href="https://wiselab.uwaterloo.ca/modelwiki/ecore/omgdd" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">OMG DD ↗</a>
+          </li>
+          <li>
+            <strong class="text-slate-900 dark:text-slate-100">Protocols:</strong>{' '}
+            <a href="https://wiselab.uwaterloo.ca/modelwiki/Behavioral/PowerWindow" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">PowerWindow ↗</a>,{' '}
+            <a href="https://wiselab.uwaterloo.ca/modelwiki/Behavioral/TLSHandshake" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">TLS Handshake ↗</a>,{' '}
+            <a href="https://wiselab.uwaterloo.ca/modelwiki/Behavioral/WebSocketProtocol" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">WebSocket ↗</a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="py-8 md:px-8 space-y-3">
+        <h2 class="text-base font-bold text-slate-950 dark:text-slate-50">Research &amp; Formal Proof</h2>
+        <ul class="space-y-2.5 text-slate-600 dark:text-slate-400 pl-4 list-disc leading-relaxed">
+          <li><strong class="text-slate-900 dark:text-slate-100">SoSyM 2017 Best Paper:</strong> Automotive synthesis compared against AutoFocus 3, OSATE/AADL, and ArcheOpterix.</li>
+          <li><strong class="text-slate-900 dark:text-slate-100">Programming 2019:</strong> Structural + behavioral Power Window evaluated against SysML, AADL, Temporal OCL, and Live Sequence Charts.</li>
+          <li>
+            <strong class="text-slate-900 dark:text-slate-100">Lean 4 &amp; Bend 2 (2026):</strong> Mechanized semantics (
+            <a href="https://github.com/gsdlab/clafer-semantics" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">clafer-semantics ↗</a>) &amp; verified compiler (
+            <a href="https://github.com/gsdlab/clafer-compiler-lean" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">clafer-compiler-lean ↗</a>).
+          </li>
+        </ul>
+      </div>
+
+      <div class="py-8 md:pl-8 space-y-3">
+        <h2 class="text-base font-bold text-slate-950 dark:text-slate-50">Teaching &amp; Summer Schools</h2>
+        <ul class="space-y-2.5 text-slate-600 dark:text-slate-400 pl-4 list-disc leading-relaxed">
+          <li><strong class="text-slate-900 dark:text-slate-100">University Courses:</strong> Waterloo (CS 846, SE 463 — including Clafer vs. Textual UML evolution studies) and IT University of Copenhagen.</li>
+          <li>
+            <strong class="text-slate-900 dark:text-slate-100">DSM-TP Summer Schools:</strong> Live{' '}
+            <a href="https://wiselab.uwaterloo.ca/trafficlightswiki/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Traffic Lights (6h, 2014) ↗</a> and{' '}
+            <a href="https://wiselab.uwaterloo.ca/railwaywiki/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Railway 3-Layer CVL (4h, 2015) ↗</a> wikis.
+          </li>
+          <li>
+            <strong class="text-slate-900 dark:text-slate-100">Workshops &amp; Library:</strong> NECSIS workshops &amp;{' '}
+            <a href="https://wiselab.uwaterloo.ca/modelwiki/" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Clafer Model Wiki ↗</a>.
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 16-Year Timeline -->
+    <section>
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-4">16 Years of Evaluation</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-4 text-sm">
+        {EVALUATION_TIMELINE.map((item) => (
+          <div class="p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-[#F9FAFB] dark:bg-slate-900/60">
+            <div class="font-mono text-xs font-bold text-[#126B8A] dark:text-[#4db8d8]">{item.period}</div>
+            <div class="font-bold text-slate-950 dark:text-slate-50 mt-1">{item.title}</div>
+            <div class="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">{item.detail}</div>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

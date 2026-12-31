@@ -1,0 +1,35 @@
+---
+import { EVALUATION_PAGES, type EvaluationPageMeta } from '../data/evaluation';
+import { url } from '../utils/url';
+
+interface Props {
+  active: EvaluationPageMeta['id'];
+}
+
+const { active } = Astro.props;
+---
+
+<div class="border-b border-slate-200 dark:border-slate-800 bg-[#F9FAFB] dark:bg-slate-900/60">
+  <nav
+    class="max-w-6xl mx-auto px-4 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto"
+    aria-label="Evaluation section"
+  >
+    {EVALUATION_PAGES.map((page) => {
+      const isCurrent = page.id === active;
+      return (
+        <a
+          href={url(page.path)}
+          aria-current={isCurrent ? 'page' : undefined}
+          class:list={[
+            'px-3 py-1.5 rounded-md text-xs sm:text-sm border whitespace-nowrap transition shrink-0',
+            isCurrent
+              ? 'bg-white dark:bg-slate-800 text-[#126B8A] dark:text-[#4db8d8] border-slate-300 dark:border-slate-600 font-semibold shadow-xs'
+              : 'text-slate-600 dark:text-slate-400 border-transparent hover:text-slate-950 dark:hover:text-white hover:bg-white/70 dark:hover:bg-slate-800/60',
+          ]}
+        >
+          {page.navLabel}
+        </a>
+      );
+    })}
+  </nav>
+</div>

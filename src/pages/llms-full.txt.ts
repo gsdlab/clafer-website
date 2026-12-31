@@ -101,6 +101,10 @@ ${ONLINE_WIKIS_AND_CASES.map((t) => `- **${t.name}** (${t.href}): ${t.descriptio
 ## Key Documentation & Repositories
 
 ${defaultManuals.manuals.map((m) => `- ${m.title} (v${defaultManuals.version}): ${abs(manualRoutePath(m.slug))}`).join('\n')}
+- Evaluation Overview: ${abs('/evaluation/')}
+- Choosing a Backend (Choco, Z3, Alloy): ${abs('/evaluation/backends/')}
+- SAT/SMT by Example Study (28 chapters, 693 encodings): ${abs('/evaluation/sat-smt/')}
+- Case Studies & Impact (Linux 2.6.32, Automotive, AADL, ICSE '14): ${abs('/evaluation/case-studies/')}
 - Java Compiler & Solvers (\`chocosolver\`): https://github.com/gsdlab/chocosolver
 - Haskell Reference Compiler (\`clafer\`): https://github.com/gsdlab/clafer
 - VS Code Extension: https://github.com/gsdlab/clafer-vscode
