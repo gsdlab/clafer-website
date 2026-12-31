@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import EvaluationSubnav from '../../../components/EvaluationSubnav.astro';
+import BackendRecommender from '../../../components/BackendRecommender.astro';
+import {
+  BACKEND_CAPABILITIES,
+  MATCHED_WORKLOADS,
+} from '../../../data/evaluation';
+---
+
+<BaseLayout
+  title="Choosing a Backend"
+  description="Practical guide to choosing between Choco, Z3, and Alloy in Clafer: interactive workload picker, capability matrix, matched benchmarks, and tuning tips."
+  activeNav="evaluation"
+>
+  <EvaluationSubnav active="backends" />
+
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 space-y-16">
+    <div class="space-y-3">
+      <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 dark:text-slate-50">
+        Choosing a Backend: Choco, Z3, or Alloy
+      </h1>
+      <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
+        Clafer compiles the same model to three reasoning engines. No single backend wins every workload—and{' '}
+        <code class="bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-slate-100 px-1.5 py-0.5 rounded text-[0.875em] font-medium">clafersg --backend auto</code>{' '}
+        chooses a strong default automatically. Use this guide to pick the best solver for your constraint shape.
+      </p>
+    </div>
+
+    <!-- Interactive Recommender -->
+    <BackendRecommender />
+
+    <!-- Capability Matrix -->
+    <section id="capabilities" class="scroll-mt-24">
+      <h2 class="text-xl font-bold text-slate-950 dark:text-slate-50 mb-5">Capability Matrix</h2>
+      <div class="rounded-xl border border-slate-200 dark:border-slate-800 overflow-x-auto bg-white dark:bg-slate-900">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="bg-slate-50 dark:bg-slate-900/90 border-b border-slate-300 dark:border-slate-700 text-left text-slate-950 dark:text-slate-50">
+              <th class="py-3.5 px-5 font-semibold">Language / Analysis Capability</th>
+              <th class="py-3.5 px-5 font-semibold text-center">Z3 (SMT)</th>
+              <th class="py-3.5 px-5 font-semibold text-center">Choco (CP)</th>
+              <th class="py-3.5 px-5 font-semibold text-center">Alloy (SAT)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
+            {BACKEND_CAPABILITIES.map((row) => (
+              <tr>
+                <td class="py-3.5 px-5 font-medium text-slate-900 dark:text-slate-100">{row.feature}</td>
+                <td class:list={['py-3.5 px-5 text-center', row.z3.strong ? 'font-semibold text-[#126B8A] dark:text-[#4db8d8]' : 'text-slate-500 dark:text-slate-400']}>
+                  {row.z3.text}
+                </td>
+                <td class:list={['py-3.5 px-5 text-center', row.choco.strong ? 'font-semibold text-[#126B8A] dark:text-[#4db8d8]' : 'text-slate-500 dark:text-slate-400']}>
+                  {row.choco.text}
+                </td>
+                <td class:list={['py-3.5 px-5 text-center', row.alloy.strong ? 'font-semibold text-[#126B8A] dark:text-[#4db8d8]' : 'text-slate-500 dark:text-slate-400']}>
+                  {row.alloy.text}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Matched Visual Benchmark Bars -->
+    <section id="matched-benchmarks" class="rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 sm:p-8 space-y-7 scroll-mt-24">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-bold text-slate-950 dark:text-slate-50">Matched Performance Comparison</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">
+            Fresh-JVM medians of 3 runs on identical resolved IR and scopes, 15 s whole-process deadline (30 s for Linux;{' '}
+            <a
+              href="https://github.com/gsdlab/chocosolver/blob/master/solver/src/test/benchmark/backends/performance-refresh.md"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]"
+            >full report ↗</a>).
+          </p>
+        </div>
+        <div class="flex items-center gap-4 text-xs text-slate-600 dark:text-slate-400">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-[#1D90B8] dark:bg-[#38bdf8]"></span>Z3</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-slate-700 dark:bg-slate-300"></span>Choco</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-slate-400 dark:bg-slate-500"></span>Alloy*</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-sm">
+        {MATCHED_WORKLOADS.map((w) => (
+          <div class="space-y-2">
+            <div class="flex justify-between gap-2">
+              <span class="font-semibold text-slate-900 dark:text-slate-100">{w.title}</span>
+              <span
+                class:list={[
+                  'font-mono text-xs font-semibold shrink-0',
+                  w.winnerTone === 'z3' ? 'text-[#126B8A] dark:text-[#4db8d8]' : 'text-slate-700 dark:text-slate-300',
+                ]}
+              >
+                {w.winner}
+              </span>
+            </div>
+            {w.bars.map((bar) => {
+              const barColor =
+                bar.backend === 'Z3'
+                  ? 'bg-[#1D90B8] dark:bg-[#38bdf8]'
+                  : bar.backend === 'Choco'
+                    ? 'bg-slate-700 dark:bg-slate-300'
+                    : 'bg-slate-400 dark:bg-slate-500';
+              return (
+                <div class="flex items-center gap-2.5">
+                  <span class="w-14 text-xs text-slate-600 dark:text-slate-400">{bar.backend === 'Alloy' ? 'Alloy*' : bar.backend}</span>
+                  <div class="flex-1 h-2.5 rounded bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                    <div
+                      class:list={['h-full rounded', barColor, bar.muted && 'opacity-55']}
+                      style={`width: ${bar.pct}%`}
+                    />
+                  </div>
+                  <span
+                    class:list={[
+                      'font-mono text-xs w-14 text-right',
+                      bar.highlight
+                        ? w.winnerTone === 'z3'
+                          ? 'font-bold text-[#126B8A] dark:text-[#4db8d8]'
+                          : 'font-bold text-slate-900 dark:text-slate-100'
+                        : bar.muted
+                          ? 'text-slate-500 dark:text-slate-400'
+                          : 'text-slate-700 dark:text-slate-300',
+                    ]}
+                  >
+                    {bar.time}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+
+      <p class="text-xs text-slate-500 dark:text-slate-400 pt-4 border-t border-slate-200 dark:border-slate-800 leading-relaxed">
+        *Alloy bars combine Clafer’s bundled optimized MiniSat with the upstream Alloy/Pardinus patch from{' '}
+        <a
+          href="https://github.com/AlloyTools/org.alloytools.alloy/pull/355"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]"
+        >Alloy#355 ↗</a>{' '}
+        (not yet merged into stock Alloy 6.2.0). “&gt;15 s” indicates trials reaching the 15 s whole-process deadline.
+      </p>
+    </section>
+
+    <!-- Practical Tuning Tips -->
+    <section class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-200 dark:divide-slate-800 border-y border-slate-200 dark:border-slate-800 text-sm">
+      <div class="py-7 md:pr-8">
+        <h3 class="text-sm font-bold text-slate-950 dark:text-slate-50 mb-2">Start with <code class="bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded font-mono text-xs">--backend auto</code></h3>
+        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+          Automatically routes <code>real</code>, <code>double</code>, <code>bv&lt;N&gt;</code>, and wide integers to Z3, static models to Choco, and temporal models to Alloy.
+        </p>
+      </div>
+      <div class="py-7 md:px-8">
+        <h3 class="text-sm font-bold text-slate-950 dark:text-slate-50 mb-2">Raising Z3’s per-check timeout</h3>
+        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+          Z3 optimization and k-induction default to 10 s per solver check. On hard optimization problems, pass <code class="bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded font-mono text-xs">--timeout 60000</code>.
+        </p>
+      </div>
+      <div class="py-7 md:pl-8">
+        <h3 class="text-sm font-bold text-slate-950 dark:text-slate-50 mb-2">Tight scopes via <code class="bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded font-mono text-xs">.cfr-scope</code></h3>
+        <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
+          On reference-heavy architectures like AADL or Door Locks, narrowing unbounded <code>*</code> scopes in a companion <code>.cfr-scope</code> file cuts search time up to 5×.
+        </p>
+      </div>
+    </section>
+
+    <!-- Reproduce -->
+    <section class="rounded-xl border border-slate-200 dark:border-slate-800 bg-[#F9FAFB] dark:bg-slate-900/60 p-6 sm:p-7 space-y-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 class="text-base font-bold text-slate-950 dark:text-slate-50">Reproduce the Backend Benchmark Suite</h2>
+        <a
+          href="https://github.com/gsdlab/chocosolver/blob/master/solver/src/test/benchmark/backends/README.md"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-xs font-semibold text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]"
+        >
+          Benchmark suite README ↗
+        </a>
+      </div>
+      <pre class="rounded-lg bg-slate-900 dark:bg-[#0a0f1d] dark:border dark:border-slate-800 text-slate-100 p-3.5 text-xs font-mono overflow-x-auto m-0">python3 solver/src/test/benchmark/backends/run.py \
+  --repeats 3 --timeout 30 --backends z3,choco,alloy</pre>
+    </section>
+  </div>
+</BaseLayout>
