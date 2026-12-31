@@ -1,6 +1,87 @@
 {
-  "defaultVersion": "0.6.1",
+  "defaultVersion": "0.7.0",
   "versions": [
+    {
+      "version": "0.7.0",
+      "released": "2026-12-31",
+      "releasePostPath": "/2026/12/clafer-tools-and-web-tools-070-released.html",
+      "repos": {
+        "clafer": {
+          "owner": "gsdlab",
+          "repo": "clafer",
+          "tag": "0.7.0",
+          "commit": "60b3d3c91e8d25b046baa2913628b4959fa9155e"
+        },
+        "chocosolver": {
+          "owner": "gsdlab",
+          "repo": "chocosolver",
+          "tag": "0.7.0",
+          "commit": "feeb224b371fcd199b1791c174dae1e0bed1418b"
+        }
+      },
+      "manuals": [
+        {
+          "slug": "cheat-sheet",
+          "title": "Clafer Cheat Sheet",
+          "shortTitle": "Cheat Sheet",
+          "section": "language-reference",
+          "description": "Complete language syntax, typing, constraints, temporal operators, and backend compatibility matrix.",
+          "repo": "clafer",
+          "path": "doc/CheatSheet.md",
+          "sha256": "3cde68b6e3eb1fff77829f025b43169773dd8e9d21bcef2bfd0e1ef8dc86ce72"
+        },
+        {
+          "slug": "indexed-sequences",
+          "title": "Indexed Sequences and Parameterized Abstractions",
+          "shortTitle": "Indexed Sequences",
+          "section": "language-reference",
+          "description": "Fixed-length arrays and grids, static for and if, slices, and size- and type-parameterized abstract clafers.",
+          "repo": "chocosolver",
+          "path": "frontend/INDEXED_SEQUENCES.md",
+          "sha256": "02938b4fae7bbacd887e7ca5d60c144345b9e938bf72383d09da27ca74232ac3"
+        },
+        {
+          "slug": "z3",
+          "title": "Z3 Backend Guide",
+          "shortTitle": "Z3 Backend",
+          "section": "solvers-and-toolchains",
+          "description": "Using clafersg --backend z3 for unbounded integers, exact reals and decimals, IEEE 754 doubles, bitvectors, native strings, temporal optimization, and unbounded k-induction.",
+          "repo": "chocosolver",
+          "path": "z3/README.md",
+          "sha256": "dbc22d6c47750a5da4b7c7b01078528370b6ff211f6e03659d6162f9884c304f"
+        },
+        {
+          "slug": "migrating-to-java",
+          "title": "Migrating to the Java Toolchain",
+          "shortTitle": "Migration Guide",
+          "section": "solvers-and-toolchains",
+          "description": "Transitioning from the legacy Haskell compiler and Alloy/Choco pipeline to the unified Java claferc and clafersg toolchain.",
+          "repo": "chocosolver",
+          "path": "MIGRATING_TO_JAVA.md",
+          "sha256": "e84bca96a1542087738037cd1f0639c780514227e78b4fdb4192175e4c7c7e68"
+        },
+        {
+          "slug": "cli-compatibility",
+          "title": "Native Compiler CLI Compatibility",
+          "shortTitle": "CLI Compatibility",
+          "section": "solvers-and-toolchains",
+          "description": "Compatibility contract for claferc options, validation, Ecore conversion, formatted help, and experimental layout.",
+          "repo": "chocosolver",
+          "path": "frontend/CLI_COMPATIBILITY.md",
+          "sha256": "56613c291f2fa798d70f88a9082121da9b0fbff45f76076b23623fbf9fcb1824"
+        },
+        {
+          "slug": "temporal-semantics",
+          "title": "Temporal Semantics Checks",
+          "shortTitle": "Temporal Semantics",
+          "section": "solvers-and-toolchains",
+          "description": "Independent NuSMV LTL equivalence verification of Dwyer temporal patterns and past-time operators in the Java frontend.",
+          "repo": "chocosolver",
+          "path": "frontend/TEMPORAL_SEMANTICS.md",
+          "sha256": "e26f66b8a22273386a8d06417ac914a6b4b073355408a5ba2c9cd235b0c00f28"
+        }
+      ]
+    },
     {
       "version": "0.6.1",
       "released": "2026-12-22",
