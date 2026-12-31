@@ -26,17 +26,17 @@ Add a Markdown file to `src/content/posts/YYYY-MM-your-slug.md`:
 
 ```markdown
 ---
-title: "Clafer tools and web tools 0.6.2 released: ..."
+title: "Clafer tools and web tools 0.7.0 released: ..."
 date: 2027-01-15
 author: "Michał Antkiewicz"
 authorUrl: "https://uwaterloo.ca/waterloo-intelligent-systems-engineering-lab/profiles/michal-antkiewicz"
-version: "0.6.2"
+version: "0.7.0"
 shortTitle: "Short summary shown in the homepage Latest News list"
 summary: "One or two sentence summary shown on the homepage and Releases archive."
 year: "2027"
 month: "01"
-postSlug: "clafer-tools-and-web-tools-062-released"
-legacyPath: "/2027/01/clafer-tools-and-web-tools-062-released.html"
+postSlug: "clafer-tools-and-web-tools-070-released"
+legacyPath: "/2027/01/clafer-tools-and-web-tools-070-released.html"
 ---
 
 Release announcement content in standard Markdown. Fenced `clafer` code blocks are syntax-highlighted at build time using the TextMate grammar from `gsdlab/clafer-vscode`.
@@ -52,7 +52,7 @@ Adding a release post automatically updates:
 Manuals stay in their source repositories (`gsdlab/clafer` and `gsdlab/chocosolver`) as the single source of truth and are fetched at build time by `scripts/sync-manuals.mjs` from immutable commit SHAs pinned in `src/data/manuals.json` (verified by SHA-256).
 
 - The latest stable release is served at unversioned paths (`/documentation/` and `/documentation/<slug>/`), while every published release also has immutable versioned URLs (`/documentation/<version>/` and `/documentation/<version>/<slug>/`).
-- To add a new release (for example `0.6.2` once tagged):
+- To add a new release (for example `0.7.0` once tagged):
   1. Add a new version entry to `src/data/manuals.json` (with each repo's release `tag`, 40-char `commit` SHA, and `manuals` list) and set `defaultVersion` to the new release.
   2. Run `node scripts/sync-manuals.mjs --update-hashes` to fetch the release-tag sources, record their SHA-256 hashes in `src/data/manuals.json`, and verify all internal links and heading anchors.
   3. Run `npm run check && npm run build && node scripts/check-built-site.mjs`.
