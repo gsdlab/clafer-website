@@ -1,18 +1,18 @@
 ---
-title: "Clafer tools and web tools 0.6.2 released: bitvectors, indexed sequences, and proofs for traces of any length"
+title: "Clafer tools and web tools 0.7.0 released: bitvectors, indexed sequences, and proofs for traces of any length"
 date: 2026-12-31
 author: "Michał Antkiewicz"
 authorUrl: "https://uwaterloo.ca/waterloo-intelligent-systems-engineering-lab/profiles/michal-antkiewicz"
-version: "0.6.2"
+version: "0.7.0"
 shortTitle: "Bitvectors, sequences and unbounded proofs"
 summary: "This release makes Clafer more expressive, with bitvectors, indexed sequences, parameterized clafers, sums with a condition, and transitive closure. With Z3, clafersg can now prove temporal assertions for traces of any length."
 year: "2026"
 month: "12"
-postSlug: "clafer-tools-and-web-tools-062-released"
-legacyPath: "/2026/12/clafer-tools-and-web-tools-062-released.html"
+postSlug: "clafer-tools-and-web-tools-070-released"
+legacyPath: "/2026/12/clafer-tools-and-web-tools-070-released.html"
 ---
 
-This release makes Clafer more expressive. Models can use bitvectors, indexed sequences, loops, parameterized clafers, sums with a condition, and transitive closure. With Z3, `clafersg` can now prove temporal assertions for traces of any length, not only up to a bound. Instances have the same stable names in every backend, and many wrong or missing results in the three backends are fixed. Binaries are available from the [Clafer tools binary distributions](https://wiselab.uwaterloo.ca/clafer-tools-binary-distributions/) page, and the Haskell packages are on Hackage: [clafer](https://hackage.haskell.org/package/clafer-0.6.2), [claferIG](https://hackage.haskell.org/package/claferIG-0.6.2), [claferwiki](https://hackage.haskell.org/package/claferwiki-0.6.2).
+This release makes Clafer more expressive. Models can use bitvectors, indexed sequences, loops, parameterized clafers, sums with a condition, and transitive closure. With Z3, `clafersg` can now prove temporal assertions for traces of any length, not only up to a bound. Instances have the same stable names in every backend, and many wrong or missing results in the three backends are fixed. Binaries are available from the [Clafer tools binary distributions](https://wiselab.uwaterloo.ca/clafer-tools-binary-distributions/) page, and the Haskell packages are on Hackage: [clafer](https://hackage.haskell.org/package/clafer-0.7.0), [claferIG](https://hackage.haskell.org/package/claferIG-0.7.0), [claferwiki](https://hackage.haskell.org/package/claferwiki-0.7.0).
 
 The new language constructs are in the Java tools: `claferc`, `clafersg` and the language server. The Haskell compiler and claferIG are still released, but they do not support these constructs.
 
@@ -107,17 +107,17 @@ Kacper Bąk modeled problems from all 28 chapters of Dennis Yurichev's [SAT/SMT 
 
 - **clafersg and claferc:** faster solving of many kinds of models, including job-shop scheduling with Choco. Alloy and Z3 warn when an assertion holds only because the model has no traces. `if … then … else …` no longer needs parentheses on the right of a comparison. All changes are in the [change log](https://github.com/gsdlab/chocosolver/blob/master/CHANGES.md) and the [release pull request](https://github.com/gsdlab/chocosolver/pull/388).
 - **clafer** ([#153](https://github.com/gsdlab/clafer/pull/153)), **claferIG** ([#58](https://github.com/gsdlab/claferIG/pull/58)) and **claferwiki** ([#38](https://github.com/gsdlab/claferwiki/pull/38)): they build with GHC 9.12.5. The compiler accepts negative numbers and integer arithmetic as reference targets, and gives better error messages. `x.k.parent` is now empty when there is no `k`.
-- **Clafer for Visual Studio Code** ([#21](https://github.com/gsdlab/clafer-vscode/pull/21)): highlights `inverse`, `closure` and `rclosure`. Install the `.vsix` file from the [GitHub release](https://github.com/gsdlab/clafer-vscode/releases/tag/0.6.2) with `code --install-extension clafer-syntax-0.6.2.vsix`.
+- **Clafer for Visual Studio Code** ([#21](https://github.com/gsdlab/clafer-vscode/pull/21)): highlights `inverse`, `closure` and `rclosure`. Install the `.vsix` file from the [GitHub release](https://github.com/gsdlab/clafer-vscode/releases/tag/0.7.0) with `code --install-extension clafer-syntax-0.7.0.vsix`.
 - **Clafer skills for Claude Code** ([#6](https://github.com/gsdlab/clafer-skills/pull/6)): how to prove temporal assertions with Z3, and what each result means.
-- **Clafer Tools for Sublime Text** ([#16](https://github.com/gsdlab/ClaferToolsST/pull/16)): updated for 0.6.2.
+- **Clafer Tools for Sublime Text** ([#16](https://github.com/gsdlab/ClaferToolsST/pull/16)): updated for 0.7.0.
 - **Web tools:** ClaferIDE ([#40](https://github.com/gsdlab/ClaferIDE/pull/40)), ClaferConfigurator ([#31](https://github.com/gsdlab/ClaferConfigurator/pull/31)) and ClaferMooVisualizer ([#47](https://github.com/gsdlab/ClaferMooVisualizer/pull/47)) work with the new instance names, and still read instances saved with earlier versions.
 
 ## Download
 
 The release has two bundles, which unpack into the same folder and together are the whole toolset:
 
-- **Java bundle:** clafersg, claferc and the language server, with Z3, Alloy and the optimized MiniSat solvers. It is the same for every operating system and CPU: [.tar.gz](https://wiselab.uwaterloo.ca/clafer-tools-binary-distributions/clafer-tools-java-0.6.2.tar.gz) for Linux and macOS, and [.zip](https://wiselab.uwaterloo.ca/clafer-tools-binary-distributions/clafer-tools-java-0.6.2.zip) for Windows. It needs Java 21 or newer, and Z3 on Linux needs glibc 2.38 or newer. There is no Z3 library for Windows on arm64; Choco and Alloy work there.
-- **Haskell bundle:** clafer and claferIG [for Linux x86_64](https://wiselab.uwaterloo.ca/clafer-tools-binary-distributions/clafer-tools-haskell-0.6.2-linux-x86_64.tar.gz), with glibc 2.39 or newer. claferIG needs Java 21 or newer.
+- **Java bundle:** clafersg, claferc and the language server, with Z3, Alloy and the optimized MiniSat solvers. It is the same for every operating system and CPU: [.tar.gz](https://wiselab.uwaterloo.ca/clafer-tools-binary-distributions/clafer-tools-java-0.7.0.tar.gz) for Linux and macOS, and [.zip](https://wiselab.uwaterloo.ca/clafer-tools-binary-distributions/clafer-tools-java-0.7.0.zip) for Windows. It needs Java 21 or newer, and Z3 on Linux needs glibc 2.38 or newer. There is no Z3 library for Windows on arm64; Choco and Alloy work there.
+- **Haskell bundle:** clafer and claferIG [for Linux x86_64](https://wiselab.uwaterloo.ca/clafer-tools-binary-distributions/clafer-tools-haskell-0.7.0-linux-x86_64.tar.gz), with glibc 2.39 or newer. claferIG needs Java 21 or newer.
 
 You can also try the tools online: [ClaferIDE](https://wiselab.uwaterloo.ca/claferide), [ClaferConfigurator](https://wiselab.uwaterloo.ca/claferconfigurator), [ClaferMooVisualizer](https://wiselab.uwaterloo.ca/clafervisualizer), the [Clafer Model Wiki](https://wiselab.uwaterloo.ca/modelwiki/), the [Railway Wiki](https://wiselab.uwaterloo.ca/railwaywiki/) and the [Traffic Lights Wiki](https://wiselab.uwaterloo.ca/trafficlightswiki/).
 
