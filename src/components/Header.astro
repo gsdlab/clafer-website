@@ -229,7 +229,9 @@ const learnItems = [
 
     <!-- Right: Theme Toggle + GitHub + Primary CTA + Mobile Disclosure Menu -->
     <div class="flex items-center gap-2 shrink-0">
-      <ThemeToggle variant="icon" class="hidden sm:inline-flex" />
+      <div class="hidden md:block" data-theme-toggle>
+        <ThemeToggle variant="icon" />
+      </div>
 
       <a
         href={GITHUB_ORG_URL}
@@ -270,7 +272,7 @@ const learnItems = [
           aria-label="Mobile navigation"
           class="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 shadow-lg px-4 py-5 space-y-5 text-sm z-50"
         >
-          <div class="sm:hidden" data-theme-toggle>
+          <div data-theme-toggle>
             <div class="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">Theme</div>
             <ThemeToggle variant="labeled" />
           </div>
