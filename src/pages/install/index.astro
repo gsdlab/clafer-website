@@ -5,7 +5,7 @@ import { BINARY_DISTRIBUTIONS_URL, ONLINE_APPS, ONLINE_WIKIS_AND_CASES } from '.
 import { getLatestRelease, url } from '../../utils/url';
 
 const latestRelease = await getLatestRelease();
-const ver = latestRelease?.data.version ?? '0.6.1';
+const ver = latestRelease?.data.version ?? '0.7.0';
 ---
 
 <BaseLayout
@@ -76,7 +76,7 @@ const ver = latestRelease?.data.version ?? '0.6.1';
                   <a href={BINARY_DISTRIBUTIONS_URL} target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">distributions page ↗</a> and on Hackage.
                 </p>
                 <div class="flex flex-wrap gap-x-4 gap-y-2">
-                  <a href="https://github.com/gsdlab/chocosolver#readme" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Toolchain reference ↗</a>
+                  <a href={url('/documentation/cli/')} class="text-[#126B8A] dark:text-[#4db8d8] underline underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">CLI &amp; REPL guide</a>
                   <a href={url('/documentation/migrating-to-java/')} class="text-[#126B8A] dark:text-[#4db8d8] underline underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Migrating to Java</a>
                   <a href={url('/documentation/z3/')} class="text-[#126B8A] dark:text-[#4db8d8] underline underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Z3 guide</a>
                 </div>

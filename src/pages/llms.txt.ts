@@ -9,7 +9,7 @@ export async function GET(context: APIContext) {
   const abs = (p: string) => new URL(url(p), origin).toString();
   const posts = await getSortedPosts();
   const latest = await getLatestRelease();
-  const ver = latest?.data.version ?? '0.6.1';
+  const ver = latest?.data.version ?? '0.7.0';
   const defaultManuals = getDefaultManualVersion();
 
   const lines = [

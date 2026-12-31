@@ -52,7 +52,7 @@ Adding a release post automatically updates:
 Manuals stay in their source repositories (`gsdlab/clafer` and `gsdlab/chocosolver`) as the single source of truth and are fetched at build time by `scripts/sync-manuals.mjs` from immutable commit SHAs pinned in `src/data/manuals.json` (verified by SHA-256).
 
 - The latest stable release is served at unversioned paths (`/documentation/` and `/documentation/<slug>/`), while every published release also has immutable versioned URLs (`/documentation/<version>/` and `/documentation/<version>/<slug>/`).
-- To add a new release (for example `0.7.0` once tagged):
+- To add a new release (for example `0.7.1` once tagged):
   1. Add a new version entry to `src/data/manuals.json` (with each repo's release `tag`, 40-char `commit` SHA, and `manuals` list) and set `defaultVersion` to the new release.
   2. Run `node scripts/sync-manuals.mjs --update-hashes` to fetch the release-tag sources, record their SHA-256 hashes in `src/data/manuals.json`, and verify all internal links and heading anchors.
   3. Run `npm run check && npm run build && node scripts/check-built-site.mjs`.

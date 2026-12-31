@@ -330,9 +330,9 @@ export function extractAnchors(markdownText) {
 }
 
 /**
- * Strip the leading top-level `# Title` H1 (the page layout renders the single H1) and
- * promote any remaining body `# Section` headings to `## Section` so heading hierarchy stays
- * accessible without altering heading anchor slugs.
+ * Strip the leading top-level H1 (ATX `# Title` or Setext `Title\n===+`) since the page layout
+ * renders the single H1, and demote any remaining body H1 headings to H2 so heading hierarchy
+ * stays accessible without altering heading anchor slugs.
  */
 export function normalizeManualHeadings(markdownText) {
   const lines = markdownText.replace(/\r\n?/g, '\n').split('\n');
@@ -353,10 +353,25 @@ export function normalizeManualHeadings(markdownText) {
     if (!sawContent && line.trim() === '') {
       continue;
     }
+    const nextLine = i + 1 < lines.length ? lines[i + 1] : null;
+    const isSetextH1 =
+      line.trim() !== '' &&
+      !/^[#>\-*+|]/.test(line.trim()) &&
+      nextLine !== null &&
+      /^\s{0,3}=+[ \t]*$/.test(nextLine);
+
     if (!sawContent && !strippedLeadingH1 && /^#\s+/.test(line)) {
       strippedLeadingH1 = true;
       sawContent = true;
-      // Drop a single blank line directly following the stripped H1.
+      if (i + 1 < lines.length && lines[i + 1].trim() === '') {
+        i++;
+      }
+      continue;
+    }
+    if (!sawContent && !strippedLeadingH1 && isSetextH1) {
+      strippedLeadingH1 = true;
+      sawContent = true;
+      i++; // skip the `===` underline
       if (i + 1 < lines.length && lines[i + 1].trim() === '') {
         i++;
       }
@@ -365,6 +380,9 @@ export function normalizeManualHeadings(markdownText) {
     sawContent = true;
     if (/^#\s+/.test(line)) {
       out.push(`#${line}`);
+    } else if (isSetextH1) {
+      out.push(`## ${line.trim()}`);
+      i++; // skip the `===` underline
     } else {
       out.push(line);
     }
