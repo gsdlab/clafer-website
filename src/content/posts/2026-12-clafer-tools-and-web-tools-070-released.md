@@ -105,12 +105,27 @@ Kacper Bąk modeled problems from all 28 chapters of Dennis Yurichev's [SAT/SMT 
 
 ## Also in this release
 
-- **clafersg and claferc:** faster solving of many kinds of models, including job-shop scheduling with Choco. Alloy and Z3 warn when an assertion holds only because the model has no traces. `if … then … else …` no longer needs parentheses on the right of a comparison. All changes are in the [change log](https://github.com/gsdlab/chocosolver/blob/master/CHANGES.md) and the [release pull request](https://github.com/gsdlab/chocosolver/pull/388).
-- **clafer** ([#153](https://github.com/gsdlab/clafer/pull/153)), **claferIG** ([#58](https://github.com/gsdlab/claferIG/pull/58)) and **claferwiki** ([#38](https://github.com/gsdlab/claferwiki/pull/38)): they build with GHC 9.12.5. The compiler accepts negative numbers and integer arithmetic as reference targets, and gives better error messages. `x.k.parent` is now empty when there is no `k`.
-- **Clafer for Visual Studio Code** ([#21](https://github.com/gsdlab/clafer-vscode/pull/21)): highlights `inverse`, `closure` and `rclosure`. Install the `.vsix` file from the [GitHub release](https://github.com/gsdlab/clafer-vscode/releases/tag/0.7.0) with `code --install-extension clafer-syntax-0.7.0.vsix`.
-- **Clafer skills for Claude Code** ([#6](https://github.com/gsdlab/clafer-skills/pull/6)): how to prove temporal assertions with Z3, and what each result means.
-- **Clafer Tools for Sublime Text** ([#16](https://github.com/gsdlab/ClaferToolsST/pull/16)): updated for 0.7.0.
-- **Web tools:** ClaferIDE ([#40](https://github.com/gsdlab/ClaferIDE/pull/40)), ClaferConfigurator ([#31](https://github.com/gsdlab/ClaferConfigurator/pull/31)) and ClaferMooVisualizer ([#47](https://github.com/gsdlab/ClaferMooVisualizer/pull/47)) work with the new instance names, and still read instances saved with earlier versions.
+- **clafersg**, the Clafer solution generator, and **claferc**, the compiler in Java, [release pull request (0.7.0)](https://github.com/gsdlab/chocosolver/pull/388). It lists the issues that this release closes, and the [change log](https://github.com/gsdlab/chocosolver/blob/master/CHANGES.md) has all the changes.
+  - faster solving of many kinds of models, including job-shop scheduling with Choco
+  - Alloy and Z3 warn when an assertion holds only because the model has no traces
+  - `if … then … else …` no longer needs parentheses on the right of a comparison
+- **clafer** compiler, [release pull request (0.7.0)](https://github.com/gsdlab/clafer/pull/153).
+  - builds with GHC 9.12.5
+  - accepts negative numbers and integer arithmetic as reference targets, and gives better error messages
+  - `x.k.parent` is now empty when there is no `k`
+- **claferIG**, the Alloy-based instance generator, [release pull request (0.7.0)](https://github.com/gsdlab/claferIG/pull/58).
+  - uses clafer-0.7.0; builds with GHC 9.12.5
+- **claferwiki**, [release pull request (0.7.0)](https://github.com/gsdlab/claferwiki/pull/38).
+  - uses clafer-0.7.0; builds with GHC 9.12.5
+- **[Clafer for Visual Studio Code](https://github.com/gsdlab/clafer-vscode)**, [release pull request (0.7.0)](https://github.com/gsdlab/clafer-vscode/pull/21).
+  - highlights `inverse`, `closure` and `rclosure`
+  - install the `.vsix` file from the [GitHub release](https://github.com/gsdlab/clafer-vscode/releases/tag/0.7.0) with `code --install-extension clafer-syntax-0.7.0.vsix`
+- **[Clafer Tools for Sublime Text](https://github.com/gsdlab/ClaferToolsST)**, [release pull request (0.7.0)](https://github.com/gsdlab/ClaferToolsST/pull/16).
+  - for Clafer 0.7.0
+- **[Clafer skills for Claude Code](https://github.com/gsdlab/clafer-skills)**, [release pull request (0.7.0)](https://github.com/gsdlab/clafer-skills/pull/6).
+  - how to prove temporal assertions with Z3, and what each result means
+- **Web tools**, release pull requests (0.7.0): [ClaferIDE](https://github.com/gsdlab/ClaferIDE/pull/40), [ClaferConfigurator](https://github.com/gsdlab/ClaferConfigurator/pull/31) and [ClaferMooVisualizer](https://github.com/gsdlab/ClaferMooVisualizer/pull/47).
+  - work with the new instance names, and still read instances saved with earlier versions
 
 ## Download
 
