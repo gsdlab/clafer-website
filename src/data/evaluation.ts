@@ -73,10 +73,10 @@ export interface SsbeCoverageRow {
 
 /**
  * Single source of truth for the /evaluation/ section.
- * Grounded in Clafer 0.6.2 (release-0-6-2@fec0782) SAT/SMT by Example findings
+ * Grounded in Clafer 0.7.0 (benchmarked at fec0782) SAT/SMT by Example findings
  * and matched chocosolver backend / frontend benchmarks.
  */
-export const EVALUATION_VERSION = '0.6.2';
+export const EVALUATION_VERSION = '0.7.0';
 
 export const EVALUATION_PAGES: EvaluationPageMeta[] = [
   {
@@ -514,5 +514,5 @@ export const EVALUATION_TIMELINE = [
   { period: '2014–2015', title: 'ICSE ’14 & Schools', detail: '+71% comprehension; DSM-TP live wikis' },
   { period: '2016–2019', title: 'Automotive & LTL', detail: 'SoSyM Best Paper; Programming ’19 evaluation' },
   { period: '2026 · v0.6.1', title: 'Java + Z3 + Lean 4', detail: '35×–402× compile; Linux 2.90 s; Lean proofs' },
-  { period: '2026 · v0.6.2', title: '28-Ch. SAT/SMT', detail: 'bv<N>, indexed grids, comprehensions, closure, k-induction' },
+  { period: '2026 · v0.7.0', title: '28-Ch. SAT/SMT', detail: 'bv<N>, indexed grids, comprehensions, closure, k-induction' },
 ];
