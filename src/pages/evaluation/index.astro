@@ -23,17 +23,17 @@ import { url } from '../../utils/url';
     <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-center">
       <div class="lg:col-span-6 space-y-6">
         <h1 class="text-3xl sm:text-4xl lg:text-[2.5rem] font-extrabold tracking-tight text-slate-950 dark:text-slate-50 leading-[1.15]">
-          Concise syntax. <span class="text-[#126B8A] dark:text-[#4db8d8]">Native speed.</span> Real-world scale.
+          Concise syntax. <span class="text-[#126B8A] dark:text-[#4db8d8]">Fast solving.</span> Real-world scale.
         </h1>
 
         <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
-          Clafer unifies feature models, classes, constraints, and temporal logic without sacrificing analysis speed. Across 16 years of Linux kernel configurations, automotive E/E architectures, empirical user studies, and all 28 chapters of{' '}
+          Clafer unifies feature models, classes, constraints, and temporal logic in one concise notation. Across 16 years of Linux kernel configurations, automotive E/E architectures, empirical comprehension studies, and all 28 chapters of{' '}
           <a
             href="https://smt.st/"
             target="_blank"
             rel="noopener noreferrer"
             class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]"
-          ><em>SAT/SMT by Example</em> ↗</a>, idiomatic Clafer delivers native solver performance.
+          ><em>SAT/SMT by Example</em> ↗</a>, compact idiomatic models typically solve in about a second end to end.
         </p>
       </div>
 
@@ -57,7 +57,7 @@ import { url } from '../../utils/url';
 
         <div class="px-4 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/70 space-y-3">
           <div class="flex items-center justify-between gap-2 text-xs">
-            <span class="font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Z3 solve time vs. native reference</span>
+            <span class="font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">End-to-end time vs. native script</span>
             <a
               href={HERO_PROOF.nativeRefHref}
               target="_blank"
@@ -69,30 +69,44 @@ import { url } from '../../utils/url';
           </div>
 
           <div class="space-y-2.5 text-sm">
-            {HERO_PROOF.bars.map((bar) => (
-              <div class="flex items-center gap-3">
-                <span class:list={['w-28 shrink-0', bar.highlight ? 'font-semibold text-slate-900 dark:text-slate-100' : 'text-slate-600 dark:text-slate-400']}>
-                  {bar.label}
-                </span>
-                <div class="flex-1 h-3 rounded bg-slate-200 dark:bg-slate-800 overflow-hidden">
-                  <div
-                    class:list={['h-full rounded', bar.highlight ? 'bg-[#1D90B8] dark:bg-[#38bdf8]' : 'bg-slate-600 dark:bg-slate-400']}
-                    style={`width: ${bar.pct}%`}
-                  />
-                </div>
-                <span
-                  class:list={[
-                    'font-mono text-xs w-28 text-right shrink-0',
-                    bar.highlight ? 'font-bold text-[#126B8A] dark:text-[#4db8d8]' : 'text-slate-600 dark:text-slate-400',
-                  ]}
-                >
-                  {bar.value}
-                </span>
+            <div class="flex items-center gap-3">
+              <span class="w-28 shrink-0 font-semibold text-slate-900 dark:text-slate-100">Clafer (Z3)</span>
+              <div class="flex-1 h-3 rounded bg-slate-200 dark:bg-slate-800 overflow-hidden flex">
+                <div
+                  class="h-full bg-slate-400 dark:bg-slate-500"
+                  style={`width: ${HERO_PROOF.claferStartupPct}%`}
+                  title="JVM startup & encoding: 0.51 s"
+                />
+                <div
+                  class="h-full bg-[#1D90B8] dark:bg-[#38bdf8]"
+                  style={`width: ${HERO_PROOF.claferSolvePct}%`}
+                  title="Z3 search: ~0.09 s"
+                />
               </div>
-            ))}
+              <span class="font-mono text-xs w-28 text-right shrink-0 font-bold text-[#126B8A] dark:text-[#4db8d8]">
+                {HERO_PROOF.claferTotal}
+              </span>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <span class="w-28 shrink-0 text-slate-600 dark:text-slate-400">Native Z3Py</span>
+              <div class="flex-1 h-3 rounded bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                <div
+                  class="h-full rounded bg-slate-600 dark:bg-slate-300"
+                  style={`width: ${HERO_PROOF.nativePct}%`}
+                  title="Native Python total: 0.15 s"
+                />
+              </div>
+              <span class="font-mono text-xs w-28 text-right shrink-0 text-slate-600 dark:text-slate-400">
+                {HERO_PROOF.nativeTotal}
+              </span>
+            </div>
           </div>
 
-          <p class="text-xs text-slate-500 dark:text-slate-400 pt-0.5">{HERO_PROOF.footnote}</p>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400 pt-0.5">
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-slate-400 dark:bg-slate-500"></span>JVM startup &amp; encode (0.51 s)</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-[#1D90B8] dark:bg-[#38bdf8]"></span>Z3 search (~0.09 s)</span>
+          </div>
         </div>
       </div>
     </div>
@@ -154,7 +168,7 @@ import { url } from '../../utils/url';
             <span class="text-sm font-semibold text-[#126B8A] dark:text-[#4db8d8]" aria-hidden="true">→</span>
           </div>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-            693 models across all 28 chapters: idiomatic vs. native speed, 0 Z3 feature gaps, and 14 textbook bugs found.
+            693 models across all 28 chapters: idiomatic vs. flat speed, 0 Z3 feature gaps, and 14 textbook bugs found.
           </p>
         </a>
 

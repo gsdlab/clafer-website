@@ -69,7 +69,7 @@ import {
         <div>
           <h2 class="text-xl font-bold text-slate-950 dark:text-slate-50">Matched Performance Comparison</h2>
           <p class="text-sm text-slate-600 dark:text-slate-400 mt-1.5">
-            Fresh-JVM medians of 3 runs on identical resolved IR and scopes (
+            Fresh-JVM medians of 3 runs on identical resolved IR and scopes, 15 s whole-process deadline (30 s for Linux;{' '}
             <a
               href="https://github.com/gsdlab/chocosolver/blob/master/solver/src/test/benchmark/backends/performance-refresh.md"
               target="_blank"
@@ -81,7 +81,7 @@ import {
         <div class="flex items-center gap-4 text-xs text-slate-600 dark:text-slate-400">
           <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-[#1D90B8] dark:bg-[#38bdf8]"></span>Z3</span>
           <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-slate-700 dark:bg-slate-300"></span>Choco</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-slate-400 dark:bg-slate-500"></span>Alloy</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-slate-400 dark:bg-slate-500"></span>Alloy*</span>
         </div>
       </div>
 
@@ -108,7 +108,7 @@ import {
                     : 'bg-slate-400 dark:bg-slate-500';
               return (
                 <div class="flex items-center gap-2.5">
-                  <span class="w-14 text-xs text-slate-600 dark:text-slate-400">{bar.backend}</span>
+                  <span class="w-14 text-xs text-slate-600 dark:text-slate-400">{bar.backend === 'Alloy' ? 'Alloy*' : bar.backend}</span>
                   <div class="flex-1 h-2.5 rounded bg-slate-100 dark:bg-slate-800 overflow-hidden">
                     <div
                       class:list={['h-full rounded', barColor, bar.muted && 'opacity-55']}
@@ -135,6 +135,17 @@ import {
           </div>
         ))}
       </div>
+
+      <p class="text-xs text-slate-500 dark:text-slate-400 pt-4 border-t border-slate-200 dark:border-slate-800 leading-relaxed">
+        *Alloy bars combine Clafer’s bundled optimized MiniSat with the upstream Alloy/Pardinus patch from{' '}
+        <a
+          href="https://github.com/AlloyTools/org.alloytools.alloy/pull/355"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]"
+        >Alloy#355 ↗</a>{' '}
+        (not yet merged into stock Alloy 6.2.0). “&gt;15 s” indicates trials reaching the 15 s whole-process deadline.
+      </p>
     </section>
 
     <!-- Practical Tuning Tips -->

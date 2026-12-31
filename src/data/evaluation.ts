@@ -83,7 +83,7 @@ export const EVALUATION_PAGES: EvaluationPageMeta[] = [
     id: 'overview',
     label: 'Overview',
     navLabel: 'Overview',
-    desc: 'Concise syntax, native speed, and six modeling strengths.',
+    desc: 'Concise syntax, end-to-end speed, and six modeling strengths.',
     path: '/evaluation/',
   },
   {
@@ -97,7 +97,7 @@ export const EVALUATION_PAGES: EvaluationPageMeta[] = [
     id: 'sat-smt',
     label: 'SAT/SMT by Example Study',
     navLabel: 'SAT/SMT Study',
-    desc: 'All 28 chapters modeled: idiomatic vs. native speed and 14 textbook bugs found.',
+    desc: 'All 28 chapters modeled: idiomatic vs. flat speed, backend coverage, and 14 textbook bugs found.',
     path: '/evaluation/sat-smt/',
   },
   {
@@ -116,7 +116,11 @@ export const HERO_PROOF = {
     'https://github.com/gsdlab/ClaferCaseStudies/blob/master/PlainClafer/SatSmtByExample/crypto/simple-hash/simple-hash.cfr',
   nativeRefLabel: 'crypto/hash/3.py ↗',
   nativeRefHref: 'https://smt.st/current_tree/crypto/hash/3.py',
-  footnote: '0.60 s total CLI incl. JVM startup & encoding (0.51 s)',
+  claferTotal: '0.60 s · 9 LOC',
+  claferStartupPct: 85,
+  claferSolvePct: 15,
+  nativeTotal: '0.15 s · Python',
+  nativePct: 25,
   code: `hash
   inp -> bv64
   i1 -> bv64 = inp * 0x5D7E0D1F2E0F1F84
@@ -126,10 +130,6 @@ export const HERO_PROOF = {
   i5 -> bv64 = i4 + 0xD2E9EE7E83C4285B
   outp -> bv64 = rotl(i5, i5 % 60)
 [ hash.outp = 0x961C69FF0AEFD7E4 ]`,
-  bars: [
-    { label: 'Clafer (Z3)', pct: 60, value: '~90 ms · 9 LOC', highlight: true },
-    { label: 'Native Z3Py', pct: 100, value: '150 ms · Python', highlight: false },
-  ] satisfies ComparisonBar[],
 };
 
 export const HEADLINE_METRICS: HeadlineMetric[] = [
@@ -145,8 +145,8 @@ export const HEADLINE_METRICS: HeadlineMetric[] = [
   },
   {
     value: '+71% / −80%',
-    title: 'Comprehension (ICSE ’14)',
-    detail: 'Higher efficiency and fewer mistakes with Example-Driven Modeling.',
+    title: 'Example-Driven Modeling (ICSE ’14)',
+    detail: 'Higher efficiency and fewer mistakes pairing UML class models with concrete object examples.',
   },
   {
     value: '3 – 6 s',
@@ -159,11 +159,12 @@ export const STRENGTH_TABS: StrengthTab[] = [
   {
     id: 'fm',
     label: 'Feature Models',
-    filename: 'package-manager/fm-base.cfr (SSBE §22.5.1)',
-    linkLabel: 'View model ↗',
+    filename: 'package-manager/fm-base.cfr (excerpt · SSBE §22.5.1)',
+    linkLabel: 'View full model ↗',
     linkHref:
       'https://github.com/gsdlab/ClaferCaseStudies/blob/master/PlainClafer/SatSmtByExample/package-manager/fm-base.cfr',
-    code: `System
+    code: `// Excerpt from fm-base.cfr (Package, InstalledLib, Program omitted)
+System
   libA : InstalledLib ?
     [ ver >= 1 && ver <= 5 ]
   libC : InstalledLib ?
@@ -212,7 +213,7 @@ board : DominoGrid<4, 4>`,
   {
     id: 'grid',
     label: 'Indexed Grids',
-    filename: 'sudoku/grid.cfr (SSBE §8.1.1)',
+    filename: 'sudoku/grid.cfr (+ book.cfr givens · SSBE §8.1.1)',
     linkLabel: 'View model ↗',
     linkHref:
       'https://github.com/gsdlab/ClaferCaseStudies/blob/master/PlainClafer/SatSmtByExample/sudoku/grid.cfr',
@@ -230,11 +231,11 @@ for br in 0..2
   for bc in 0..2
     [ #r[(3 * br)..(3 * br + 2)].c[(3 * bc)..(3 * bc + 2)].dref = 9 ]`,
     headline: 'Compile-time grids, slices & templates with zero runtime overhead',
-    why: 'Fixed-length arrays (c[9]), slices, static for loops, and parameterized templates (Grid<9, 9, Cell>) elaborate at compile time into plain static clafers—staying 100% portable across Choco, Z3, and Alloy.',
+    why: 'Fixed-length arrays (c[9]), slices, static for loops, and parameterized templates (Grid<9, 9, Cell>) elaborate at compile time into plain static clafers—staying portable across Choco, Z3, and Alloy.',
     bars: [
-      { label: 'One-hot Grid<9,9> (38 LOC)', pct: 45, value: '1.07 s Z3 · 1.99 s Choco · 2.39 s Alloy', highlight: true },
-      { label: 'Indexed Row + c[9] (34 LOC)', pct: 48, value: '1.14 s Z3 · 1.75 s Choco', highlight: true },
-      { label: 'Native Z3Py ref', pct: 20, value: '0.47 s · Python', highlight: false },
+      { label: 'One-hot Grid<9,9> (38 LOC)', pct: 94, value: '1.07 s Z3 · 1.99 s Choco · 2.39 s Alloy', highlight: true },
+      { label: 'Indexed Row + c[9] (34 LOC)', pct: 100, value: '1.14 s Z3 · 1.75 s Choco', highlight: true },
+      { label: 'Native Z3Py ref', pct: 41, value: '0.47 s total · Python', highlight: false },
     ],
     cli: '$ clafersg --backend z3 --file sudoku/book.cfr -n 1',
   },
@@ -263,11 +264,12 @@ assert [ G (let old = x.dref in X (x > old)) ]`,
   {
     id: 'opt',
     label: 'Comprehensions & MOO',
-    filename: 'vm-packing/feasible.cfr (SSBE §10.3)',
-    linkLabel: 'View model ↗',
+    filename: 'vm-packing/feasible.cfr (excerpt · SSBE §10.3)',
+    linkLabel: 'View full model ↗',
     linkHref:
       'https://github.com/gsdlab/ClaferCaseStudies/blob/master/PlainClafer/SatSmtByExample/vm-packing/feasible.cfr',
-    code: `abstract Server
+    code: `// Excerpt from feasible.cfr + minimum-servers.cfr (11 servers & 11 VMs omitted)
+abstract Server
   ram -> integer
   storage -> integer
   usedRam -> integer
@@ -308,11 +310,11 @@ abstract VM
   i5 -> bv64 = i4 + 0xD2E9EE7E83C4285B
   outp -> bv64 = rotl(i5, i5 % 60)
 [ hash.outp = 0x961C69FF0AEFD7E4 ]`,
-    headline: 'First-class bitvectors with native SMT solving',
-    why: 'Hex literals, rotations, shifts, and wrapping modular arithmetic lower straight to Z3 BitVecSort—enumerating all 16 64-bit hash preimages in 9 readable lines, and proving full 64-bit equivalences in 0.48 s.',
+    headline: 'First-class bitvectors with compact Z3 solving',
+    why: 'Hex literals, rotations, shifts, and wrapping modular arithmetic lower straight to Z3 BitVecSort—enumerating all 16 64-bit hash preimages in 9 readable lines (0.60 s total CLI, ~0.09 s Z3 search) and proving full 64-bit equivalences in 0.48 s.',
     bars: [
-      { label: 'Clafer (Z3 bv64)', pct: 60, value: '~90 ms solve · 0.60 s CLI', highlight: true },
-      { label: 'Native Z3Py ref', pct: 100, value: '150 ms · Python', highlight: false },
+      { label: 'Clafer Z3 (9 LOC)', pct: 100, value: '0.60 s total (0.09 s solve)', highlight: true },
+      { label: 'Native Z3Py ref', pct: 25, value: '0.15 s total · Python', highlight: false },
     ],
     cli: '$ clafersg --file hash-preimage-all16.cfr --all',
   },

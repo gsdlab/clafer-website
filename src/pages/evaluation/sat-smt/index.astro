@@ -6,7 +6,7 @@ import { SSBE_COVERAGE } from '../../../data/evaluation';
 
 <BaseLayout
   title="SAT/SMT by Example Study"
-  description="All 28 chapters of Dennis Yurichev's SAT/SMT by Example modeled in Clafer across Choco, Z3, and Alloy: 693 encodings, idiomatic vs. native speed, and 14 textbook bugs uncovered."
+  description="All 28 chapters of Dennis Yurichev's SAT/SMT by Example modeled in Clafer across Choco, Z3, and Alloy: 693 encodings, idiomatic vs. flat speed, backend coverage, and 14 textbook bugs uncovered."
   activeNav="evaluation"
 >
   <EvaluationSubnav active="sat-smt" />
@@ -90,7 +90,7 @@ import { SSBE_COVERAGE } from '../../../data/evaluation';
         </svg>
 
         <p class="mt-3 text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
-          47 native <code class="font-mono">bv&lt;N&gt;</code> bitvector encodings target Z3 today; all indexed-grid, comprehension, and relational encodings run across Choco, Z3, and Alloy.
+          47 native <code class="font-mono">bv&lt;N&gt;</code> bitvector encodings target Z3 today. Indexed-grid, comprehension, and relational syntax elaborates in the frontend for Choco, Z3, and Alloy, while individual models remain subject to each backend’s supported theories (e.g., optimization objectives run on Choco and Z3, and temporal models on Z3 and Alloy).
         </p>
 
         <div class="mt-4 pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-wrap gap-x-6 gap-y-1.5 text-sm text-slate-600 dark:text-slate-400">
@@ -121,12 +121,12 @@ import { SSBE_COVERAGE } from '../../../data/evaluation';
       </div>
     </section>
 
-    <!-- Idiomatic vs Flat & Native Visual Cards -->
+    <!-- Idiomatic vs Flat Visual Cards -->
     <section class="space-y-6">
       <div>
-        <h2 class="text-xl font-bold text-slate-950 dark:text-slate-50 mb-2">Idiomatic Clafer vs. Flat &amp; Native Encodings</h2>
+        <h2 class="text-xl font-bold text-slate-950 dark:text-slate-50 mb-2">Idiomatic Clafer vs. Flat Encodings</h2>
         <p class="text-sm text-slate-600 dark:text-slate-400 max-w-3xl leading-relaxed">
-          Using native <code>bv&lt;N&gt;</code>, indexed grids, templates, filtered comprehensions, and relational closure, the full 28-chapter corpus shrank by <strong class="text-slate-900 dark:text-slate-100">67.6%</strong> (to 148,643 LOC) while matching or beating flat and hand-written Python scripts.
+          Using native <code>bv&lt;N&gt;</code>, indexed grids, templates, filtered comprehensions, and relational closure, the full 28-chapter corpus shrank by <strong class="text-slate-900 dark:text-slate-100">67.6%</strong> (to 148,643 LOC). Idiomatic models stay close to flat Clafer encodings—typically finishing in about a second end to end, with most of the gap to hand-written Python scripts coming from JVM startup and encoding.
         </p>
       </div>
 
@@ -140,16 +140,16 @@ import { SSBE_COVERAGE } from '../../../data/evaluation';
                 target="_blank"
                 rel="noopener noreferrer"
                 class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]"
-              >10×10 Job-Shop Scheduling ↗</a>
+              >10×10 Job-Shop Feasibility (makespan = 842) ↗</a>
             </h3>
             <span class="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-[#eef7fb] dark:bg-[#0c2d3d] text-[#126B8A] dark:text-[#4db8d8] shrink-0">−69% LOC</span>
           </div>
-          <p class="text-sm text-slate-600 dark:text-slate-400">229 LOC idiomatic (1 quantifier) vs. 743 LOC flat 450-pair encoding — both Z3 and Choco beat the 5.58 s Python reference.</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400">229 LOC idiomatic (1 quantifier) vs. 743 LOC flat 450-pair encoding on the same fixed-makespan feasibility task—both Z3 and Choco stay close to the flat encoding.</p>
           <div class="space-y-2 text-xs">
-            <div class="flex items-center gap-2.5"><span class="w-24 text-slate-700 dark:text-slate-200 font-medium">Idiomatic Z3</span><div class="flex-1 h-2.5 rounded bg-slate-100 dark:bg-slate-800"><div class="h-full rounded bg-[#1D90B8] dark:bg-[#38bdf8]" style="width: 41%"></div></div><span class="font-mono font-bold text-[#126B8A] dark:text-[#4db8d8] w-12 text-right">2.28 s</span></div>
-            <div class="flex items-center gap-2.5"><span class="w-24 text-slate-600 dark:text-slate-400">Flat 450 (Z3)</span><div class="flex-1 h-2.5 rounded bg-slate-100 dark:bg-slate-800"><div class="h-full rounded bg-slate-400 dark:bg-slate-500" style="width: 35%"></div></div><span class="font-mono text-slate-600 dark:text-slate-400 w-12 text-right">1.93 s</span></div>
-            <div class="flex items-center gap-2.5"><span class="w-24 text-slate-700 dark:text-slate-200 font-medium">Idiomatic Choco</span><div class="flex-1 h-2.5 rounded bg-slate-100 dark:bg-slate-800"><div class="h-full rounded bg-[#1D90B8] dark:bg-[#38bdf8]" style="width: 66%"></div></div><span class="font-mono font-bold text-[#126B8A] dark:text-[#4db8d8] w-12 text-right">3.70 s</span></div>
-            <div class="flex items-center gap-2.5"><span class="w-24 text-slate-600 dark:text-slate-400">Python ref</span><div class="flex-1 h-2.5 rounded bg-slate-100 dark:bg-slate-800"><div class="h-full rounded bg-slate-700 dark:bg-slate-300" style="width: 100%"></div></div><span class="font-mono text-slate-700 dark:text-slate-300 w-12 text-right">5.58 s</span></div>
+            <div class="flex items-center gap-2.5"><span class="w-24 text-slate-700 dark:text-slate-200 font-medium">Idiomatic Z3</span><div class="flex-1 h-2.5 rounded bg-slate-100 dark:bg-slate-800"><div class="h-full rounded bg-[#1D90B8] dark:bg-[#38bdf8]" style="width: 62%"></div></div><span class="font-mono font-bold text-[#126B8A] dark:text-[#4db8d8] w-12 text-right">2.28 s</span></div>
+            <div class="flex items-center gap-2.5"><span class="w-24 text-slate-600 dark:text-slate-400">Flat 450 (Z3)</span><div class="flex-1 h-2.5 rounded bg-slate-100 dark:bg-slate-800"><div class="h-full rounded bg-slate-400 dark:bg-slate-500" style="width: 52%"></div></div><span class="font-mono text-slate-600 dark:text-slate-400 w-12 text-right">1.93 s</span></div>
+            <div class="flex items-center gap-2.5"><span class="w-24 text-slate-700 dark:text-slate-200 font-medium">Idiomatic Choco</span><div class="flex-1 h-2.5 rounded bg-slate-100 dark:bg-slate-800"><div class="h-full rounded bg-[#1D90B8] dark:bg-[#38bdf8]" style="width: 100%"></div></div><span class="font-mono font-bold text-[#126B8A] dark:text-[#4db8d8] w-12 text-right">3.70 s</span></div>
+            <div class="flex items-center gap-2.5"><span class="w-24 text-slate-600 dark:text-slate-400">Flat 450 (Choco)</span><div class="flex-1 h-2.5 rounded bg-slate-100 dark:bg-slate-800"><div class="h-full rounded bg-slate-700 dark:bg-slate-300" style="width: 90%"></div></div><span class="font-mono text-slate-700 dark:text-slate-300 w-12 text-right">3.32 s</span></div>
           </div>
         </div>
 
@@ -305,7 +305,7 @@ import { SSBE_COVERAGE } from '../../../data/evaluation';
           <span class="font-mono text-xs text-[#126B8A] dark:text-[#4db8d8]">Boundaries ▾</span>
         </summary>
         <p class="mt-3.5 pt-3.5 border-t border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 leading-relaxed">
-          All 639 checked baselines pass across a 2,287-check verification sweep (1,599 checks passed, 0 unexpected failures, 0 blocked bugs). The remaining 54 inconclusive encodings compile cleanly and hit fundamental SAT/CP search frontiers even under 300–900 s budgets—including Tarry’s 36-officers UNSAT proof, open Social Golfer instances (where Kissat timed out at 24h), order-8+ free MOLS synthesis, 32-input integer sorting proofs, 10×10 PCB MaxSAT, and free 16-hex CRC-64 preimages.
+          All 639 checked baselines pass across a 2,287-check multi-backend sweep (1,599 per-backend and negative-probe checks passed, 0 unexpected failures, 0 blocked bugs; the remaining 688 checks are backend-unsupported theory combinations or known time/scale limits already recorded in <code>encodings.json</code>). The 54 inconclusive encodings compile cleanly and hit fundamental SAT/CP search frontiers even under 300–900 s budgets—including Tarry’s 36-officers UNSAT proof, open Social Golfer instances (where Kissat timed out at 24h), order-8+ free MOLS synthesis, 32-input integer sorting proofs, 10×10 PCB MaxSAT, and free 16-hex CRC-64 preimages.
         </p>
       </details>
 
