@@ -30,6 +30,7 @@ const chocoRepo = versionConfig.repos.chocosolver;
 
 const languageManuals = versionConfig.manuals.filter((m) => m.section === 'language-reference');
 const solverManuals = versionConfig.manuals.filter((m) => m.section === 'solvers-and-toolchains');
+const solverRepoLinks = (versionConfig.repoLinks ?? []).filter((l) => l.section === 'solvers-and-toolchains');
 const hasCheatSheet = languageManuals.some((m) => m.slug === 'cheat-sheet');
 
 const canonicalPath = isLatest
@@ -209,6 +210,23 @@ const title = isVersionedRoute ? `Documentation (v${versionConfig.version})` : '
               </dd>
             </div>
           ))}
+
+          {solverRepoLinks.map((link) => {
+            const repoRef = versionConfig.repos[link.repo];
+            if (!repoRef) return null;
+            return (
+              <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
+                <dt class="font-semibold text-slate-950 dark:text-slate-50">
+                  <a href={githubBlobUrl(repoRef, link.path)} target="_blank" rel="noopener noreferrer" class="hover:text-[#147293] dark:hover:text-[#4db8d8]">
+                    {link.title} ↗
+                  </a>
+                </dt>
+                <dd class="sm:col-span-2 text-slate-600 dark:text-slate-400">
+                  {link.description} (<span class="font-mono text-xs">v{repoRef.tag}</span>).
+                </dd>
+              </div>
+            );
+          })}
 
           <div class="py-3.5 grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4">
             <dt class="font-semibold text-slate-950 dark:text-slate-50">

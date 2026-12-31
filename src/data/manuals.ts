@@ -20,12 +20,21 @@ export interface ManualEntryConfig {
   sha256: string;
 }
 
+export interface ManualRepoLinkConfig {
+  title: string;
+  description: string;
+  section: ManualSection;
+  repo: string;
+  path: string;
+}
+
 export interface ManualVersionConfig {
   version: string;
   released: string;
   releasePostPath?: string;
   repos: Record<string, ManualRepoRef>;
   manuals: ManualEntryConfig[];
+  repoLinks?: ManualRepoLinkConfig[];
 }
 
 export interface ManualsManifest {

@@ -69,6 +69,14 @@ test('normalizeManualHeadings strips leading H1 and demotes secondary H1 heading
   assert.ok(anchors.has('backend-compatibility'));
 });
 
+test('normalizeManualHeadings strips leading Setext H1 and demotes body Setext H1', () => {
+  const input = 'Compile-time index folds\n========================\n\nIntro paragraph.\n\nDetails\n=======\n\nBody.\n';
+  const normalized = normalizeManualHeadings(input);
+  assert.equal(normalized, 'Intro paragraph.\n\n## Details\n\nBody.\n');
+  const anchors = extractAnchors(normalized);
+  assert.ok(anchors.has('details'));
+});
+
 test('rewriteManualLinks maps rendered manuals to sibling paths and pins repo-only & master links', () => {
   const z3Manual = sampleVersion.manuals[1];
   const md = [

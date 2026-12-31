@@ -41,6 +41,46 @@
           "sha256": "02938b4fae7bbacd887e7ca5d60c144345b9e938bf72383d09da27ca74232ac3"
         },
         {
+          "slug": "language-and-backends",
+          "title": "Language Features & Backend Semantics",
+          "shortTitle": "Language & Backends",
+          "section": "language-reference",
+          "description": "Relational inverse and closure, filtered aggregates, union and arithmetic precedence, strings and Unicode, decimals, let value capture, and Choco/Alloy/Z3 differences.",
+          "repo": "chocosolver",
+          "path": "docs/language-and-backends.md",
+          "sha256": "64c0ce3685c98a483add8712ea8a3771dddacd4aabd3da614d27fc46d0eaf954"
+        },
+        {
+          "slug": "static-index-folds",
+          "title": "Compile-Time Index Folds",
+          "shortTitle": "Index Folds",
+          "section": "language-reference",
+          "description": "Compile-time some, all, and sum index folds over integer ranges in expressions.",
+          "repo": "chocosolver",
+          "path": "docs/static-index-folds.md",
+          "sha256": "d77072727ad61edd34f5342086c1fa799090c057d1206f5269b7f9a6a31d893f"
+        },
+        {
+          "slug": "temporal-grid-identities",
+          "title": "Temporal Grids & Identity Scopes",
+          "shortTitle": "Temporal Grid Scopes",
+          "section": "language-reference",
+          "description": "How shared abstract declarations versus inline grids affect temporal identity scopes and Z3 trace equivalence.",
+          "repo": "chocosolver",
+          "path": "docs/temporal-grid-identities.md",
+          "sha256": "ceed4310f71e5abda5eea3cc91046f9f963671ca41c788fdc57b13c2847c0495"
+        },
+        {
+          "slug": "cli",
+          "title": "clafersg CLI & REPL Guide",
+          "shortTitle": "CLI & REPL",
+          "section": "solvers-and-toolchains",
+          "description": "Execution modes, option reference, backend selection, instance names and JSON format 2, scopes and .cfr-scope files, Choco escapes, Alloy XML import, and REPL commands.",
+          "repo": "chocosolver",
+          "path": "docs/cli.md",
+          "sha256": "3130b095837aab8d414ff18d157b929f202c7817d055409f6c049cdb80929430"
+        },
+        {
           "slug": "z3",
           "title": "Z3 Backend Guide",
           "shortTitle": "Z3 Backend",
@@ -79,6 +119,29 @@
           "repo": "chocosolver",
           "path": "frontend/TEMPORAL_SEMANTICS.md",
           "sha256": "e26f66b8a22273386a8d06417ac914a6b4b073355408a5ba2c9cd235b0c00f28"
+        }
+      ],
+      "repoLinks": [
+        {
+          "title": "Java & JavaScript API Guide",
+          "description": "Building AstModels in Java, solving, multi-objective optimization, min-unsat, unsat-core, and the JavaScript API.",
+          "section": "solvers-and-toolchains",
+          "repo": "chocosolver",
+          "path": "docs/java-api.md"
+        },
+        {
+          "title": "Web Tool Backend Configuration",
+          "description": "backends.json templates for ClaferIDE, ClaferMooVisualizer, and ClaferConfigurator.",
+          "section": "solvers-and-toolchains",
+          "repo": "chocosolver",
+          "path": "docs/web-backends.md"
+        },
+        {
+          "title": "Language Server (clafer-ls)",
+          "description": "LSP capabilities, editor wiring for VS Code and Sublime Text, and release artifacts.",
+          "section": "solvers-and-toolchains",
+          "repo": "chocosolver",
+          "path": "lsp/README.md"
         }
       ]
     },
