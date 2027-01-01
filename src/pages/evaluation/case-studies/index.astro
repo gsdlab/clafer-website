@@ -43,7 +43,7 @@ import {
             <span>Compile <strong class="font-mono text-slate-900 dark:text-slate-100">1.30 s</strong></span>
             <span>Encode <strong class="font-mono text-slate-900 dark:text-slate-100">1.06 s</strong></span>
             <span>Search <strong class="font-mono text-[#126B8A] dark:text-[#4db8d8]">0.24 s</strong></span>
-            <span>· Choco <strong class="font-mono text-slate-900 dark:text-slate-100">4.94 s</strong></span>
+            <span>· Choco-solver <strong class="font-mono text-slate-900 dark:text-slate-100">4.94 s</strong></span>
           </div>
         </div>
         <div class="text-sm flex flex-wrap gap-x-4 gap-y-1 pt-1">
@@ -82,7 +82,7 @@ import {
           <span class="text-lg font-extrabold font-mono text-[#126B8A] dark:text-[#4db8d8]">3 s · 402×</span>
         </div>
         <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-          Synthesizes all 7 optimal AADL architectures in <strong class="text-slate-900 dark:text-slate-100">3 s</strong> on Choco (28.2 s on Z3 under the default per-check budget). Warm Java <code class="bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded font-mono text-xs">claferc</code> compiles 243 models in <strong class="text-slate-900 dark:text-slate-100">0.81 s</strong> total vs. 89.3 s in legacy Haskell (35× median, 402× on AADL).
+          Synthesizes all 7 optimal AADL architectures in <strong class="text-slate-900 dark:text-slate-100">3 s</strong> on Choco-solver (28.2 s on Z3 under the default per-check budget). Warm Java <code class="bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded font-mono text-xs">claferc</code> compiles 243 models in <strong class="text-slate-900 dark:text-slate-100">0.81 s</strong> total vs. 89.3 s in legacy Haskell (35× median, 402× on AADL).
         </p>
         <div class="text-sm flex flex-wrap gap-x-4 gap-y-1">
           <a href="https://github.com/gsdlab/ClaferCaseStudies/blob/master/PlainClafer/PreviousWork/Other/AADLToClafer/AADL_Complete.cfr" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">AADL_Complete.cfr ↗</a>
@@ -100,7 +100,7 @@ import {
           <span class="text-lg font-extrabold font-mono text-[#126B8A] dark:text-[#4db8d8]">0.55 – 1.7 s</span>
         </div>
         <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-          Complete Pareto fronts for multi-tier cloud service placement (ISAP: 192 optima in 0.87 s Choco / 1.72 s Z3; WSAP: 86 distinct optima in 0.97 s / 1.57 s) and eShop feature configuration (0.55 s Z3).
+          Complete Pareto fronts for multi-tier cloud service placement (ISAP: 192 optima in 0.87 s Choco-solver / 1.72 s Z3; WSAP: 86 distinct optima in 0.97 s / 1.57 s) and eShop feature configuration (0.55 s Z3).
         </p>
         <div class="text-sm flex flex-wrap gap-x-4 gap-y-1">
           <a href="https://github.com/gsdlab/ClaferCaseStudies/blob/master/PlainClafer/PreviousWork/Other/CaseStudy2.DataCenterResourceAllocation/optimization_isap.cfr" target="_blank" rel="noopener noreferrer" class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">optimization_isap.cfr ↗</a>

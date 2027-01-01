@@ -53,7 +53,7 @@ export interface MatchedWorkload {
   winner: string;
   winnerTone: 'z3' | 'choco';
   bars: {
-    backend: 'Z3' | 'Choco' | 'Alloy';
+    backend: 'Z3' | 'Choco-solver' | 'Alloy';
     pct: number;
     time: string;
     highlight?: boolean;
@@ -90,7 +90,7 @@ export const EVALUATION_PAGES: EvaluationPageMeta[] = [
     id: 'backends',
     label: 'Choosing a Backend',
     navLabel: 'Choosing a Backend',
-    desc: 'Practical guide, capability matrix, and matched benchmarks for Choco, Z3, and Alloy.',
+    desc: 'Practical guide, capability matrix, and matched benchmarks for Choco-solver, Z3, and Alloy.',
     path: '/evaluation/backends/',
   },
   {
@@ -136,7 +136,7 @@ export const HEADLINE_METRICS: HeadlineMetric[] = [
   {
     value: '2.90 s',
     title: 'Linux 2.6.32 kernel',
-    detail: '6,784 features and 6,058 constraints solved end-to-end on Z3 (4.94 s Choco).',
+    detail: '6,784 features and 6,058 constraints solved end-to-end on Z3 (4.94 s Choco-solver).',
   },
   {
     value: '28 / 28',
@@ -176,8 +176,8 @@ System
     headline: 'Optional clafers eliminate sentinel-value bugs by construction',
     why: 'Encoding “not installed” as 999 in raw Z3Py falsely satisfied libA >= 6. Optional features (?) and mux groups make uninstalled packages structurally absent—and nesting constraints inside each optional package eliminates explicit existence guards.',
     bars: [
-      { label: 'Optional FM (28 LOC)', pct: 68, value: '0.54 s Choco · 0.57 s Z3', highlight: true },
-      { label: 'Pure mux FM (42 LOC)', pct: 63, value: '0.50 s Choco · 0.80 s Alloy', highlight: true },
+      { label: 'Optional FM (28 LOC)', pct: 68, value: '0.54 s Choco-solver · 0.57 s Z3', highlight: true },
+      { label: 'Pure mux FM (42 LOC)', pct: 63, value: '0.50 s Choco-solver · 0.80 s Alloy', highlight: true },
     ],
     cli: '$ clafersg --file fm-p1-p7-opt.cfr --moo',
   },
@@ -205,8 +205,8 @@ board : DominoGrid<4, 4>`,
     headline: 'Reciprocal references & templates replace 93 lines of SAT clauses',
     why: 'A single symmetric invariant partner.partner = this inside a reusable DominoGrid<R, C> characterizes every valid tiling—instantiating the 4×4 board in one line and enumerating all 36 tilings across all three backends.',
     bars: [
-      { label: 'DominoGrid<4,4> (19 LOC)', pct: 55, value: '0.58 s Choco · 0.72 s Z3 · 1.06 s Alloy', highlight: true },
-      { label: 'Flat SAT clauses (93 LOC)', pct: 53, value: '0.56 s Choco · 93 LOC', highlight: false },
+      { label: 'DominoGrid<4,4> (19 LOC)', pct: 55, value: '0.58 s Choco-solver · 0.72 s Z3 · 1.06 s Alloy', highlight: true },
+      { label: 'Flat SAT clauses (93 LOC)', pct: 53, value: '0.56 s Choco-solver · 93 LOC', highlight: false },
     ],
     cli: '$ clafersg --file domino-4x4-matching.cfr',
   },
@@ -231,10 +231,10 @@ for br in 0..2
   for bc in 0..2
     [ #r[(3 * br)..(3 * br + 2)].c[(3 * bc)..(3 * bc + 2)].dref = 9 ]`,
     headline: 'Compile-time grids, slices & templates across all three backends',
-    why: 'Fixed-length arrays (c[9]), slices, static for loops, and parameterized templates (Grid<9, 9, Cell>) elaborate at compile time into plain static clafers—eliminating hand-numbered grids while staying portable across Choco, Z3, and Alloy.',
+    why: 'Fixed-length arrays (c[9]), slices, static for loops, and parameterized templates (Grid<9, 9, Cell>) elaborate at compile time into plain static clafers—eliminating hand-numbered grids while staying portable across Choco-solver, Z3, and Alloy.',
     bars: [
       { label: 'Z3 (34–38 LOC)', pct: 48, value: '1.07–1.14 s', highlight: true },
-      { label: 'Choco (34–38 LOC)', pct: 83, value: '1.75–1.99 s', highlight: true },
+      { label: 'Choco-solver (34–38 LOC)', pct: 83, value: '1.75–1.99 s', highlight: true },
       { label: 'Alloy (Grid<9,9> · 38 LOC)', pct: 100, value: '2.39 s', highlight: false },
     ],
     cli: '$ clafersg --backend z3 --file sudoku/book.cfr -n 1',
@@ -287,8 +287,8 @@ abstract VM
     headline: 'Encapsulated capacity invariants with proven Pareto optimality',
     why: 'Filtered comprehensions (sum ... where) and partitioned hosted* sets keep capacity invariants inside Server—eliminating manual if-else chains while solving to proven optimality in under a second.',
     bars: [
-      { label: 'OO hosted* (Choco)', pct: 40, value: '0.74 s CLI · opt = 5', highlight: true },
-      { label: 'sum where (Choco)', pct: 47, value: '0.88 s CLI · opt = 5', highlight: true },
+      { label: 'OO hosted* (Choco-solver)', pct: 40, value: '0.74 s CLI · opt = 5', highlight: true },
+      { label: 'sum where (Choco-solver)', pct: 47, value: '0.88 s CLI · opt = 5', highlight: true },
       { label: 'sum where (Z3)', pct: 65, value: '1.21 s CLI · opt = 5', highlight: false },
       { label: 'OO hosted* (Z3)', pct: 100, value: '1.87 s CLI · opt = 5', highlight: false },
     ],
@@ -326,13 +326,13 @@ export const BACKEND_RECOMMENDATIONS: BackendRecommendation[] = [
     label: 'Feature Models',
     title: 'Use Z3 (--backend z3)',
     summary:
-      'Fastest on large Boolean and feature-model workloads: solves Linux 2.6.32 (6,784 features) in 2.90 s and 256-feature Boolean models in 0.71 s (vs. 8.94 s Choco, 1.96 s Alloy).',
+      'Fastest on large Boolean and feature-model workloads: solves Linux 2.6.32 (6,784 features) in 2.90 s and 256-feature Boolean models in 0.71 s (vs. 8.94 s Choco-solver, 1.96 s Alloy).',
     command: '$ clafersg --backend z3 --file model.cfr',
   },
   {
     id: 'moo',
     label: 'Integers & MOO',
-    title: 'Use Choco (--backend choco · default for static)',
+    title: 'Use Choco-solver (--backend choco · default for static)',
     summary:
       'Fastest on dense integer linear systems (0.58 s for 64 vars), permutations (0.40 s), complete Pareto fronts (201 vectors in 0.60 s), automotive E/E MOO (3–6 s), VM/backup packing (0.63–0.74 s), and exact non-isomorphic graph enumeration (1.52 s).',
     command: '$ clafersg --backend choco --moo --file model.cfr',
@@ -356,9 +356,9 @@ export const BACKEND_RECOMMENDATIONS: BackendRecommendation[] = [
   {
     id: 'rel',
     label: 'Relational Graphs',
-    title: 'Use Choco, Alloy (--backend alloy), or Z3',
+    title: 'Use Choco-solver, Alloy (--backend alloy), or Z3',
     summary:
-      'Choco excels on closure-based routing (0.83 s) and exact non-isomorphic graph enumeration (1.52 s); Alloy with Tseitin preprocessing solves relational MOLS(3) in 0.85 s, 20-LOC Sudoku in 2.39 s, and 8-step Rubik’s Cube in 47.8 s.',
+      'Choco-solver excels on closure-based routing (0.83 s) and exact non-isomorphic graph enumeration (1.52 s); Alloy with Tseitin preprocessing solves relational MOLS(3) in 0.85 s, 20-LOC Sudoku in 2.39 s, and 8-step Rubik’s Cube in 47.8 s.',
     command: '$ clafersg --backend alloy --file model.cfr',
   },
 ];
@@ -421,7 +421,7 @@ export const MATCHED_WORKLOADS: MatchedWorkload[] = [
     winnerTone: 'z3',
     bars: [
       { backend: 'Z3', pct: 59, time: '2.90 s', highlight: true },
-      { backend: 'Choco', pct: 100, time: '4.94 s' },
+      { backend: 'Choco-solver', pct: 100, time: '4.94 s' },
     ],
   },
   {
@@ -431,24 +431,24 @@ export const MATCHED_WORKLOADS: MatchedWorkload[] = [
     bars: [
       { backend: 'Z3', pct: 8, time: '0.71 s', highlight: true },
       { backend: 'Alloy', pct: 22, time: '1.96 s' },
-      { backend: 'Choco', pct: 100, time: '8.94 s' },
+      { backend: 'Choco-solver', pct: 100, time: '8.94 s' },
     ],
   },
   {
     title: 'Dense linear integer system (64 vars)',
-    winner: 'Choco wins',
+    winner: 'Choco-solver wins',
     winnerTone: 'choco',
     bars: [
-      { backend: 'Choco', pct: 4, time: '0.58 s', highlight: true },
+      { backend: 'Choco-solver', pct: 4, time: '0.58 s', highlight: true },
       { backend: 'Z3', pct: 100, time: '>15 s', muted: true },
     ],
   },
   {
     title: 'Complete 201-vector Pareto front',
-    winner: 'Choco wins',
+    winner: 'Choco-solver wins',
     winnerTone: 'choco',
     bars: [
-      { backend: 'Choco', pct: 45, time: '0.60 s', highlight: true },
+      { backend: 'Choco-solver', pct: 45, time: '0.60 s', highlight: true },
       { backend: 'Z3', pct: 100, time: '1.33 s' },
     ],
   },
@@ -483,7 +483,7 @@ export const SSBE_COVERAGE: SsbeCoverageRow[] = [
     unsupportedWidth: 0,
   },
   {
-    backend: 'Choco',
+    backend: 'Choco-solver',
     passed: 514,
     resourceLimited: 68,
     unsupported: 108,

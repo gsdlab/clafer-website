@@ -5,7 +5,7 @@ const initialModel = telematicsFeatureRaw.trim();
 export const FIRST_MODEL_GUIDE = {
   version: '0.7.0',
   verifiedBuild: 'clafersg v0.7.0.2026-12-31',
-  prerequisites: 'Java 21 or newer (included solvers: Choco, Alloy, and Z3; Linux Z3 requires glibc 2.38+)',
+  prerequisites: 'Java 21 or newer (included solvers: Choco-solver, Alloy, and Z3; Linux Z3 requires glibc 2.38+)',
   fileName: 'telematics-feature.cfr',
   downloadPath: '/examples/telematics-feature.cfr',
   question:

@@ -41,7 +41,7 @@ Scope: This digest is an overview synchronized with the website's verified examp
 - Agent Skills Repository: https://github.com/gsdlab/clafer-skills
 - Authoritative Language Cheat Sheet (v${defaultManuals.version}): ${abs(manualRoutePath('cheat-sheet'))}
 - Authoritative Z3 Backend Guide (v${defaultManuals.version}): ${abs(manualRoutePath('z3'))}
-- Binary Distributions (Java 21+ bundle with Choco, Alloy, Z3): ${BINARY_DISTRIBUTIONS_URL}
+- Binary Distributions (Java 21+ bundle with Choco-solver, Alloy, Z3): ${BINARY_DISTRIBUTIONS_URL}
 - GitHub Organization: https://github.com/gsdlab
 
 ## Your First Model Quickstart (v${ver}, ${FIRST_MODEL_GUIDE.prerequisites})
@@ -75,7 +75,7 @@ ${DOC_ANCHORS.map((a) => `- ${a.label}: ${abs(`/documentation/#${a.id}`)}`).join
 
 The unified Java bundle (requires Java 21+) provides \`claferc\` (compiler), \`clafersg\` (solution generator), and \`clafer-ls\` (language server) with three built-in solver backends:
 
-- **Choco** (default for static models): Fast on integer arithmetic, feature configurations, and enumerating all Pareto-optimal integer/decimal instances.
+- **Choco-solver** (default for static models): Fast on integer arithmetic, feature configurations, and enumerating all Pareto-optimal integer/decimal instances.
 - **Alloy** (default for temporal models): Strong on relational structure, static/temporal assertions, counterexamples, and unsat cores (\`--backend alloy\`).
 - **Z3** (\`--backend z3\`, automatic for static reals/doubles/large integer ranges): Unbounded integers, exact rationals/reals, IEEE 754 doubles, native strings, static and temporal Pareto optimization (\`--z3-temporal-objectives initial|worst\`).
 
@@ -102,7 +102,7 @@ ${ONLINE_WIKIS_AND_CASES.map((t) => `- **${t.name}** (${t.href}): ${t.descriptio
 
 ${defaultManuals.manuals.map((m) => `- ${m.title} (v${defaultManuals.version}): ${abs(manualRoutePath(m.slug))}`).join('\n')}
 - Evaluation Overview: ${abs('/evaluation/')}
-- Choosing a Backend (Choco, Z3, Alloy): ${abs('/evaluation/backends/')}
+- Choosing a Backend (Choco-solver, Z3, Alloy): ${abs('/evaluation/backends/')}
 - SAT/SMT by Example Study (28 chapters, 693 encodings): ${abs('/evaluation/sat-smt/')}
 - Case Studies & Impact (Linux 2.6.32, Automotive, AADL, ICSE '14): ${abs('/evaluation/case-studies/')}
 - Java Compiler & Solvers (\`clafer-java\`, formerly \`chocosolver\`): https://github.com/gsdlab/clafer-java

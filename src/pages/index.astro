@@ -19,7 +19,7 @@ const jsonLd = {
   softwareVersion: latestRelease?.data.version ?? '0.7.0',
   url: homeUrl,
   description:
-    'Clafer is an open-source lightweight modeling language unifying class models, feature models, and temporal specifications with Choco, Alloy, and Z3 reasoning.',
+    'Clafer is an open-source lightweight modeling language unifying class models, feature models, and temporal specifications with Choco-solver, Alloy, and Z3 reasoning.',
   codeRepository: 'https://github.com/gsdlab/clafer',
   creator: [
     {
@@ -47,7 +47,7 @@ const jsonLd = {
 
         <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
           Clafer unifies class models, feature models, and temporal specifications in one concise notation—with automated reasoning and multi-objective optimization via{' '}
-          <strong class="font-semibold text-slate-800 dark:text-slate-200">Choco</strong>,{' '}
+          <strong class="font-semibold text-slate-800 dark:text-slate-200">Choco-solver</strong>,{' '}
           <strong class="font-semibold text-slate-800 dark:text-slate-200">Alloy</strong>, and{' '}
           <strong class="font-semibold text-slate-800 dark:text-slate-200">Z3</strong>.
         </p>
@@ -209,7 +209,7 @@ const jsonLd = {
           <div class="py-5">
             <h3 class="text-sm font-bold text-slate-950 dark:text-slate-50">Install locally</h3>
             <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
-              Download the standalone Java bundle with Choco, Alloy, and Z3 built in, plus VS Code, Sublime Text, and agent skills.
+              Download the standalone Java bundle with Choco-solver, Alloy, and Z3 built in, plus VS Code, Sublime Text, and agent skills.
             </p>
             <a href={url('/install/')} class="inline-block mt-2 text-xs font-semibold text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">
               Installation &amp; tools →
@@ -230,7 +230,7 @@ const jsonLd = {
           <div class="py-5">
             <h3 class="text-sm font-bold text-slate-950 dark:text-slate-50">Evaluate performance &amp; backends</h3>
             <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
-              See Linux 2.6.32, automotive E/E, and 28-chapter <em>SAT/SMT by Example</em> benchmarks—plus when to pick Choco, Z3, or Alloy.
+              See Linux 2.6.32, automotive E/E, and 28-chapter <em>SAT/SMT by Example</em> benchmarks—plus when to pick Choco-solver, Z3, or Alloy.
             </p>
             <div class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold">
               <a href={url('/evaluation/')} class="text-[#126B8A] dark:text-[#4db8d8] underline decoration-[#126B8A]/50 dark:decoration-[#4db8d8]/50 underline-offset-2 hover:text-[#0E5670] dark:hover:text-[#7cd0e8]">Evaluation →</a>

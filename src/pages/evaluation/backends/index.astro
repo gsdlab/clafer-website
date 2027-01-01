@@ -10,7 +10,7 @@ import {
 
 <BaseLayout
   title="Choosing a Backend"
-  description="Practical guide to choosing between Choco, Z3, and Alloy in Clafer: interactive workload picker, capability matrix, matched benchmarks, and tuning tips."
+  description="Practical guide to choosing between Choco-solver, Z3, and Alloy in Clafer: interactive workload picker, capability matrix, matched benchmarks, and tuning tips."
   activeNav="evaluation"
 >
   <EvaluationSubnav active="backends" />
@@ -18,7 +18,7 @@ import {
   <div class="max-w-5xl mx-auto px-4 sm:px-6 py-16 space-y-16">
     <div class="space-y-3">
       <h1 class="text-3xl font-extrabold tracking-tight text-slate-950 dark:text-slate-50">
-        Choosing a Backend: Choco, Z3, or Alloy
+        Choosing a Backend: Choco-solver, Z3, or Alloy
       </h1>
       <p class="text-base text-slate-600 dark:text-slate-400 leading-relaxed max-w-2xl">
         Clafer compiles the same model to three reasoning engines. No single backend wins every workload—and{' '}
@@ -39,7 +39,7 @@ import {
             <tr class="bg-slate-50 dark:bg-slate-900/90 border-b border-slate-300 dark:border-slate-700 text-left text-slate-950 dark:text-slate-50">
               <th class="py-3.5 px-5 font-semibold">Language / Analysis Capability</th>
               <th class="py-3.5 px-5 font-semibold text-center">Z3 (SMT)</th>
-              <th class="py-3.5 px-5 font-semibold text-center">Choco (CP)</th>
+              <th class="py-3.5 px-5 font-semibold text-center">Choco-solver (CP)</th>
               <th class="py-3.5 px-5 font-semibold text-center">Alloy (SAT)</th>
             </tr>
           </thead>
@@ -80,7 +80,7 @@ import {
         </div>
         <div class="flex items-center gap-4 text-xs text-slate-600 dark:text-slate-400">
           <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-[#1D90B8] dark:bg-[#38bdf8]"></span>Z3</span>
-          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-slate-700 dark:bg-slate-300"></span>Choco</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-slate-700 dark:bg-slate-300"></span>Choco-solver</span>
           <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-xs bg-slate-400 dark:bg-slate-500"></span>Alloy*</span>
         </div>
       </div>
@@ -103,12 +103,12 @@ import {
               const barColor =
                 bar.backend === 'Z3'
                   ? 'bg-[#1D90B8] dark:bg-[#38bdf8]'
-                  : bar.backend === 'Choco'
+                  : bar.backend === 'Choco-solver'
                     ? 'bg-slate-700 dark:bg-slate-300'
                     : 'bg-slate-400 dark:bg-slate-500';
               return (
                 <div class="flex items-center gap-2.5">
-                  <span class="w-14 text-xs text-slate-600 dark:text-slate-400">{bar.backend === 'Alloy' ? 'Alloy*' : bar.backend}</span>
+                  <span class="w-20 text-xs text-slate-600 dark:text-slate-400">{bar.backend === 'Alloy' ? 'Alloy*' : bar.backend}</span>
                   <div class="flex-1 h-2.5 rounded bg-slate-100 dark:bg-slate-800 overflow-hidden">
                     <div
                       class:list={['h-full rounded', barColor, bar.muted && 'opacity-55']}
@@ -153,7 +153,7 @@ import {
       <div class="py-7 md:pr-8">
         <h3 class="text-sm font-bold text-slate-950 dark:text-slate-50 mb-2">Start with <code class="bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded font-mono text-xs">--backend auto</code></h3>
         <p class="text-slate-600 dark:text-slate-400 leading-relaxed">
-          Automatically routes <code>real</code>, <code>double</code>, <code>bv&lt;N&gt;</code>, and wide integers to Z3, static models to Choco, and temporal models to Alloy.
+          Automatically routes <code>real</code>, <code>double</code>, <code>bv&lt;N&gt;</code>, and wide integers to Z3, static models to Choco-solver, and temporal models to Alloy.
         </p>
       </div>
       <div class="py-7 md:px-8">
