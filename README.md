@@ -49,7 +49,7 @@ Adding a release post automatically updates:
 
 ## Publishing Versioned Manuals for a New Release
 
-Manuals stay in their source repositories (`gsdlab/clafer` and `gsdlab/chocosolver`) as the single source of truth and are fetched at build time by `scripts/sync-manuals.mjs` from immutable commit SHAs pinned in `src/data/manuals.json` (verified by SHA-256).
+Manuals stay in their source repositories (`gsdlab/clafer` and `gsdlab/clafer-java`, formerly `gsdlab/chocosolver`) as the single source of truth and are fetched at build time by `scripts/sync-manuals.mjs` from immutable commit SHAs pinned in `src/data/manuals.json` (verified by SHA-256).
 
 - The latest stable release is served at unversioned paths (`/documentation/` and `/documentation/<slug>/`), while every published release also has immutable versioned URLs (`/documentation/<version>/` and `/documentation/<version>/<slug>/`).
 - To add a new release (for example `0.7.1` once tagged):

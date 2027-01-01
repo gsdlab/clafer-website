@@ -3,7 +3,7 @@
  * Astro's gitignored content directory (`src/content/manuals/<version>/<slug>.md`).
  *
  * Single source of truth:
- * - Manuals stay in `gsdlab/clafer` and `gsdlab/chocosolver`; nothing is duplicated in git.
+ * - Manuals stay in `gsdlab/clafer` and `gsdlab/clafer-java` (formerly `gsdlab/chocosolver`); nothing is duplicated in git.
  * - `src/data/manuals.json` pins each version's release tag, 40-char commit SHA, and file SHA-256.
  * - Raw files are cached in `.cache/manuals/` (gitignored) and verified by SHA-256 on every run.
  * - Optional local checkouts (`CLAFER_REPO_DIR`, `CHOCOSOLVER_REPO_DIR`) can supply the pinned

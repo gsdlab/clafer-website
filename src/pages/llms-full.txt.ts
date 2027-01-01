@@ -61,7 +61,7 @@ ${FIRST_MODEL_GUIDE.localCommands}
 
 Expected output: 8 valid configurations. Adding \`[ dual => extraDisplay ]\` narrows the design space to 6 valid configurations.
 
-Note on toolchains: \`claferc\` and \`clafersg\` are the recommended unified Java toolchain (https://github.com/gsdlab/chocosolver). The legacy Haskell reference implementation (\`clafer\` / \`claferIG\`) is maintained separately on Hackage.
+Note on toolchains: \`claferc\` and \`clafersg\` are the recommended unified Java toolchain (https://github.com/gsdlab/clafer-java). The legacy Haskell reference implementation (\`clafer\` / \`claferIG\`) is maintained separately on Hackage.
 
 ### Stable Example & Documentation Anchors
 
@@ -105,7 +105,7 @@ ${defaultManuals.manuals.map((m) => `- ${m.title} (v${defaultManuals.version}): 
 - Choosing a Backend (Choco, Z3, Alloy): ${abs('/evaluation/backends/')}
 - SAT/SMT by Example Study (28 chapters, 693 encodings): ${abs('/evaluation/sat-smt/')}
 - Case Studies & Impact (Linux 2.6.32, Automotive, AADL, ICSE '14): ${abs('/evaluation/case-studies/')}
-- Java Compiler & Solvers (\`chocosolver\`): https://github.com/gsdlab/chocosolver
+- Java Compiler & Solvers (\`clafer-java\`, formerly \`chocosolver\`): https://github.com/gsdlab/clafer-java
 - Haskell Reference Compiler (\`clafer\`): https://github.com/gsdlab/clafer
 - VS Code Extension: https://github.com/gsdlab/clafer-vscode
 - Sublime Text Integration: https://github.com/gsdlab/ClaferToolsST
