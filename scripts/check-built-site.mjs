@@ -96,7 +96,7 @@ async function getPageIds(relFile) {
   return idCache.get(relFile);
 }
 
-const UNPINNED_MASTER_RE = /https:\/\/github\.com\/gsdlab\/(?:clafer|chocosolver)\/(?:blob|raw|tree)\/master\//;
+const UNPINNED_MASTER_RE = /https:\/\/github\.com\/gsdlab\/(?:clafer|clafer-java|chocosolver)\/(?:blob|raw|tree)\/master\//;
 
 for (const relPage of emittedDocPages) {
   const html = await readFile(resolve(dist, relPage), 'utf8');
