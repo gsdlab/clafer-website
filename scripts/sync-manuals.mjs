@@ -332,7 +332,8 @@ export function extractAnchors(markdownText) {
 /**
  * Strip the leading top-level H1 (ATX `# Title` or Setext `Title\n===+`) since the page layout
  * renders the single H1, and demote any remaining body H1 headings to H2 so heading hierarchy
- * stays accessible without altering heading anchor slugs.
+ * stays accessible. Remove the stale Java workflow version suffix from older release snapshots;
+ * the page already identifies the manual's release.
  */
 export function normalizeManualHeadings(markdownText) {
   const lines = markdownText.replace(/\r\n?/g, '\n').split('\n');
@@ -383,6 +384,8 @@ export function normalizeManualHeadings(markdownText) {
     } else if (isSetextH1) {
       out.push(`## ${line.trim()}`);
       i++; // skip the `===` underline
+    } else if (line === '## Compile and solve (implementation in Java) (0.6.1)') {
+      out.push('## Compile and solve (implementation in Java)');
     } else {
       out.push(line);
     }
