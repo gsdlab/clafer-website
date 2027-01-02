@@ -421,6 +421,10 @@ export function rewriteManualLinks(markdownText, manual, versionConfig) {
   const repoByOwnerName = new Map();
   for (const [key, ref] of Object.entries(versionConfig.repos)) {
     repoByOwnerName.set(`${ref.owner.toLowerCase()}/${ref.repo.toLowerCase()}`, { key, ref });
+    // Manuals written after the rename link to the new name, also from releases pinned by the old one.
+    if (`${ref.owner}/${ref.repo}`.toLowerCase() === 'gsdlab/chocosolver') {
+      repoByOwnerName.set('gsdlab/clafer-java', { key, ref });
+    }
   }
   for (const item of versionConfig.manuals) {
     const itemRepo = versionConfig.repos[item.repo];
@@ -572,7 +576,7 @@ function yamlString(value) {
 
 function buildFrontmatter(versionConfig, manual, isLatest) {
   const repoRef = versionConfig.repos[manual.repo];
-  const sourceUrl = `https://github.com/${repoRef.owner}/${repoRef.repo}/blob/${repoRef.tag}/${manual.path}`;
+  const sourceUrl = `https://github.com/${repoRef.owner}/${repoRef.repo}/blob/${repoRef.commit}/${manual.path}`;
   return [
     '---',
     `version: ${yamlString(versionConfig.version)}`,
