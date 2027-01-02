@@ -5,8 +5,8 @@ import telematicsPlaRaw from '../examples/Telematics_PLA.cfr?raw';
 import coffeeMachineRaw from '../examples/CoffeeMachine.cfr?raw';
 import bikeRealRaw from '../examples/BikeReal.cfr?raw';
 
-export const VERIFIED_CLAFER_VERSION = '0.6.1';
-export const VERIFIED_CLAFER_BUILD = 'clafersg v0.6.1.2026-12-22';
+export const VERIFIED_CLAFER_VERSION = '0.7.0';
+export const VERIFIED_CLAFER_BUILD = 'clafersg v0.7.0.2026-12-31';
 
 const IDE_EXAMPLES_BASE =
   'https://wiselab.uwaterloo.ca/claferide/?claferFileURL=https://wiselab.uwaterloo.ca/claferide/Examples/';
@@ -56,7 +56,7 @@ export const EXAMPLES: ClaferExample[] = [
     ideHref: `${IDE_EXAMPLES_BASE}Telematics_PLA.cfr`,
     ideLinkLabel: 'Open Telematics_PLA.cfr in Clafer IDE ↗',
     notation: 'FODA Feature Model',
-    backend: 'Choco',
+    backend: 'Choco-solver',
     verifiedCommand: 'clafersg --file telematics-feature.cfr --n 10',
     verifiedOutput: `Solving with Choco (static model)...
 === Instance 1 of 8 ===
@@ -90,14 +90,20 @@ ECU2 : plaECU ?
     ideHref: `${IDE_EXAMPLES_BASE}Telematics_PLA.cfr`,
     ideLinkLabel: 'Open Telematics_PLA.cfr in Clafer IDE ↗',
     notation: 'UML Class Diagram',
-    backend: 'Choco',
+    backend: 'Choco-solver',
     verifiedCommand: 'clafersg --file telematics-architecture.cfr --prettify --n 10',
     verifiedOutput: `Solving with Choco (static model)...
 === Instance 1 of 6 ===
 ECU1
-  plaDisplay
+  plaDisplay$1
     server -> ECU1
-    version$2 -> 3
+    version -> 3
+  version -> 3
+ECU2
+  master -> ECU1
+  plaDisplay$1
+    server -> ECU2
+    version -> 3
   version -> 3
 Generated 6 instance(s) within the scope`,
   },
@@ -113,12 +119,12 @@ Generated 6 instance(s) within the scope`,
     ideHref: `${IDE_EXAMPLES_BASE}Telematics_PLA.cfr`,
     ideLinkLabel: 'Open Telematics_PLA.cfr in Clafer IDE ↗',
     notation: 'UML Object Diagram',
-    backend: 'Choco',
+    backend: 'Choco-solver',
     verifiedCommand: 'clafersg --file telematics-object.cfr --prettify --n 5',
     verifiedOutput: `ECU1
-  plaDisplay
+  plaDisplay$1
     server -> ECU1
-    version$1 -> 3
+    version -> 3
   version -> 3
 Generated 1 instance(s) within the scope`,
   },

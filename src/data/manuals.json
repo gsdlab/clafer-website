@@ -45,7 +45,7 @@
           "title": "Language Features & Backend Semantics",
           "shortTitle": "Language & Backends",
           "section": "language-reference",
-          "description": "Relational inverse and closure, filtered aggregates, union and arithmetic precedence, strings and Unicode, decimals, let value capture, and Choco/Alloy/Z3 differences.",
+          "description": "Relational inverse and closure, filtered aggregates, union and arithmetic precedence, strings and Unicode, decimals, let value capture, and Choco-solver/Alloy/Z3 differences.",
           "repo": "chocosolver",
           "path": "docs/language-and-backends.md",
           "sha256": "64c0ce3685c98a483add8712ea8a3771dddacd4aabd3da614d27fc46d0eaf954"
@@ -75,7 +75,7 @@
           "title": "clafersg CLI & REPL Guide",
           "shortTitle": "CLI & REPL",
           "section": "solvers-and-toolchains",
-          "description": "Execution modes, option reference, backend selection, instance names and JSON format 2, scopes and .cfr-scope files, Choco escapes, Alloy XML import, and REPL commands.",
+          "description": "Execution modes, option reference, backend selection, instance names and JSON format 2, scopes and .cfr-scope files, Choco-solver escapes, Alloy XML import, and REPL commands.",
           "repo": "chocosolver",
           "path": "docs/cli.md",
           "sha256": "3130b095837aab8d414ff18d157b929f202c7817d055409f6c049cdb80929430"
@@ -95,7 +95,7 @@
           "title": "Migrating to the Java Toolchain",
           "shortTitle": "Migration Guide",
           "section": "solvers-and-toolchains",
-          "description": "Transitioning from the legacy Haskell compiler and Alloy/Choco pipeline to the unified Java claferc and clafersg toolchain.",
+          "description": "Transitioning from the legacy Haskell compiler and Alloy/Choco-solver pipeline to the unified Java claferc and clafersg toolchain.",
           "repo": "chocosolver",
           "path": "MIGRATING_TO_JAVA.md",
           "sha256": "e84bca96a1542087738037cd1f0639c780514227e78b4fdb4192175e4c7c7e68"
@@ -189,7 +189,7 @@
           "title": "Migrating to the Java Toolchain",
           "shortTitle": "Migration Guide",
           "section": "solvers-and-toolchains",
-          "description": "Transitioning from the legacy Haskell compiler and Alloy/Choco pipeline to the unified Java claferc and clafersg toolchain.",
+          "description": "Transitioning from the legacy Haskell compiler and Alloy/Choco-solver pipeline to the unified Java claferc and clafersg toolchain.",
           "repo": "chocosolver",
           "path": "MIGRATING_TO_JAVA.md",
           "sha256": "37a412d6d59292b7cd663c11331323bfa2b612440a1414f88861871ca914855e"

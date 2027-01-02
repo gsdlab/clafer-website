@@ -15,7 +15,7 @@ export async function GET(context: APIContext) {
   const lines = [
     '# Clafer',
     '',
-    '> Clafer (class, feature, reference) is an open-source lightweight modeling language unifying class models, feature models, and temporal specifications, with automated solving via Choco, Alloy, and Z3.',
+    '> Clafer (class, feature, reference) is an open-source lightweight modeling language unifying class models, feature models, and temporal specifications, with automated solving via Choco-solver, Alloy, and Z3.',
     '',
     `Current release: v${ver}. For an overview digest with verified standalone .cfr models for agents, see [llms-full.txt](${abs('/llms-full.txt')}).`,
     '',
@@ -42,7 +42,7 @@ export async function GET(context: APIContext) {
     ...defaultManuals.manuals.map((m) => `  - [${m.title}](${abs(manualRoutePath(m.slug))}): ${m.description}`),
     ...DOC_ANCHORS.map((a) => `  - [${a.label}](${abs(`/documentation/#${a.id}`)})`),
     `- [Evaluation](${abs('/evaluation/')}): Empirical evaluation, end-to-end benchmarks, and six Clafer modeling strengths.`,
-    `  - [Choosing a Backend](${abs('/evaluation/backends/')}): Workload picker, capability matrix, and matched benchmarks for Choco, Z3, and Alloy.`,
+    `  - [Choosing a Backend](${abs('/evaluation/backends/')}): Workload picker, capability matrix, and matched benchmarks for Choco-solver, Z3, and Alloy.`,
     `  - [SAT/SMT by Example Study](${abs('/evaluation/sat-smt/')}): All 28 chapters (693 encodings, 639 checked, 0 Z3 feature gaps, 14 textbook bugs uncovered).`,
     `  - [Case Studies & Impact](${abs('/evaluation/case-studies/')}): Linux 2.6.32, automotive E/E, SAE AADL, ICSE '14 user study, Lean 4 proofs, and teaching.`,
     `- [Install & Tools](${abs('/install/')}): Standalone Java bundle (${BINARY_DISTRIBUTIONS_URL}), VS Code & Sublime extensions, agent skills, and repositories.`,
