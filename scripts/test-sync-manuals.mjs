@@ -88,6 +88,7 @@ test('rewriteManualLinks maps rendered manuals to sibling paths and pins repo-on
     '- Hardcoded master repo file: [Errata](https://github.com/gsdlab/clafer/blob/master/doc/temporal-semantics-errata.md#open)',
     '- Hardcoded master same repo: [AlloyInput](https://github.com/gsdlab/chocosolver/blob/master/frontend/src/main/java/org/clafer/alloy/AlloyInput.java)',
     '- Hardcoded master renamed repo: [Parser](https://github.com/gsdlab/clafer-java/blob/master/frontend/Parser.java)',
+    '- Hardcoded main: [Reals](https://github.com/gsdlab/clafer/blob/main/doc/decimal-numbers.md)',
     '- External master repo untouched: [Alloy](https://github.com/AlloyTools/org.alloytools.alloy/blob/master/README.md)',
     '- Same-file anchor: [Details](#details)',
     '- Inline code `[not a link](../missing.md)` stays verbatim.',
@@ -119,6 +120,10 @@ test('rewriteManualLinks maps rendered manuals to sibling paths and pins repo-on
   assert.match(
     rewritten,
     /\[Parser\]\(https:\/\/github\.com\/gsdlab\/chocosolver\/blob\/0\.6\.1\/frontend\/Parser\.java\)/
+  );
+  assert.match(
+    rewritten,
+    /\[Reals\]\(https:\/\/github\.com\/gsdlab\/clafer\/blob\/0\.6\.1\/doc\/decimal-numbers\.md\)/
   );
   assert.match(
     rewritten,

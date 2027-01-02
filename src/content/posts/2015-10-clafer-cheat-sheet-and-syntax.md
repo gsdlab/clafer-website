@@ -12,10 +12,10 @@ legacyPath: "/2015/10/clafer-cheat-sheet-and-syntax.html"
 <div>
 <br /></div>
 <div>
-Clafer has a formal <a href="https://github.com/gsdlab/clafer/blob/master/src/clafer.cf" target="_blank">grammar </a>from which the lexer and parser are generated. I published two new language reference resources:&nbsp;</div>
+Clafer has a formal <a href="https://github.com/gsdlab/clafer/blob/main/src/clafer.cf" target="_blank">grammar </a>from which the lexer and parser are generated. I published two new language reference resources:&nbsp;</div>
 <div>
 <ul>
-<li><a href="https://github.com/gsdlab/clafer/raw/master/doc/clafer.pdf" target="_blank">Syntax documentation</a> (pdf), which is also automatically generated from the grammar</li>
+<li><a href="https://github.com/gsdlab/clafer/raw/main/doc/clafer.pdf" target="_blank">Syntax documentation</a> (pdf), which is also automatically generated from the grammar</li>
 <li><a href="http://t3-necsis.cs.uwaterloo.ca:8091/Clafer%20Cheat%20Sheet" target="_blank">Clafer cheat sheet</a>, which is written manually based on the grammar to provide additional commentary and type information, while&nbsp;sacrificing the formality of the grammar. </li>
 </ul>
 <div>

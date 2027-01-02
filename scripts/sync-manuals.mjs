@@ -13,7 +13,7 @@
  * - Links between manuals of the same release become relative sibling paths (`../<target-slug>/`),
  *   which work identically on `/documentation/<slug>/` and `/documentation/<version>/<slug>/`,
  *   under both `SITE_BASE=/` and `SITE_BASE=/clafer-website/`.
- * - Links to non-rendered repository files (and any hardcoded `blob/master/...` links into the
+ * - Links to non-rendered repository files (and any hardcoded `blob/main/...` or `blob/master/...` links into the
  *   release's pinned repos) are rewritten to `https://github.com/<owner>/<repo>/blob/<tag>/...`.
  * - Same-file and cross-manual `#heading` anchors are verified against GitHub-style heading slugs.
  */
@@ -35,8 +35,8 @@ const SETEXT_UNDERLINE_RE = /^\s{0,3}(=+|-+)[ \t]*$/;
 const REF_DEF_RE = /^(\s{0,3}\[(?:\\.|[^\]\\])+\]:[ \t]*)(?:<([^>\n]+)>|([^\s]+))(.*)$/;
 const HTML_ATTR_RE = /(<(?:a|img)\b[^>]*?\b(?:href|src)\s*=\s*)(["'])([^"']+)(\2)/iy;
 const HTML_ANCHOR_RE = /\b(?:id|name)\s*=\s*(["'])([^"']+)\1/gi;
-const GITHUB_MASTER_BLOB_RE =
-  /^https:\/\/github\.com\/([^/]+)\/([^/]+)\/(blob|raw|tree)\/master\/([^#]+?)(?:#(.*))?$/;
+const GITHUB_DEFAULT_BRANCH_BLOB_RE =
+  /^https:\/\/github\.com\/([^/]+)\/([^/]+)\/(blob|raw|tree)\/(?:main|master)\/([^#]+?)(?:#(.*))?$/;
 const COMMIT_SHA_RE = /^[0-9a-f]{40}$/;
 const SHA256_RE = /^[0-9a-f]{64}$/;
 
@@ -407,7 +407,7 @@ function encodePathSegments(relPath) {
  *   `../<target-slug>/` (+ optional `#fragment`).
  * - Relative links targeting non-rendered files in the same repo become pinned GitHub
  *   `https://github.com/<owner>/<repo>/blob/<tag>/<repoRel>` URLs.
- * - Hardcoded `https://github.com/<owner>/<repo>/blob/master/<path>` links into any repo
+ * - Hardcoded `https://github.com/<owner>/<repo>/blob/main/<path>` links (or the former `master`) into any repo
  *   pinned by `versionConfig.repos` are rewritten to `../<target-slug>/` (if rendered) or
  *   to `https://github.com/<owner>/<repo>/<kind>/<tag>/<path>`.
  */
@@ -443,9 +443,9 @@ export function rewriteManualLinks(markdownText, manual, versionConfig) {
     if (isFence || fence) return line;
 
     return transformLineLinks(line, lineno, (lineNo, rawTarget) => {
-      const masterMatch = GITHUB_MASTER_BLOB_RE.exec(rawTarget);
-      if (masterMatch) {
-        const [, owner, repo, kind, rawPath, fragment] = masterMatch;
+      const branchMatch = GITHUB_DEFAULT_BRANCH_BLOB_RE.exec(rawTarget);
+      if (branchMatch) {
+        const [, owner, repo, kind, rawPath, fragment] = branchMatch;
         const found = repoByOwnerName.get(`${owner.toLowerCase()}/${repo.toLowerCase()}`);
         if (!found) return rawTarget;
         const normalizedPath = posix.normalize(decodeURIComponent(rawPath));
