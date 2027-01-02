@@ -96,15 +96,15 @@ async function getPageIds(relFile) {
   return idCache.get(relFile);
 }
 
-const UNPINNED_MASTER_RE = /https:\/\/github\.com\/gsdlab\/(?:clafer|clafer-java|chocosolver)\/(?:blob|raw|tree)\/master\//;
+const UNPINNED_BRANCH_RE = /https:\/\/github\.com\/gsdlab\/(?:clafer|clafer-java|chocosolver)\/(?:blob|raw|tree)\/(?:main|master)\//;
 
 for (const relPage of emittedDocPages) {
   const html = await readFile(resolve(dist, relPage), 'utf8');
   const body = html.replace(/<head[\s\S]*?<\/head>/i, '');
   assert.doesNotMatch(
     body,
-    UNPINNED_MASTER_RE,
-    `Unpinned gsdlab master link found in ${relPage}`
+    UNPINNED_BRANCH_RE,
+    `Unpinned gsdlab default-branch link found in ${relPage}`
   );
 
   const pageUrl = new URL(`${base}${relPage.replace(/index\.html$/, '')}`, site);
@@ -134,8 +134,8 @@ for (const curated of ['index.html', 'first-model/index.html', 'install/index.ht
   const content = await readFile(resolve(dist, curated), 'utf8');
   assert.doesNotMatch(
     content,
-    UNPINNED_MASTER_RE,
-    `Unpinned gsdlab master link found in ${curated}`
+    UNPINNED_BRANCH_RE,
+    `Unpinned gsdlab default-branch link found in ${curated}`
   );
 }
 

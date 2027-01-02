@@ -113,7 +113,7 @@ export const HERO_PROOF = {
   filename: 'simple-hash.cfr · 64-bit preimages',
   badge: '9 lines · all 16 solutions',
   modelHref:
-    'https://github.com/gsdlab/ClaferCaseStudies/blob/master/PlainClafer/SatSmtByExample/crypto/simple-hash/simple-hash.cfr',
+    'https://github.com/gsdlab/ClaferCaseStudies/blob/main/PlainClafer/SatSmtByExample/crypto/simple-hash/simple-hash.cfr',
   nativeRefLabel: 'crypto/hash/3.py ↗',
   nativeRefHref: 'https://smt.st/current_tree/crypto/hash/3.py',
   claferTotal: '0.60 s · 9 LOC',
@@ -162,7 +162,7 @@ export const STRENGTH_TABS: StrengthTab[] = [
     filename: 'package-manager/fm-base.cfr (excerpt · SSBE §22.5.1)',
     linkLabel: 'View full model ↗',
     linkHref:
-      'https://github.com/gsdlab/ClaferCaseStudies/blob/master/PlainClafer/SatSmtByExample/package-manager/fm-base.cfr',
+      'https://github.com/gsdlab/ClaferCaseStudies/blob/main/PlainClafer/SatSmtByExample/package-manager/fm-base.cfr',
     code: `// Excerpt from fm-base.cfr (Package, InstalledLib, Program omitted)
 System
   libA : InstalledLib ?
@@ -187,7 +187,7 @@ System
     filename: 'tiling/domino-4x4-matching.cfr (SSBE §22.7.2)',
     linkLabel: 'View model ↗',
     linkHref:
-      'https://github.com/gsdlab/ClaferCaseStudies/blob/master/PlainClafer/SatSmtByExample/tiling/domino-4x4-matching.cfr',
+      'https://github.com/gsdlab/ClaferCaseStudies/blob/main/PlainClafer/SatSmtByExample/tiling/domino-4x4-matching.cfr',
     code: `abstract MatchedNode
   partner -> MatchedNode
   [ partner != this ]
@@ -216,7 +216,7 @@ board : DominoGrid<4, 4>`,
     filename: 'sudoku/grid.cfr (+ book.cfr givens · SSBE §8.1.1)',
     linkLabel: 'View model ↗',
     linkHref:
-      'https://github.com/gsdlab/ClaferCaseStudies/blob/master/PlainClafer/SatSmtByExample/sudoku/grid.cfr',
+      'https://github.com/gsdlab/ClaferCaseStudies/blob/main/PlainClafer/SatSmtByExample/sudoku/grid.cfr',
     code: `abstract Digit -> integer
   [ this >= 1 && this <= 9 ]
 abstract Row
@@ -267,7 +267,7 @@ assert [ G (let old = x.dref in X (x > old)) ]`,
     filename: 'vm-packing/feasible.cfr (excerpt · SSBE §10.3)',
     linkLabel: 'View full model ↗',
     linkHref:
-      'https://github.com/gsdlab/ClaferCaseStudies/blob/master/PlainClafer/SatSmtByExample/vm-packing/feasible.cfr',
+      'https://github.com/gsdlab/ClaferCaseStudies/blob/main/PlainClafer/SatSmtByExample/vm-packing/feasible.cfr',
     code: `// Excerpt from feasible.cfr + minimum-servers.cfr (11 servers & 11 VMs omitted)
 abstract Server
   ram -> integer
@@ -300,7 +300,7 @@ abstract VM
     filename: 'crypto/simple-hash/simple-hash.cfr (SSBE §19.2.7)',
     linkLabel: 'View model ↗',
     linkHref:
-      'https://github.com/gsdlab/ClaferCaseStudies/blob/master/PlainClafer/SatSmtByExample/crypto/simple-hash/simple-hash.cfr',
+      'https://github.com/gsdlab/ClaferCaseStudies/blob/main/PlainClafer/SatSmtByExample/crypto/simple-hash/simple-hash.cfr',
     code: `hash
   inp -> bv64
   i1 -> bv64 = inp * 0x5D7E0D1F2E0F1F84
