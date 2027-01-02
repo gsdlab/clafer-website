@@ -10,7 +10,7 @@
           "owner": "gsdlab",
           "repo": "clafer",
           "tag": "0.7.0",
-          "commit": "60b3d3c91e8d25b046baa2913628b4959fa9155e"
+          "commit": "9fb5a78b95e32a1a3e0c1bb8c55da0bcbbcffb35"
         },
         "chocosolver": {
           "owner": "gsdlab",
@@ -28,7 +28,7 @@
           "description": "Complete language syntax, typing, constraints, temporal operators, and backend compatibility matrix.",
           "repo": "clafer",
           "path": "doc/CheatSheet.md",
-          "sha256": "3cde68b6e3eb1fff77829f025b43169773dd8e9d21bcef2bfd0e1ef8dc86ce72"
+          "sha256": "3e460f1a5f444c2b3364c5de6a0b4180e3d30d35130e524eac7a64db534c5343"
         },
         {
           "slug": "indexed-sequences",
